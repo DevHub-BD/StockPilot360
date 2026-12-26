@@ -38,8 +38,8 @@ const Footer = () => {
           </div>
         </div>
 
-        <div className="mx-auto flex max-w-7xl flex-col justify-between gap-4 pt-7 text-xs text-slate-500 sm:flex-row">
-          <p>© {new Date().getFullYear()} StockPilot 360. All rights reserved.</p>
+        <div className="mx-auto flex container flex-col justify-between gap-4 pt-7 text-xs text-slate-500 sm:flex-row">
+          <p>©2026  StockPilot 360. All rights reserved.</p>
           <p>Built for smarter business operations.</p>
         </div>
       </footer>
