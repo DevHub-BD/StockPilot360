@@ -1,5 +1,4 @@
 
-
 import Hero from "@/components/home/Hero";
 import Features from "@/components/home/Features";
 import Workflow from "@/components/home/Workflow";
@@ -24,7 +23,6 @@ export default function Home() {
       <Benefits />
       <CallToAction />
       <FAQ />
-      <Footer />
     </main>
   );
 }
