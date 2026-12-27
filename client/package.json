@@ -6,7 +6,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "seed:demo": "tsx prisma/seed-demo-users.ts"
   },
   "dependencies": {
     "@better-auth/prisma-adapter": "^1.7.32",
@@ -30,6 +31,7 @@
     "eslint-config-next": "16.5.3",
     "prisma": "^7.10.1",
     "tailwindcss": "4.3.3",
+    "tsx": "^4.23.16",
     "typescript": "^5"
   }
 }

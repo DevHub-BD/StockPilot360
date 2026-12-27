@@ -6,7 +6,7 @@ import Benefits from "@/components/home/Benefits";
 import CallToAction from "@/components/home/CallToAction";
 import FAQ from "@/components/home/FAQ";
 import Footer from "@/components/home/Footer";
-import Navbar from "@/components/home/Navbar";
+import Navbar from "@/components/layout/HomeNavbar";
 
 export default function Home() {
   return (

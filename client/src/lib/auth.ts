@@ -11,8 +11,29 @@ export const auth = betterAuth({
     enabled: true,
   },
 
+  user: {
+    additionalFields: {
+      role: {
+        type: "string",
+        required: false,
+        defaultValue: "VIEWER",
+        input: false,
+      },
+      status: {
+        type: "string",
+        required: false,
+        defaultValue: "ACTIVE",
+        input: false,
+      },
+      organizationId: {
+        type: "string",
+        required: false,
+        input: false,
+      },
+    },
+  },
+
   trustedOrigins: [
-    "http://localhost:3000",
     ...(process.env.BETTER_AUTH_URL ? [process.env.BETTER_AUTH_URL] : []),
   ],
 

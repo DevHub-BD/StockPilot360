@@ -20,7 +20,7 @@ export default function CallToAction() {
         </p>
 
         <a
-          href="/auth/register"
+          href="/register"
           className="mt-9 inline-flex items-center gap-2 rounded-xl bg-white px-7 py-4 text-sm font-bold text-blue-700"
         >
           Get Started Now
