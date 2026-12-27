@@ -22,8 +22,14 @@ export default function OnboardingForm() {
     setError("");
 
     try {
+      const apiUrl = process.env.NEXT_PUBLIC_API_URL?.replace(/\/$/, "");
+
+      if (!apiUrl) {
+        throw new Error("Organization API is not configured.");
+      }
+
       const response = await fetch(
-        `${process.env.NEXT_PUBLIC_API_URL}/api/organizations`,
+        `${apiUrl}/api/organizations`,
         {
           method: "POST",
           headers: {

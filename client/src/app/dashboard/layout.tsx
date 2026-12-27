@@ -5,6 +5,8 @@ import { auth } from "@/lib/auth";
 import Sidebar from "@/components/dashboard/Sidebar";
 import Navbar from "@/components/dashboard/Navbar";
 
+export const instant = false;
+
 export default async function DashboardLayout({
   children,
 }: Readonly<{

@@ -32,8 +32,8 @@ const Footer = () => {
           <div>
             <h4 className="font-bold">Account</h4>
             <div className="mt-5 flex flex-col gap-3 text-sm text-slate-400">
-              <a href="/login" className="hover:text-white">Log in</a>
-              <a href="/register" className="hover:text-white">Create account</a>
+              <a href="/auth/login" className="hover:text-white">Log in</a>
+              <a href="/auth/register" className="hover:text-white">Create account</a>
             </div>
           </div>
         </div>

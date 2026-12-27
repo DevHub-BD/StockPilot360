@@ -23,6 +23,7 @@ export default function Home() {
       <Benefits />
       <CallToAction />
       <FAQ />
+      <Footer />
     </main>
   );
 }

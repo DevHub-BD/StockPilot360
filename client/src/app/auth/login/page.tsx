@@ -92,12 +92,6 @@ export default function LoginPage() {
                   Password
                 </label>
 
-                <Link
-                  href="/auth/forgot-password"
-                  className="text-xs font-semibold text-blue-600 hover:underline"
-                >
-                  Forgot password?
-                </Link>
               </div>
 
               <div className="relative">
