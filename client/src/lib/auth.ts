@@ -1,5 +1,6 @@
 import { betterAuth } from "better-auth";
 import { prismaAdapter } from "better-auth/adapters/prisma";
+import { jwt } from "better-auth/plugins";
 import { prisma } from "./prisma";
 
 export const auth = betterAuth({
@@ -11,8 +12,22 @@ export const auth = betterAuth({
     enabled: true,
   },
 
+  plugins: [
+    jwt({
+      jwt: {
+        issuer: process.env.BETTER_AUTH_URL ?? "http://localhost:3000",
+        audience: "stockpilot360-api",
+        expirationTime: "15m",
+        definePayload: ({ user, session }) => ({
+          ...user,
+          sid: session.id,
+        }),
+      },
+    }),
+  ],
+
   trustedOrigins: [
-    "http://localhost:3000",
+    process.env.BETTER_AUTH_URL ?? "http://localhost:3000",
   ],
 
   secret: process.env.BETTER_AUTH_SECRET,
