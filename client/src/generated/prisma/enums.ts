@@ -9,7 +9,42 @@
 * 🟢 You can import this file directly.
 */
 
+export const OrganizationType = {
+  RETAIL: 'RETAIL',
+  WHOLESALE: 'WHOLESALE',
+  DISTRIBUTION: 'DISTRIBUTION',
+  MANUFACTURING: 'MANUFACTURING',
+  OTHER: 'OTHER'
+} as const
+
+export type OrganizationType = (typeof OrganizationType)[keyof typeof OrganizationType]
 
 
-// This file is empty because there are no enums in the schema.
-export {}
+export const OrganizationRole = {
+  OW: 'OW',
+  OA: 'OA',
+  IM: 'IM',
+  WM: 'WM',
+  PO: 'PO',
+  SM: 'SM',
+  FO: 'FO',
+  VW: 'VW'
+} as const
+
+export type OrganizationRole = (typeof OrganizationRole)[keyof typeof OrganizationRole]
+
+
+export const RoleScope = {
+  PLATFORM: 'PLATFORM',
+  TENANT: 'TENANT'
+} as const
+
+export type RoleScope = (typeof RoleScope)[keyof typeof RoleScope]
+
+
+export const RoleType = {
+  SYSTEM: 'SYSTEM',
+  CUSTOM: 'CUSTOM'
+} as const
+
+export type RoleType = (typeof RoleType)[keyof typeof RoleType]

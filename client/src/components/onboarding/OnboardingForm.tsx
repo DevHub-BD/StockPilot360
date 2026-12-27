@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import OrganizationForm from "./OrganizationForm";
 import OnboardingProgress from "./OnboardingProgress";
@@ -10,6 +10,7 @@ export default function OnboardingForm() {
 
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
+  const isSubmitting = useRef(false);
 
   const handleOrganizationSubmit = async (data: {
     name: string;
@@ -18,28 +19,33 @@ export default function OnboardingForm() {
     email: string;
     phone: string;
   }) => {
+    if (isSubmitting.current) {
+      return;
+    }
+
+    isSubmitting.current = true;
     setLoading(true);
     setError("");
 
     try {
-      const response = await fetch(
-        `${process.env.NEXT_PUBLIC_API_URL}/api/organizations`,
-        {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-          },
-          credentials: "include",
-          body: JSON.stringify(data),
-        }
-      );
+      const response = await fetch("/api/organizations", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(data),
+      });
 
-      const result = await response.json();
-
+      const result: unknown = await response.json();
       if (!response.ok) {
-        throw new Error(
-          result.message || "Failed to create organization"
-        );
+        const message =
+          typeof result === "object" &&
+          result !== null &&
+          "message" in result &&
+          typeof result.message === "string"
+            ? result.message
+            : "Unable to create organization.";
+        throw new Error(message);
       }
 
       router.push("/dashboard");
@@ -51,6 +57,7 @@ export default function OnboardingForm() {
           : "Something went wrong"
       );
     } finally {
+      isSubmitting.current = false;
       setLoading(false);
     }
   };
