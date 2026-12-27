@@ -3,16 +3,33 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
-const navigation = [
+type NavigationItem = {
+  name: string;
+  href: string;
+  icon: string;
+  requiredPermission: string | null;
+};
+
+const navigation: NavigationItem[] = [
     {
         name: "Overview",
         href: "/dashboard",
         icon: "📊",
+        requiredPermission: null,
     },
 ];
 
-export default function Sidebar() {
+export default function Sidebar({
+  permissionKeys,
+}: {
+  permissionKeys: readonly string[];
+}) {
     const pathname = usePathname();
+    const visibleNavigation = navigation.filter(
+      (item) =>
+        item.requiredPermission === null ||
+        permissionKeys.includes(item.requiredPermission),
+    );
 
     return (
         <aside className="fixed left-0 top-0 z-40 flex h-screen w-64 flex-col border-r border-gray-200 bg-white">
@@ -32,7 +49,6 @@ export default function Sidebar() {
                 </div>
             </Link>
 
-
             {/* Navigation */}
             <div className="flex-1 px-4 py-6">
                 <p className="mb-3 px-3 text-xs font-semibold uppercase tracking-wider text-gray-400">
@@ -40,7 +56,7 @@ export default function Sidebar() {
                 </p>
 
                 <nav className="space-y-1">
-                    {navigation.map((item) => {
+                    {visibleNavigation.map((item) => {
                         const active = pathname === item.href;
 
                         return (

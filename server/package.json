@@ -4,7 +4,7 @@
   "description": "StockPilot 360 Backend API",
   "main": "dist/server.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
+    "test": "tsx --test src/rbac/authorization.test.ts",
     "dev": "tsx watch server.ts",
     "build": "tsc",
     "start": "node dist/server.js"
@@ -14,11 +14,14 @@
   "license": "ISC",
   "type": "commonjs",
   "dependencies": {
+    "@prisma/adapter-neon": "^7.10.1",
+    "@prisma/client": "^7.10.1",
     "cookie-parser": "^1.4.7",
     "cors": "^2.8.6",
     "dotenv": "^18.0.10",
     "express": "^5.3.0",
     "helmet": "^9.0.0",
+    "jose": "^6.3.1",
     "jsonwebtoken": "^9.0.3"
   },
   "devDependencies": {
@@ -28,6 +31,6 @@
     "@types/jsonwebtoken": "^9.0.10",
     "@types/node": "^26.6.12",
     "tsx": "^4.23.16",
-    "typescript": "^7.1.2"
+    "typescript": "^5.9.3"
   }
 }
