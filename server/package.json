@@ -4,7 +4,7 @@
   "description": "StockPilot 360 Backend API",
   "main": "dist/server.js",
   "scripts": {
-    "test": "tsx --test src/services/auth.service.test.ts src/middleware/authenticate.test.ts src/rbac/authorization.safety.test.ts",
+    "test": "tsx --test src/services/auth.service.test.ts src/middleware/authenticate.test.ts src/rbac/authorization.safety.test.ts src/services/business.phase-b.test.ts",
     "pretest": "npm run prisma:generate",
     "dev": "tsx watch src/server.ts",
     "build": "npm run prisma:generate && tsc",

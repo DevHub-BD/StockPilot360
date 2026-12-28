@@ -16,6 +16,7 @@ const tenantAssignment: RoleAssignment = {
   organizationId: "org-1",
   membershipOrganizationId: "org-1",
   membershipRole: "OW",
+  membershipStatus: "ACTIVE",
   organizationOwnerId: "user-1",
   permissionKeys: ["product:read"],
 };
@@ -46,6 +47,18 @@ test("tenant permission checks enforce permission and organization scope", () =>
     {
       allowed: false,
       reason: "PLATFORM_PERMISSION_ON_TENANT",
+      organizationId: "org-1",
+    },
+  );
+  assert.deepEqual(
+    evaluatePermission(
+      { ...tenantAssignment, membershipStatus: "INACTIVE" },
+      "product:read",
+      ["org-1"],
+    ),
+    {
+      allowed: false,
+      reason: "MEMBERSHIP_INACTIVE",
       organizationId: "org-1",
     },
   );

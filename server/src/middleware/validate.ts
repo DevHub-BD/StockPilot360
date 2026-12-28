@@ -21,3 +21,24 @@ export function validateBody(schema: ZodType): RequestHandler {
     next();
   };
 }
+
+export function validateQuery(schema: ZodType): RequestHandler {
+  return (request, response, next) => {
+    const result = schema.safeParse(request.query);
+
+    if (!result.success) {
+      response.status(400).json({
+        success: false,
+        message: "Query validation failed.",
+        issues: result.error.issues.map(({ path, message }) => ({
+          path,
+          message,
+        })),
+      });
+      return;
+    }
+
+    request.query = result.data as typeof request.query;
+    next();
+  };
+}

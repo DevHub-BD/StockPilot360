@@ -13,6 +13,7 @@ export interface RoleAssignment {
   organizationId: string | null;
   membershipOrganizationId: string | null;
   membershipRole: string | null;
+  membershipStatus: "ACTIVE" | "INACTIVE" | null;
   organizationOwnerId: string | null;
   permissionKeys: readonly string[];
 }
@@ -27,6 +28,7 @@ export interface AuthorizationContext {
 export type AuthorizationDenialReason =
   | "NO_ROLE_ASSIGNMENT"
   | "ROLE_INACTIVE"
+  | "MEMBERSHIP_INACTIVE"
   | "ROLE_ASSIGNMENT_MISMATCH"
   | "ROLE_SCOPE_MISMATCH"
   | "INVALID_PLATFORM_CONTEXT"
@@ -54,7 +56,7 @@ export interface PermissionDenialAudit {
 }
 
 export interface RbacRepository {
-  findAssignment(userId: string): Promise<RoleAssignment | null>;
+  findAssignment(userId: string, organizationId?: string): Promise<RoleAssignment | null>;
   writePermissionDenial(audit: PermissionDenialAudit): Promise<void>;
 }
 
@@ -96,6 +98,10 @@ export function evaluatePermission(
 
   if (!assignment.roleActive) {
     return deny("ROLE_INACTIVE");
+  }
+
+  if (assignment.membershipStatus === "INACTIVE") {
+    return deny("MEMBERSHIP_INACTIVE");
   }
 
   if (
@@ -200,9 +206,11 @@ export function assertOwnerRetained(
 }
 
 const prismaRbacRepository: RbacRepository = {
-  async findAssignment(userId) {
-    const assignment = await getPrismaClient().userRole.findUnique({
-      where: { userId },
+  async findAssignment(userId, organizationId) {
+    const assignment = await getPrismaClient().userRole.findFirst({
+      where: organizationId
+        ? { userId, organizationId, roleScope: "TENANT" }
+        : { userId, roleScope: "PLATFORM" },
       include: {
         role: {
           include: {
@@ -218,15 +226,19 @@ const prismaRbacRepository: RbacRepository = {
       return null;
     }
 
-    const membership =
-      await getPrismaClient().organizationMembership.findUnique({
-        where: { userId },
+    const membership = organizationId
+      ? await getPrismaClient().organizationMembership.findUnique({
+        where: {
+          organizationId_userId: { organizationId, userId },
+        },
         select: {
           organizationId: true,
           role: true,
+          status: true,
           organization: { select: { ownerId: true } },
         },
-      });
+      })
+      : null;
 
     return {
       userId: assignment.userId,
@@ -239,6 +251,7 @@ const prismaRbacRepository: RbacRepository = {
       membershipOrganizationId:
         membership?.organizationId ?? null,
       membershipRole: membership?.role ?? null,
+      membershipStatus: membership?.status ?? null,
       organizationOwnerId:
         membership?.organization.ownerId ?? null,
       permissionKeys: assignment.role.rolePermissions.map(
@@ -274,7 +287,12 @@ export class AuthorizationService {
     permissionKey: string,
     suppliedOrganizationIds: readonly string[] = [],
   ): Promise<AuthorizationDecision> {
-    const assignment = await this.repository.findAssignment(userId);
+    const tenantOrganizationId =
+      suppliedOrganizationIds.find((organizationId) => organizationId.length > 0);
+    const assignment = await this.repository.findAssignment(
+      userId,
+      tenantOrganizationId,
+    );
 
     if (
       assignment &&

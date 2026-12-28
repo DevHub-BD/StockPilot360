@@ -34,12 +34,12 @@ const organizationSummary = {
 
 export async function findOrganizationsForUser(userId: string) {
   return getPrismaClient().organization.findMany({
-    where: { memberships: { some: { userId } } },
+    where: { memberships: { some: { userId, status: "ACTIVE" } } },
     select: {
       ...organizationSummary,
       memberships: {
-        where: { userId },
-        select: { role: true },
+        where: { userId, status: "ACTIVE" },
+        select: { role: true, status: true },
       },
     },
     orderBy: { createdAt: "asc" },
@@ -53,7 +53,7 @@ export async function findOrganizationForUser(
   return getPrismaClient().organization.findFirst({
     where: {
       id: organizationId,
-      memberships: { some: { userId } },
+      memberships: { some: { userId, status: "ACTIVE" } },
     },
     select: organizationSummary,
   });
@@ -94,6 +94,7 @@ export async function findOrganizationMembers(organizationId: string) {
     select: {
       id: true,
       role: true,
+      status: true,
       createdAt: true,
       user: {
         select: { id: true, name: true, email: true },
@@ -163,7 +164,9 @@ async function actorPermissionKeys(
 ): Promise<string[]> {
   const [assignment, membership] = await Promise.all([
     transaction.userRole.findUnique({
-      where: { userId },
+      where: {
+        organizationId_userId: { organizationId, userId },
+      },
       include: {
         role: {
           include: {
@@ -175,10 +178,13 @@ async function actorPermissionKeys(
       },
     }),
     transaction.organizationMembership.findUnique({
-      where: { userId },
+      where: {
+        organizationId_userId: { organizationId, userId },
+      },
       select: {
         organizationId: true,
         role: true,
+        status: true,
         organization: { select: { ownerId: true } },
       },
     }),
@@ -187,6 +193,7 @@ async function actorPermissionKeys(
   if (
     !assignment ||
     !assignment.role.isActive ||
+    membership?.status !== "ACTIVE" ||
     assignment.roleScope !== "TENANT" ||
     assignment.role.scope !== "TENANT" ||
     assignment.organizationId !== organizationId ||
@@ -260,28 +267,6 @@ export async function createOrganization(
 ) {
   try {
     return await getPrismaClient().$transaction(async (transaction) => {
-      const existingMembership =
-        await transaction.organizationMembership.findUnique({
-          where: { userId: ownerId },
-          select: { id: true },
-        });
-      if (existingMembership) {
-        throw new ApiError(
-          409,
-          "This account already belongs to an organization.",
-        );
-      }
-      const existingRole = await transaction.userRole.findUnique({
-        where: { userId: ownerId },
-        select: { id: true },
-      });
-      if (existingRole) {
-        throw new ApiError(
-          409,
-          "This account already has an organization role assignment.",
-        );
-      }
-
       const ownerRole = await transaction.role.findFirst({
         where: {
           code: OrganizationRole.OW,
@@ -377,18 +362,19 @@ export async function addOrganizationMember(
       }
       const existingMembership =
         await transaction.organizationMembership.findUnique({
-          where: { userId: targetUser.id },
+          where: {
+            organizationId_userId: {
+              organizationId,
+              userId: targetUser.id,
+            },
+          },
           select: { id: true },
         });
       if (existingMembership) {
-        throw new ApiError(409, "This user already belongs to an organization.");
-      }
-      const existingRole = await transaction.userRole.findUnique({
-        where: { userId: targetUser.id },
-        select: { id: true },
-      });
-      if (existingRole) {
-        throw new ApiError(409, "This user already has a role assignment.");
+        throw new ApiError(
+          409,
+          "This user already belongs to this organization.",
+        );
       }
 
       const role = await transaction.role.findFirst({
@@ -425,6 +411,7 @@ export async function addOrganizationMember(
           organizationId,
           userId: targetUser.id,
           role: roleCode,
+          status: "ACTIVE",
         },
         select: { id: true, organizationId: true, userId: true, role: true },
       });
@@ -493,7 +480,6 @@ export async function removeOrganizationMember(
     await transaction.organizationMembership.delete({
       where: { id: membership.id },
     });
-    await transaction.session.deleteMany({ where: { userId: targetUserId } });
     await transaction.auditLog.create({
       data: {
         organizationId,
@@ -540,7 +526,12 @@ export async function assignOrganizationMemberRole(
           },
         }),
         transaction.userRole.findUnique({
-          where: { userId: targetUserId },
+          where: {
+            organizationId_userId: {
+              organizationId,
+              userId: targetUserId,
+            },
+          },
           select: { organizationId: true, roleScope: true },
         }),
         actorPermissionKeys(transaction, actorUserId, organizationId),
@@ -596,7 +587,12 @@ export async function assignOrganizationMemberRole(
       });
     }
     await transaction.userRole.upsert({
-      where: { userId: targetUserId },
+      where: {
+        organizationId_userId: {
+          organizationId,
+          userId: targetUserId,
+        },
+      },
       create: {
         id: randomUUID(),
         userId: targetUserId,

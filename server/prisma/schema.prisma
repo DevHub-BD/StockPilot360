@@ -24,6 +24,7 @@ model User {
   assignedUserRoles       UserRole[]               @relation("UserRoleAssigner")
   auditLogsAsActor        AuditLog[]               @relation("AuditActor")
   auditLogsAsTarget       AuditLog[]               @relation("AuditTarget")
+  performedStockMovements StockMovement[]
 
   @@unique([email])
   @@map("user")
@@ -126,6 +127,69 @@ enum RoleType {
   @@map("rbac_role_type")
 }
 
+enum MembershipStatus {
+  ACTIVE
+  INACTIVE
+
+  @@map("membership_status")
+}
+
+enum EntityStatus {
+  ACTIVE
+  INACTIVE
+  ARCHIVED
+
+  @@map("entity_status")
+}
+
+enum StockMovementType {
+  PURCHASE_RECEIPT
+  SALE_FULFILMENT
+  TRANSFER_OUT
+  TRANSFER_IN
+  ADJUSTMENT
+  CANCELLATION
+
+  @@map("stock_movement_type")
+}
+
+enum PurchaseStatus {
+  DRAFT
+  CONFIRMED
+  PARTIALLY_RECEIVED
+  RECEIVED
+  CANCELLED
+
+  @@map("purchase_status")
+}
+
+enum SaleStatus {
+  DRAFT
+  CONFIRMED
+  FULFILLED
+  CANCELLED
+
+  @@map("sale_status")
+}
+
+enum StockTransferStatus {
+  DRAFT
+  APPROVED
+  DISPATCHED
+  RECEIVED
+  CANCELLED
+
+  @@map("stock_transfer_status")
+}
+
+enum IdempotencyStatus {
+  IN_PROGRESS
+  COMPLETED
+  FAILED
+
+  @@map("idempotency_status")
+}
+
 model Role {
   id              String           @id @default(cuid())
   code            String?          @unique
@@ -185,7 +249,7 @@ model UserRole {
   membership       OrganizationMembership? @relation(fields: [organizationId, userId], references: [organizationId, userId], onDelete: Cascade)
   assignedBy       User?                   @relation("UserRoleAssigner", fields: [assignedByUserId], references: [id], onDelete: SetNull)
 
-  @@unique([userId])
+  @@unique([organizationId, userId])
   @@index([organizationId, roleId])
   @@index([assignedByUserId])
   @@map("user_role")
@@ -214,19 +278,31 @@ model AuditLog {
 }
 
 model Organization {
-  id          String                   @id
-  name        String
-  slug        String
-  type        OrganizationType
-  email       String
-  phone       String
-  ownerId     String                   @unique
-  owner       User                     @relation("OrganizationOwner", fields: [ownerId], references: [id], onDelete: Restrict)
-  memberships OrganizationMembership[]
-  roles       Role[]
-  auditLogs   AuditLog[]
-  createdAt   DateTime                 @default(now())
-  updatedAt   DateTime                 @updatedAt
+  id                 String                   @id
+  name               String
+  slug               String
+  type               OrganizationType
+  email              String
+  phone              String
+  ownerId            String                   @unique
+  owner              User                     @relation("OrganizationOwner", fields: [ownerId], references: [id], onDelete: Restrict)
+  memberships        OrganizationMembership[]
+  roles              Role[]
+  auditLogs          AuditLog[]
+  categories         Category[]
+  products           Product[]
+  warehouses         Warehouse[]
+  inventory          Inventory[]
+  stockMovements     StockMovement[]
+  suppliers          Supplier[]
+  purchases          Purchase[]
+  purchaseReceipts   PurchaseReceipt[]
+  customers          Customer[]
+  sales              Sale[]
+  stockTransfers     StockTransfer[]
+  idempotencyRecords IdempotencyRecord[]
+  createdAt          DateTime                 @default(now())
+  updatedAt          DateTime                 @updatedAt
 
   @@unique([slug])
   @@index([ownerId])
@@ -238,6 +314,7 @@ model OrganizationMembership {
   organizationId String
   userId         String
   role           OrganizationRole
+  status         MembershipStatus @default(ACTIVE)
   organization   Organization     @relation(fields: [organizationId], references: [id], onDelete: Cascade)
   user           User             @relation(fields: [userId], references: [id], onDelete: Cascade)
   userRoles      UserRole[]
@@ -245,7 +322,352 @@ model OrganizationMembership {
   updatedAt      DateTime         @updatedAt
 
   @@unique([organizationId, userId])
-  @@unique([userId])
-  @@index([organizationId])
+  @@unique([organizationId, id])
+  @@index([organizationId, status])
   @@map("organization_membership")
+}
+
+model Category {
+  id             String       @id @default(cuid())
+  organizationId String       @map("organisation_id")
+  parentId       String?      @map("parent_id")
+  name           String
+  description    String?
+  status         EntityStatus @default(ACTIVE)
+  organization   Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  parent         Category?    @relation("CategoryParent", fields: [organizationId, parentId], references: [organizationId, id], onDelete: Restrict)
+  children       Category[]   @relation("CategoryParent")
+  products       Product[]
+  createdAt      DateTime     @default(now()) @map("created_at")
+  updatedAt      DateTime     @updatedAt @map("updated_at")
+
+  @@unique([organizationId, id])
+  @@unique([organizationId, name])
+  @@index([organizationId, status])
+  @@index([organizationId, parentId])
+  @@map("category")
+}
+
+model Product {
+  id             String              @id @default(cuid())
+  organizationId String              @map("organisation_id")
+  categoryId     String?             @map("category_id")
+  sku            String
+  name           String
+  description    String?
+  costPrice      Decimal             @map("cost_price") @db.Decimal(14, 2)
+  sellingPrice   Decimal             @map("selling_price") @db.Decimal(14, 2)
+  reorderLevel   Decimal             @default(0) @map("reorder_level") @db.Decimal(14, 3)
+  status         EntityStatus        @default(ACTIVE)
+  organization   Organization        @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  category       Category?           @relation(fields: [organizationId, categoryId], references: [organizationId, id], onDelete: Restrict)
+  inventory      Inventory[]
+  stockMovements StockMovement[]
+  purchaseItems  PurchaseItem[]
+  saleItems      SaleItem[]
+  transferItems  StockTransferItem[]
+  createdAt      DateTime            @default(now()) @map("created_at")
+  updatedAt      DateTime            @updatedAt @map("updated_at")
+
+  @@unique([organizationId, id])
+  @@unique([organizationId, sku])
+  @@index([organizationId, status])
+  @@index([organizationId, categoryId])
+  @@map("product")
+}
+
+model Warehouse {
+  id                 String          @id @default(cuid())
+  organizationId     String          @map("organisation_id")
+  code               String
+  name               String
+  address            String?
+  status             EntityStatus    @default(ACTIVE)
+  organization       Organization    @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  inventory          Inventory[]
+  stockMovements     StockMovement[]
+  receivingPurchases Purchase[]      @relation("PurchaseWarehouse")
+  sales              Sale[]
+  transfersOut       StockTransfer[] @relation("TransferSource")
+  transfersIn        StockTransfer[] @relation("TransferDestination")
+  createdAt          DateTime        @default(now()) @map("created_at")
+  updatedAt          DateTime        @updatedAt @map("updated_at")
+
+  @@unique([organizationId, id])
+  @@unique([organizationId, code])
+  @@unique([organizationId, name])
+  @@index([organizationId, status])
+  @@map("warehouse")
+}
+
+model Inventory {
+  id               String          @id @default(cuid())
+  organizationId   String          @map("organisation_id")
+  productId        String          @map("product_id")
+  warehouseId      String          @map("warehouse_id")
+  quantity         Decimal         @default(0) @db.Decimal(14, 3)
+  reservedQuantity Decimal         @default(0) @map("reserved_quantity") @db.Decimal(14, 3)
+  organization     Organization    @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  product          Product         @relation(fields: [organizationId, productId], references: [organizationId, id], onDelete: Cascade)
+  warehouse        Warehouse       @relation(fields: [organizationId, warehouseId], references: [organizationId, id], onDelete: Cascade)
+  stockMovements   StockMovement[]
+  createdAt        DateTime        @default(now()) @map("created_at")
+  updatedAt        DateTime        @updatedAt @map("updated_at")
+
+  @@unique([organizationId, id])
+  @@unique([organizationId, productId, warehouseId])
+  @@index([organizationId, warehouseId])
+  @@index([organizationId, productId])
+  @@map("inventory")
+}
+
+model StockMovement {
+  id             String            @id @default(cuid())
+  organizationId String            @map("organisation_id")
+  inventoryId    String?           @map("inventory_id")
+  productId      String            @map("product_id")
+  warehouseId    String            @map("warehouse_id")
+  type           StockMovementType
+  quantity       Decimal           @db.Decimal(14, 3)
+  quantityBefore Decimal           @map("quantity_before") @db.Decimal(14, 3)
+  quantityAfter  Decimal           @map("quantity_after") @db.Decimal(14, 3)
+  referenceType  String?           @map("reference_type")
+  referenceId    String?           @map("reference_id")
+  performedById  String?           @map("performed_by_id")
+  organization   Organization      @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  inventory      Inventory?        @relation(fields: [organizationId, inventoryId], references: [organizationId, id], onDelete: Restrict)
+  product        Product           @relation(fields: [organizationId, productId], references: [organizationId, id], onDelete: Restrict)
+  warehouse      Warehouse         @relation(fields: [organizationId, warehouseId], references: [organizationId, id], onDelete: Restrict)
+  performedBy    User?             @relation(fields: [performedById], references: [id], onDelete: SetNull)
+  createdAt      DateTime          @default(now()) @map("created_at")
+
+  @@index([organizationId, warehouseId, createdAt])
+  @@index([organizationId, productId, createdAt])
+  @@index([organizationId, referenceType, referenceId])
+  @@map("stock_movement")
+}
+
+model Supplier {
+  id             String       @id @default(cuid())
+  organizationId String       @map("organisation_id")
+  name           String
+  email          String?
+  phone          String?
+  address        String?
+  status         EntityStatus @default(ACTIVE)
+  organization   Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  purchases      Purchase[]
+  createdAt      DateTime     @default(now()) @map("created_at")
+  updatedAt      DateTime     @updatedAt @map("updated_at")
+
+  @@unique([organizationId, id])
+  @@unique([organizationId, name])
+  @@index([organizationId, status])
+  @@map("supplier")
+}
+
+model Customer {
+  id             String       @id @default(cuid())
+  organizationId String       @map("organisation_id")
+  code           String
+  name           String
+  email          String?
+  phone          String?
+  address        String?
+  status         EntityStatus @default(ACTIVE)
+  organization   Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  sales          Sale[]
+  createdAt      DateTime     @default(now()) @map("created_at")
+  updatedAt      DateTime     @updatedAt @map("updated_at")
+
+  @@unique([organizationId, id])
+  @@unique([organizationId, code])
+  @@index([organizationId, status])
+  @@map("customer")
+}
+
+model Purchase {
+  id             String            @id @default(cuid())
+  organizationId String            @map("organisation_id")
+  supplierId     String            @map("supplier_id")
+  warehouseId    String            @map("warehouse_id")
+  orderNumber    String            @map("order_number")
+  status         PurchaseStatus    @default(DRAFT)
+  subtotal       Decimal           @default(0) @db.Decimal(14, 2)
+  taxAmount      Decimal           @default(0) @map("tax_amount") @db.Decimal(14, 2)
+  totalAmount    Decimal           @default(0) @map("total_amount") @db.Decimal(14, 2)
+  confirmedAt    DateTime?         @map("confirmed_at")
+  receivedAt     DateTime?         @map("received_at")
+  cancelledAt    DateTime?         @map("cancelled_at")
+  organization   Organization      @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  supplier       Supplier          @relation(fields: [organizationId, supplierId], references: [organizationId, id], onDelete: Restrict)
+  warehouse      Warehouse         @relation("PurchaseWarehouse", fields: [organizationId, warehouseId], references: [organizationId, id], onDelete: Restrict)
+  items          PurchaseItem[]
+  receipts       PurchaseReceipt[]
+  createdAt      DateTime          @default(now()) @map("created_at")
+  updatedAt      DateTime          @updatedAt @map("updated_at")
+
+  @@unique([organizationId, id])
+  @@unique([organizationId, orderNumber])
+  @@index([organizationId, status, createdAt])
+  @@index([organizationId, supplierId])
+  @@map("purchase")
+}
+
+model PurchaseItem {
+  id               String                @id @default(cuid())
+  organizationId   String                @map("organisation_id")
+  purchaseId       String                @map("purchase_id")
+  productId        String                @map("product_id")
+  quantity         Decimal               @db.Decimal(14, 3)
+  receivedQuantity Decimal               @default(0) @map("received_quantity") @db.Decimal(14, 3)
+  unitCost         Decimal               @map("unit_cost") @db.Decimal(14, 2)
+  lineTotal        Decimal               @map("line_total") @db.Decimal(14, 2)
+  purchase         Purchase              @relation(fields: [organizationId, purchaseId], references: [organizationId, id], onDelete: Cascade)
+  product          Product               @relation(fields: [organizationId, productId], references: [organizationId, id], onDelete: Restrict)
+  receiptItems     PurchaseReceiptItem[]
+
+  @@unique([organizationId, id])
+  @@unique([organizationId, purchaseId, id])
+  @@unique([organizationId, purchaseId, productId])
+  @@index([organizationId, productId])
+  @@map("purchase_item")
+}
+
+model PurchaseReceipt {
+  id             String                @id @default(cuid())
+  organizationId String                @map("organisation_id")
+  purchaseId     String                @map("purchase_id")
+  receivedAt     DateTime              @default(now()) @map("received_at")
+  organization   Organization          @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  purchase       Purchase              @relation(fields: [organizationId, purchaseId], references: [organizationId, id], onDelete: Cascade)
+  items          PurchaseReceiptItem[]
+
+  @@unique([organizationId, id])
+  @@unique([organizationId, purchaseId, id])
+  @@index([organizationId, purchaseId])
+  @@map("purchase_receipt")
+}
+
+model PurchaseReceiptItem {
+  id             String          @id @default(cuid())
+  organizationId String          @map("organisation_id")
+  purchaseId     String          @map("purchase_id")
+  receiptId      String          @map("receipt_id")
+  purchaseItemId String          @map("purchase_item_id")
+  quantity       Decimal         @db.Decimal(14, 3)
+  receipt        PurchaseReceipt @relation(fields: [organizationId, purchaseId, receiptId], references: [organizationId, purchaseId, id], onDelete: Cascade)
+  purchaseItem   PurchaseItem    @relation(fields: [organizationId, purchaseId, purchaseItemId], references: [organizationId, purchaseId, id], onDelete: Restrict)
+
+  @@unique([organizationId, id])
+  @@unique([organizationId, receiptId, purchaseItemId])
+  @@map("purchase_receipt_item")
+}
+
+model Sale {
+  id             String       @id @default(cuid())
+  organizationId String       @map("organisation_id")
+  customerId     String?      @map("customer_id")
+  warehouseId    String       @map("warehouse_id")
+  saleNumber     String       @map("sale_number")
+  status         SaleStatus   @default(DRAFT)
+  subtotal       Decimal      @default(0) @db.Decimal(14, 2)
+  taxAmount      Decimal      @default(0) @map("tax_amount") @db.Decimal(14, 2)
+  totalAmount    Decimal      @default(0) @map("total_amount") @db.Decimal(14, 2)
+  confirmedAt    DateTime?    @map("confirmed_at")
+  fulfilledAt    DateTime?    @map("fulfilled_at")
+  cancelledAt    DateTime?    @map("cancelled_at")
+  organization   Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  customer       Customer?    @relation(fields: [organizationId, customerId], references: [organizationId, id], onDelete: Restrict)
+  warehouse      Warehouse    @relation(fields: [organizationId, warehouseId], references: [organizationId, id], onDelete: Restrict)
+  items          SaleItem[]
+  createdAt      DateTime     @default(now()) @map("created_at")
+  updatedAt      DateTime     @updatedAt @map("updated_at")
+
+  @@unique([organizationId, id])
+  @@unique([organizationId, saleNumber])
+  @@index([organizationId, status, createdAt])
+  @@index([organizationId, customerId])
+  @@map("sale")
+}
+
+model SaleItem {
+  id                String  @id @default(cuid())
+  organizationId    String  @map("organisation_id")
+  saleId            String  @map("sale_id")
+  productId         String  @map("product_id")
+  quantity          Decimal @db.Decimal(14, 3)
+  fulfilledQuantity Decimal @default(0) @map("fulfilled_quantity") @db.Decimal(14, 3)
+  unitPrice         Decimal @map("unit_price") @db.Decimal(14, 2)
+  lineTotal         Decimal @map("line_total") @db.Decimal(14, 2)
+  sale              Sale    @relation(fields: [organizationId, saleId], references: [organizationId, id], onDelete: Cascade)
+  product           Product @relation(fields: [organizationId, productId], references: [organizationId, id], onDelete: Restrict)
+
+  @@unique([organizationId, id])
+  @@unique([organizationId, saleId, productId])
+  @@index([organizationId, productId])
+  @@map("sale_item")
+}
+
+model StockTransfer {
+  id                     String              @id @default(cuid())
+  organizationId         String              @map("organisation_id")
+  sourceWarehouseId      String              @map("source_warehouse_id")
+  destinationWarehouseId String              @map("destination_warehouse_id")
+  transferNumber         String              @map("transfer_number")
+  status                 StockTransferStatus @default(DRAFT)
+  approvedAt             DateTime?           @map("approved_at")
+  dispatchedAt           DateTime?           @map("dispatched_at")
+  receivedAt             DateTime?           @map("received_at")
+  cancelledAt            DateTime?           @map("cancelled_at")
+  organization           Organization        @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  sourceWarehouse        Warehouse           @relation("TransferSource", fields: [organizationId, sourceWarehouseId], references: [organizationId, id], onDelete: Restrict)
+  destinationWarehouse   Warehouse           @relation("TransferDestination", fields: [organizationId, destinationWarehouseId], references: [organizationId, id], onDelete: Restrict)
+  items                  StockTransferItem[]
+  createdAt              DateTime            @default(now()) @map("created_at")
+  updatedAt              DateTime            @updatedAt @map("updated_at")
+
+  @@unique([organizationId, id])
+  @@unique([organizationId, transferNumber])
+  @@index([organizationId, status, createdAt])
+  @@index([organizationId, sourceWarehouseId])
+  @@index([organizationId, destinationWarehouseId])
+  @@map("stock_transfer")
+}
+
+model StockTransferItem {
+  id               String        @id @default(cuid())
+  organizationId   String        @map("organisation_id")
+  transferId       String        @map("transfer_id")
+  productId        String        @map("product_id")
+  quantity         Decimal       @db.Decimal(14, 3)
+  receivedQuantity Decimal       @default(0) @map("received_quantity") @db.Decimal(14, 3)
+  transfer         StockTransfer @relation(fields: [organizationId, transferId], references: [organizationId, id], onDelete: Cascade)
+  product          Product       @relation(fields: [organizationId, productId], references: [organizationId, id], onDelete: Restrict)
+
+  @@unique([organizationId, id])
+  @@unique([organizationId, transferId, productId])
+  @@index([organizationId, productId])
+  @@map("stock_transfer_item")
+}
+
+model IdempotencyRecord {
+  id             String            @id @default(cuid())
+  organizationId String            @map("organisation_id")
+  operation      String
+  key            String
+  requestHash    String            @map("request_hash")
+  entityType     String            @map("entity_type")
+  entityId       String            @map("entity_id")
+  status         IdempotencyStatus @default(IN_PROGRESS)
+  response       Json?
+  error          Json?
+  organization   Organization      @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  createdAt      DateTime          @default(now()) @map("created_at")
+  updatedAt      DateTime          @updatedAt @map("updated_at")
+
+  @@unique([organizationId, operation, key])
+  @@index([organizationId, entityType, entityId])
+  @@index([organizationId, status])
+  @@map("idempotency_record")
 }
