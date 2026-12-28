@@ -4,9 +4,9 @@
 
 1. Copy `.env.example` to `.env` and configure `DATABASE_URL` and `BETTER_AUTH_URL`.
    The API must use the same database as the client auth application.
-2. Copy `client/.env.example` to both `client/.env.local` (Next.js) and
-   `client/.env` (Prisma CLI), and set matching database and auth values, plus
-   `NEXT_PUBLIC_API_URL=http://localhost:5000`.
+2. Copy `client/.env.example` to `client/.env.local` (used by Next.js, the
+   Prisma CLI, and the demo seed) and set matching database and auth values,
+   plus `NEXT_PUBLIC_API_URL=http://localhost:5000`.
 3. Apply the additive schema migration from `client/` with `npx prisma migrate deploy`.
 4. Run `npm run dev` from `server/`.
 
@@ -17,17 +17,31 @@ applying migrations:
 
 ```powershell
 $env:SEED_DEMO_USERS = "true"
+$env:SEED_DEMO_PASSWORD = "<choose-a-demo-password>"
 npm run seed:demo
 ```
 
-The idempotent seed creates the nine
-requested demo roles, a second organization with its own Owner, and uses the
-demo-only password `StockPilot360-Demo-Only!`. Existing demo accounts are not
-re-provisioned with a new password. Enable login form prefill only in this demo
-environment with `NEXT_PUBLIC_ENABLE_DEMO_CREDENTIALS=true`.
+The idempotent seed creates the nine documented demo accounts
+(`sa@stockpilot360.demo`, `owner@demotraders.demo`, `admin@demotraders.demo`,
+`inventory@demotraders.demo`, `warehouse@demotraders.demo`,
+`procurement@demotraders.demo`, `sales@demotraders.demo`,
+`finance@demotraders.demo`, `viewer@demotraders.demo`) in "Demo Traders Ltd",
+plus a second company/owner (`owner2@demotraders.demo`) for cross-company
+isolation tests. The demo password comes only from `SEED_DEMO_PASSWORD` and is
+not stored in source code. Existing demo accounts are not re-provisioned with a
+new password. Login form prefill can be enabled only in a disposable demo
+environment with `NEXT_PUBLIC_ENABLE_DEMO_CREDENTIALS=true`, `NEXT_PUBLIC_DEMO_EMAIL`
+and `NEXT_PUBLIC_DEMO_PASSWORD`.
 
-The demo credentials are public test credentials. Never seed them into a
-production database or use this password for a real account.
+New companies are created on a 14-day `TRIAL` plan. When the trial expires,
+tenant business APIs return `403 TRIAL_EXPIRED`; the Owner (and Org Admin) can
+still view `/subscription`. Super Admin can update plans with
+`PATCH /api/admin/organizations/:organizationId/plan`.
+
+Owner or Org Admin can invite users by email and role through
+`POST /api/users/invite`. The response returns an invite link
+(`/accept-invite?token=...`) because no mail provider is configured in MVP;
+the invited user sets a password on that page and becomes active.
 
 `/api/me` returns the authenticated user, current tenant, role, and effective
 permissions. Protected API routes derive tenant scope from the validated Better

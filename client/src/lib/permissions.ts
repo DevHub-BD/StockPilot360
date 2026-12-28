@@ -79,6 +79,7 @@ export const ALL_PERMISSIONS = [
   "platform:suspend",
   "platform:plan_manage",
   "platform:analytics_read",
+  "platform:audit_read",
 ] as const;
 
 export type Permission = (typeof ALL_PERMISSIONS)[number];
@@ -95,27 +96,20 @@ export const ROLE_PERMISSIONS: Record<SystemRole, readonly Permission[]> = {
     "platform:suspend",
     "platform:plan_manage",
     "platform:analytics_read",
+    "platform:audit_read",
   ],
   OWNER: TENANT_PERMISSIONS,
   ORG_ADMIN: [
     "organisation:read",
+    "organisation:update",
     "settings:read",
+    "settings:update",
     "subscription:view",
     "user:read",
     "user:create",
     "user:update",
     "user:disable",
     "role:manage",
-    "product:read",
-    "stock:read",
-    "warehouse:read",
-    "transfer:read",
-    "supplier:read",
-    "purchase_order:read",
-    "sales_order:read",
-    "intelligence:read",
-    "report:read",
-    "report:export",
     "audit:read",
   ],
   INVENTORY_MANAGER: [
@@ -129,13 +123,6 @@ export const ROLE_PERMISSIONS: Record<SystemRole, readonly Permission[]> = {
     "stock:adjust",
     "stock:count",
     "warehouse:read",
-    "transfer:read",
-    "transfer:create",
-    "supplier:read",
-    "purchase_order:read",
-    "sales_order:read",
-    "return:read",
-    "return:inspect",
     "intelligence:read",
     "report:read",
     "report:export",
@@ -143,7 +130,6 @@ export const ROLE_PERMISSIONS: Record<SystemRole, readonly Permission[]> = {
   WAREHOUSE_MANAGER: [
     "product:read",
     "stock:read",
-    "stock:count",
     "warehouse:read",
     "warehouse:manage",
     "transfer:read",
@@ -151,6 +137,8 @@ export const ROLE_PERMISSIONS: Record<SystemRole, readonly Permission[]> = {
     "transfer:approve",
     "transfer:dispatch",
     "transfer:receive",
+    "supplier:read",
+    "purchase_order:read",
     "grn:create",
     "sales_order:read",
     "dispatch:create",
@@ -159,64 +147,47 @@ export const ROLE_PERMISSIONS: Record<SystemRole, readonly Permission[]> = {
     "return:inspect",
     "intelligence:read",
     "report:read",
-    "report:export",
   ],
   PROCUREMENT_OFFICER: [
     "product:read",
     "stock:read",
     "warehouse:read",
-    "transfer:read",
     "supplier:read",
     "supplier:manage",
     "purchase_order:read",
     "purchase_order:create",
     "grn:create",
-    "intelligence:read",
-    "report:read",
-    "report:export",
   ],
   SALES_MANAGER: [
     "product:read",
     "stock:read",
     "warehouse:read",
-    "transfer:read",
-    "purchase_order:read",
     "sales_order:read",
     "sales_order:create",
     "sales_order:update",
     "reservation:manage",
     "return:read",
     "return:create",
-    "intelligence:read",
-    "report:read",
-    "report:export",
   ],
   FINANCE_OFFICER: [
     "product:read",
     "stock:read",
     "warehouse:read",
-    "transfer:read",
     "supplier:read",
+    "purchase_order:read",
     "supplier_payment:create",
-    "sales_order:read",
     "finance:read",
     "finance:export",
     "report:read",
     "report:export",
     "audit:read",
-    "intelligence:read",
   ],
   VIEWER: [
     "product:read",
     "stock:read",
     "warehouse:read",
-    "transfer:read",
-    "purchase_order:read",
-    "supplier:read",
     "sales_order:read",
-    "intelligence:read",
     "report:read",
-    "report:export",
     "audit:read",
   ],
 };
@@ -266,4 +237,38 @@ export function canGrantPermissions(
       !permission.startsWith("platform:") &&
       permission !== "organisation:suspend",
   );
+}
+
+const ORG_ADMIN_ASSIGNABLE_SYSTEM_ROLES: readonly SystemRole[] = [
+  "INVENTORY_MANAGER",
+  "WAREHOUSE_MANAGER",
+  "PROCUREMENT_OFFICER",
+  "SALES_MANAGER",
+  "FINANCE_OFFICER",
+  "VIEWER",
+];
+
+/**
+ * Who may create/invite or assign a role (Role-Wise spec section 8):
+ * - Super Admin can never be assigned by a tenant user.
+ * - Owner can assign any tenant system role and any custom role whose
+ *   permissions they hold.
+ * - Org Admin can assign operational system roles but never Owner/Org Admin,
+ *   and can only assign custom roles within their own permissions.
+ */
+export function canAssignRole(
+  actorRole: string,
+  actorPermissions: readonly string[],
+  targetRole: string,
+  targetPermissions: readonly string[],
+) {
+  if (targetRole === "SUPER_ADMIN") return false;
+  if (isSystemRole(targetRole)) {
+    if (actorRole === "OWNER") return true;
+    if (actorRole === "ORG_ADMIN") {
+      return ORG_ADMIN_ASSIGNABLE_SYSTEM_ROLES.includes(targetRole);
+    }
+    return canGrantPermissions(actorPermissions, targetPermissions);
+  }
+  return canGrantPermissions(actorPermissions, targetPermissions);
 }

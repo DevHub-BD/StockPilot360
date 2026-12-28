@@ -21,7 +21,7 @@ export default async function DashboardLayout({
     redirect("/login");
   }
   if ("role" in session.user && session.user.role === "SUPER_ADMIN") {
-    redirect("/admin");
+    redirect("/platform/dashboard");
   }
   if ("status" in session.user && session.user.status !== "ACTIVE") {
     redirect("/login");

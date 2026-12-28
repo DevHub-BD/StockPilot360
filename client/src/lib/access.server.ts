@@ -22,7 +22,9 @@ export async function getPageAccess(
       role: true,
       status: true,
       organizationId: true,
-      organization: { select: { status: true } },
+      organization: {
+        select: { status: true, plan: true, trialEndsAt: true },
+      },
     },
   });
 
@@ -31,13 +33,24 @@ export async function getPageAccess(
     redirect("/login");
   }
 
+  const trialExpired =
+    user.organizationId !== null &&
+    user.organization?.plan === "TRIAL" &&
+    user.organization.trialEndsAt !== null &&
+    user.organization.trialEndsAt.getTime() < Date.now();
+
+  if (trialExpired && permission !== "subscription:view") {
+    if (user.role === "OWNER") redirect("/subscription");
+    return false;
+  }
+
   if (platformOnly) {
     return user.role === "SUPER_ADMIN" && user.organizationId === null;
   }
 
   if (user.role === "SUPER_ADMIN") {
     if (user.organizationId !== null) redirect("/login");
-    redirect("/admin");
+    redirect("/platform/dashboard");
   }
   if (!user.organizationId) redirect("/onboarding");
 

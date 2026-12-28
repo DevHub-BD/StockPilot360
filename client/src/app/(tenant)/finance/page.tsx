@@ -1,4 +1,9 @@
-import TenantPagePlaceholder from "@/components/layout/TenantPagePlaceholder";
-export default function FinancePage() {
-  return <TenantPagePlaceholder title="Finance" permission="finance:read" description="Payments, expenses, and financial reports will appear here." />;
+import PermissionDenied from "@/components/layout/PermissionDenied";
+import { FinanceWorkspace } from "@/features/finance";
+import { getPageAccess } from "@/lib/access.server";
+
+export default async function FinancePage() {
+  const allowed = await getPageAccess("finance:read");
+  if (!allowed) return <PermissionDenied />;
+  return <FinanceWorkspace />;
 }

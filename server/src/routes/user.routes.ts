@@ -13,6 +13,7 @@ import {
   updateOrganizationRole,
   updateUserStatus,
 } from "../controllers/user.controller";
+import { inviteOrganizationUser } from "../controllers/invite.controller";
 import { authenticate, requireTenantUser } from "../middleware/auth";
 import { requirePermission } from "../middleware/permissions";
 
@@ -46,6 +47,13 @@ router.post(
   requireTenantUser,
   requirePermission("user:create"),
   addOrganizationUser,
+);
+router.post(
+  "/users/invite",
+  authenticate,
+  requireTenantUser,
+  requirePermission("user:create"),
+  inviteOrganizationUser,
 );
 router.patch(
   "/users/:userId/role",

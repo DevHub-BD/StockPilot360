@@ -4,6 +4,14 @@ import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { authClient } from "@/lib/auth-client";
+import { apiClient } from "@/lib/api/client";
+import type { AccessProfile } from "@/lib/permissions";
+
+const BLOCKED_MESSAGES: Record<string, string> = {
+  ACCOUNT_DISABLED: "Your account is disabled. Contact your admin.",
+  ORGANIZATION_SUSPENDED: "Your company account is suspended.",
+  INVALID_CREDENTIALS: "Invalid email or password.",
+};
 
 export default function LoginPage() {
   const router = useRouter();
@@ -11,10 +19,10 @@ export default function LoginPage() {
   const demoCredentialsEnabled =
     process.env.NEXT_PUBLIC_ENABLE_DEMO_CREDENTIALS === "true";
   const [email, setEmail] = useState(
-    demoCredentialsEnabled ? "viewer@stockpilot360.com" : "",
+    demoCredentialsEnabled ? process.env.NEXT_PUBLIC_DEMO_EMAIL ?? "" : "",
   );
   const [password, setPassword] = useState(
-    demoCredentialsEnabled ? "StockPilot360-Demo-Only!" : "",
+    demoCredentialsEnabled ? process.env.NEXT_PUBLIC_DEMO_PASSWORD ?? "" : "",
   );
   const [showPassword, setShowPassword] = useState(false);
   const [rememberMe, setRememberMe] = useState(true);
@@ -33,18 +41,40 @@ export default function LoginPage() {
     setLoading(true);
 
     try {
-      const { error } = await authClient.signIn.email({
+      const { data, error } = await authClient.signIn.email({
         email,
         password,
         rememberMe,
       });
 
       if (error) {
-        setError(error.message || "Invalid email or password.");
+        const code = (error as { code?: string }).code;
+        setError(
+          (code && BLOCKED_MESSAGES[code]) ||
+            error.message ||
+            "Invalid email or password.",
+        );
         return;
       }
 
-      router.push("/dashboard");
+      let destination = "/dashboard";
+      try {
+        const profile = await apiClient<AccessProfile>("/api/me");
+        if (profile.role === "SUPER_ADMIN" && profile.organizationId === null) {
+          destination = "/platform/dashboard";
+        } else if (!profile.organizationId) {
+          destination = "/onboarding";
+        }
+      } catch {
+        const user = (data as { user?: { role?: string; organizationId?: string | null } } | null)?.user;
+        if (user?.role === "SUPER_ADMIN") {
+          destination = "/platform/dashboard";
+        } else if (user && user.organizationId === null) {
+          destination = "/onboarding";
+        }
+      }
+
+      router.push(destination);
       router.refresh();
     } catch {
       setError("Something went wrong. Please try again.");

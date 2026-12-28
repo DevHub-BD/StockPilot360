@@ -3,6 +3,7 @@ import { randomUUID } from "node:crypto";
 import type { Request, Response } from "express";
 import { getPool } from "../config/db";
 import {
+  canAssignRole,
   canGrantPermissions,
   getRolePermissions,
   isPermission,
@@ -65,17 +66,15 @@ export async function listRoles(request: Request, response: Response) {
 
   const systemRoles = SYSTEM_ROLES
     .filter((role) => role !== "SUPER_ADMIN")
-    .map((role) => ({
-      id: role,
-      name: role,
-      permissions: getRolePermissions(role).filter((permission) =>
-        actor.permissions.includes(permission),
-      ),
-      assignable: canGrantPermissions(
-        actor.permissions,
-        getRolePermissions(role),
-      ),
-    }))
+    .map((role) => {
+      const permissions = getRolePermissions(role);
+      return {
+        id: role,
+        name: role,
+        permissions,
+        assignable: canAssignRole(actor.role, actor.permissions, role, permissions),
+      };
+    })
     .filter((role) => role.assignable);
 
   const customRoles = await getPool().query<{
@@ -97,7 +96,7 @@ export async function listRoles(request: Request, response: Response) {
       ...customRoles.rows.map((role) => ({
         ...role,
         assignable: role.isActive &&
-          canGrantPermissions(actor.permissions, role.permissions),
+          canAssignRole(actor.role, actor.permissions, role.id, role.permissions),
       })),
     ],
     permissionCatalog: actor.permissions.filter((permission) =>
@@ -158,13 +157,13 @@ export async function addOrganizationUser(
     permissions = customRole.rows[0].permissions;
   }
 
-  if (!canGrantPermissions(actor.permissions, permissions)) {
+  if (!canAssignRole(actor.role, actor.permissions, role, permissions)) {
     await recordDenied(request, "user:add_to_organization", "user:create", {
       attemptedRole: role,
     });
     response.status(403).json({
       code: "PERMISSION_DENIED",
-      message: "You cannot grant permissions you do not have.",
+      message: "You cannot assign a role with permissions you do not have.",
     });
     return;
   }
@@ -192,14 +191,14 @@ export async function addOrganizationUser(
         });
         return;
       }
-      if (!canGrantPermissions(actor.permissions, currentRole.rows[0].permissions)) {
+      if (!canAssignRole(actor.role, actor.permissions, role, currentRole.rows[0].permissions)) {
         await connection.query("ROLLBACK");
         await recordDenied(request, "user:add_to_organization", "user:create", {
           attemptedRole: role,
         });
         response.status(403).json({
           code: "PERMISSION_DENIED",
-          message: "You cannot grant permissions you do not have.",
+          message: "You cannot assign a role with permissions you do not have.",
         });
         return;
       }
@@ -667,14 +666,14 @@ export async function updateUserRole(request: Request, response: Response) {
     targetPermissions = role.rows[0].permissions;
   }
 
-  if (!canGrantPermissions(actor.permissions, targetPermissions)) {
+  if (!canAssignRole(actor.role, actor.permissions, nextRole, targetPermissions)) {
     await recordDenied(request, "user:role_update", "role:manage", {
       targetUserId,
       attemptedRole: nextRole,
     });
     response.status(403).json({
       code: "PERMISSION_DENIED",
-      message: "You cannot grant permissions you do not have.",
+      message: "You cannot assign a role with permissions you do not have.",
     });
     return;
   }
@@ -702,7 +701,7 @@ export async function updateUserRole(request: Request, response: Response) {
         });
         return;
       }
-      if (!canGrantPermissions(actor.permissions, currentRole.rows[0].permissions)) {
+      if (!canAssignRole(actor.role, actor.permissions, nextRole, currentRole.rows[0].permissions)) {
         await connection.query("ROLLBACK");
         await recordDenied(request, "user:role_update", "role:manage", {
           targetUserId,
@@ -710,7 +709,7 @@ export async function updateUserRole(request: Request, response: Response) {
         });
         response.status(403).json({
           code: "PERMISSION_DENIED",
-          message: "You cannot grant permissions you do not have.",
+          message: "You cannot assign a role with permissions you do not have.",
         });
         return;
       }

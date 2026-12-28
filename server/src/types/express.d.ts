@@ -9,6 +9,8 @@ declare global {
         status: string;
         organizationId: string | null;
         organizationName: string | null;
+        organizationPlan: string | null;
+        trialExpired: boolean;
         permissions: readonly string[];
       };
     }

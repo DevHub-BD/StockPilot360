@@ -1,1 +1,1 @@
-export {};
+export { default as AuditWorkspace } from "./AuditWorkspace";

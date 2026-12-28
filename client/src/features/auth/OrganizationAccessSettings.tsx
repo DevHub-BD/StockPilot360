@@ -35,6 +35,7 @@ export default function OrganizationAccessSettings() {
   const [selections, setSelections] = useState<Record<string, string>>({});
   const [email, setEmail] = useState("");
   const [inviteRole, setInviteRole] = useState("");
+  const [inviteLink, setInviteLink] = useState("");
   const [roleName, setRoleName] = useState("");
   const [editingRoleId, setEditingRoleId] = useState<string | null>(null);
   const [selectedPermissions, setSelectedPermissions] = useState<string[]>([]);
@@ -130,16 +131,27 @@ export default function OrganizationAccessSettings() {
     event.preventDefault();
     setError("");
     setNotice("");
+    setInviteLink("");
     try {
-      await apiClient("/api/users", {
+      const result = await apiClient<{
+        added?: boolean;
+        invited?: boolean;
+        invitePath?: string;
+      }>("/api/users/invite", {
         method: "POST",
         body: JSON.stringify({ email, role: inviteRole }),
       });
       setEmail("");
-      setNotice("Registered account added to this organization.");
+      if (result.invited && result.invitePath) {
+        const link = `${window.location.origin}${result.invitePath}`;
+        setInviteLink(link);
+        setNotice("Invitation created. Share this link with the new user so they can set a password.");
+      } else {
+        setNotice("Existing account added to this organization.");
+      }
       await loadData();
     } catch (cause) {
-      setError(cause instanceof Error ? cause.message : "Could not add user.");
+      setError(cause instanceof Error ? cause.message : "Could not invite user.");
     }
   };
 
@@ -216,6 +228,23 @@ export default function OrganizationAccessSettings() {
 
       {error && <p role="alert" className="rounded-lg bg-red-50 p-3 text-sm text-red-700">{error}</p>}
       {notice && <p role="status" className="rounded-lg bg-green-50 p-3 text-sm text-green-700">{notice}</p>}
+      {inviteLink && (
+        <div className="flex flex-col gap-2 rounded-lg border border-blue-200 bg-blue-50 p-3 sm:flex-row sm:items-center">
+          <input
+            readOnly
+            value={inviteLink}
+            aria-label="Invitation link"
+            className="min-w-0 flex-1 rounded-md border border-blue-200 bg-white px-3 py-2 text-xs text-slate-700"
+          />
+          <button
+            type="button"
+            onClick={() => void navigator.clipboard?.writeText(inviteLink)}
+            className="rounded-md bg-blue-600 px-3 py-2 text-xs font-semibold text-white hover:bg-blue-700"
+          >
+            Copy link
+          </button>
+        </div>
+      )}
 
       {canCreateUsers && canManageRoles && (
         <form onSubmit={addUser} className="flex flex-col gap-3 rounded-xl border bg-white p-5 sm:flex-row">
@@ -224,7 +253,7 @@ export default function OrganizationAccessSettings() {
             required
             value={email}
             onChange={(event) => setEmail(event.target.value)}
-            placeholder="Existing registered user email"
+            placeholder="Email address to invite"
             className="min-w-0 flex-1 rounded-lg border px-3 py-2 text-sm"
           />
           <select
@@ -237,7 +266,7 @@ export default function OrganizationAccessSettings() {
               <option key={role.id} value={role.id}>{role.name}</option>
             ))}
           </select>
-          <Button type="submit" disabled={loading || !inviteRole}>Add account</Button>
+          <Button type="submit" disabled={loading || !inviteRole}>Invite user</Button>
         </form>
       )}
 

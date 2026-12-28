@@ -70,9 +70,12 @@ export async function authenticate(
       organizationId: string | null;
       organizationName: string | null;
       organizationStatus: string | null;
+      organizationPlan: string | null;
+      trialEndsAt: Date | null;
     }>(
       `SELECT u.id, u.name, u.email, u.role, u.status, u."organizationId",
-              o.name AS "organizationName", o.status AS "organizationStatus"
+              o.name AS "organizationName", o.status AS "organizationStatus",
+              o.plan AS "organizationPlan", o."trialEndsAt" AS "trialEndsAt"
        FROM "user" u
        LEFT JOIN organization o ON o.id = u."organizationId"
        WHERE u.id = $1`,
@@ -96,6 +99,8 @@ export async function authenticate(
         status: user.status,
         organizationId: user.organizationId,
         organizationName: user.organizationName,
+        organizationPlan: user.organizationPlan,
+        trialExpired: false,
         permissions: [],
       };
       await recordDenied(request, `${request.method} ${request.path}`, null, {
@@ -103,7 +108,7 @@ export async function authenticate(
       });
       response.status(401).json({
         code: "UNAUTHORIZED",
-        message: "This account is unavailable.",
+        message: "Your account is disabled. Contact your admin.",
       });
       return;
     }
@@ -123,6 +128,8 @@ export async function authenticate(
         status: user.status,
         organizationId: user.organizationId,
         organizationName: user.organizationName,
+        organizationPlan: user.organizationPlan,
+        trialExpired: false,
         permissions: [],
       };
       await recordDenied(request, `${request.method} ${request.path}`, null, {
@@ -130,7 +137,7 @@ export async function authenticate(
       });
       response.status(403).json({
         code: "ORGANIZATION_SUSPENDED",
-        message: "This organization is suspended. Contact the platform administrator.",
+        message: "Your company account is suspended.",
       });
       return;
     }
@@ -151,6 +158,12 @@ export async function authenticate(
         ) ?? [];
     }
 
+    const trialExpired =
+      user.organizationId !== null &&
+      user.organizationPlan === "TRIAL" &&
+      user.trialEndsAt !== null &&
+      user.trialEndsAt.getTime() < Date.now();
+
     request.auth = {
       userId: user.id,
       name: user.name,
@@ -159,6 +172,8 @@ export async function authenticate(
       status: user.status,
       organizationId: user.organizationId,
       organizationName: user.organizationName,
+      organizationPlan: user.organizationPlan,
+      trialExpired,
       permissions,
     };
     next();
@@ -218,6 +233,21 @@ export async function requireTenantUser(
     response.status(403).json({
       code: "PERMISSION_DENIED",
       message: "You do not have permission to access this organization.",
+    });
+    return;
+  }
+
+  if (request.auth.trialExpired) {
+    await recordDenied(
+      request,
+      `${request.method} ${request.path}`,
+      null,
+      { reason: "TRIAL_EXPIRED" },
+    );
+    response.status(403).json({
+      code: "TRIAL_EXPIRED",
+      message:
+        "Your trial or subscription has expired. Business work is blocked until the plan is renewed.",
     });
     return;
   }

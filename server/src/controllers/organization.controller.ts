@@ -79,8 +79,8 @@ export async function createOrganization(request: Request, response: Response) {
 
     await connection.query(
       `INSERT INTO organization
-         (id, name, slug, type, email, phone, "ownerId", "updatedAt")
-       VALUES ($1, $2, $3, $4, $5, $6, $7, NOW())`,
+         (id, name, slug, type, email, phone, "ownerId", status, plan, "trialEndsAt", "updatedAt")
+       VALUES ($1, $2, $3, $4, $5, $6, $7, 'ACTIVE', 'TRIAL', NOW() + INTERVAL '14 days', NOW())`,
       [
         organizationId,
         name.trim(),
@@ -114,6 +114,7 @@ export async function createOrganization(request: Request, response: Response) {
       name: name.trim(),
       slug,
       type,
+      plan: "TRIAL",
     });
   } catch (error) {
     await connection.query("ROLLBACK");

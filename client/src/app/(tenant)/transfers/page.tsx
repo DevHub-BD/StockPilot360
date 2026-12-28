@@ -1,4 +1,9 @@
-import TenantPagePlaceholder from "@/components/layout/TenantPagePlaceholder";
-export default function TransfersPage() {
-  return <TenantPagePlaceholder title="Transfers" permission="transfer:read" description="Inter-warehouse stock transfers will appear here." />;
+import PermissionDenied from "@/components/layout/PermissionDenied";
+import { TransfersWorkspace } from "@/features/transfers";
+import { getPageAccess } from "@/lib/access.server";
+
+export default async function TransfersPage() {
+  const allowed = await getPageAccess("transfer:read");
+  if (!allowed) return <PermissionDenied />;
+  return <TransfersWorkspace />;
 }

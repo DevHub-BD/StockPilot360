@@ -5,6 +5,16 @@ import cookieParser from "cookie-parser";
 import userRoutes from "./routes/user.routes";
 import organizationRoutes from "./routes/organization.routes";
 import adminRoutes from "./routes/admin.routes";
+import productRoutes from "./routes/product.routes";
+import warehouseRoutes from "./routes/warehouse.routes";
+import procurementRoutes from "./routes/procurement.routes";
+import salesRoutes from "./routes/sales.routes";
+import transferRoutes from "./routes/transfer.routes";
+import intelligenceRoutes from "./routes/intelligence.routes";
+import financeRoutes from "./routes/finance.routes";
+import dashboardRoutes from "./routes/dashboard.routes";
+import subscriptionRoutes from "./routes/subscription.routes";
+import inviteRoutes from "./routes/invite.routes";
 
 const app = express();
 
@@ -35,6 +45,16 @@ app.use(cookieParser());
 app.use("/api", userRoutes);
 app.use("/api/organizations", organizationRoutes);
 app.use("/api/admin", adminRoutes);
+app.use("/api/products", productRoutes);
+app.use("/api/warehouses", warehouseRoutes);
+app.use("/api/procurement", procurementRoutes);
+app.use("/api/sales", salesRoutes);
+app.use("/api/transfers", transferRoutes);
+app.use("/api/intelligence", intelligenceRoutes);
+app.use("/api/finance", financeRoutes);
+app.use("/api/dashboard", dashboardRoutes);
+app.use("/api/subscription", subscriptionRoutes);
+app.use("/api/invites", inviteRoutes);
 
 app.get("/", (req, res) => {
   res.status(200).json({

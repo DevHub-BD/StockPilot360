@@ -4,7 +4,7 @@
   "description": "StockPilot 360 Backend API",
   "main": "dist/server/server.js",
   "scripts": {
-    "test": "tsx --test src/lib/rbac.test.ts",
+    "test": "tsx --test src/lib/rbac.test.ts src/lib/costing.test.ts",
     "dev": "tsx watch server.ts",
     "build": "tsc",
     "promote:super-admin": "tsx scripts/promote-super-admin.ts",

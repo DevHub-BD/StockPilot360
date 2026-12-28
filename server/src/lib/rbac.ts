@@ -2,6 +2,7 @@ export {
   ALL_PERMISSIONS,
   ROLE_PERMISSIONS,
   SYSTEM_ROLES,
+  canAssignRole,
   canGrantPermissions,
   getRolePermissions,
   isPermission,

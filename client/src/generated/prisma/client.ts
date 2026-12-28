@@ -76,3 +76,103 @@ export type Account = Prisma.AccountModel
  * 
  */
 export type Verification = Prisma.VerificationModel
+/**
+ * Model Warehouse
+ * 
+ */
+export type Warehouse = Prisma.WarehouseModel
+/**
+ * Model Bin
+ * 
+ */
+export type Bin = Prisma.BinModel
+/**
+ * Model Category
+ * 
+ */
+export type Category = Prisma.CategoryModel
+/**
+ * Model Product
+ * 
+ */
+export type Product = Prisma.ProductModel
+/**
+ * Model StockBatch
+ * 
+ */
+export type StockBatch = Prisma.StockBatchModel
+/**
+ * Model StockBalance
+ * 
+ */
+export type StockBalance = Prisma.StockBalanceModel
+/**
+ * Model StockLedger
+ * 
+ */
+export type StockLedger = Prisma.StockLedgerModel
+/**
+ * Model CostLayer
+ * 
+ */
+export type CostLayer = Prisma.CostLayerModel
+/**
+ * Model Supplier
+ * 
+ */
+export type Supplier = Prisma.SupplierModel
+/**
+ * Model PurchaseOrder
+ * 
+ */
+export type PurchaseOrder = Prisma.PurchaseOrderModel
+/**
+ * Model PurchaseOrderItem
+ * 
+ */
+export type PurchaseOrderItem = Prisma.PurchaseOrderItemModel
+/**
+ * Model Grn
+ * 
+ */
+export type Grn = Prisma.GrnModel
+/**
+ * Model GrnItem
+ * 
+ */
+export type GrnItem = Prisma.GrnItemModel
+/**
+ * Model SupplierPayment
+ * 
+ */
+export type SupplierPayment = Prisma.SupplierPaymentModel
+/**
+ * Model SalesOrder
+ * 
+ */
+export type SalesOrder = Prisma.SalesOrderModel
+/**
+ * Model SalesOrderItem
+ * 
+ */
+export type SalesOrderItem = Prisma.SalesOrderItemModel
+/**
+ * Model Transfer
+ * 
+ */
+export type Transfer = Prisma.TransferModel
+/**
+ * Model TransferItem
+ * 
+ */
+export type TransferItem = Prisma.TransferItemModel
+/**
+ * Model StockReturn
+ * 
+ */
+export type StockReturn = Prisma.StockReturnModel
+/**
+ * Model StockCount
+ * 
+ */
+export type StockCount = Prisma.StockCountModel

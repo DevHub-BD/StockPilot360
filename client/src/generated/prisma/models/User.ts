@@ -227,6 +227,17 @@ export type UserWhereInput = {
   sessions?: Prisma.SessionListRelationFilter
   accounts?: Prisma.AccountListRelationFilter
   auditLogs?: Prisma.AuditLogListRelationFilter
+  stockLedgers?: Prisma.StockLedgerListRelationFilter
+  createdPurchaseOrders?: Prisma.PurchaseOrderListRelationFilter
+  approvedPurchaseOrders?: Prisma.PurchaseOrderListRelationFilter
+  receivedGrns?: Prisma.GrnListRelationFilter
+  recordedPayments?: Prisma.SupplierPaymentListRelationFilter
+  createdSalesOrders?: Prisma.SalesOrderListRelationFilter
+  requestedTransfers?: Prisma.TransferListRelationFilter
+  approvedTransfers?: Prisma.TransferListRelationFilter
+  inspectedReturns?: Prisma.StockReturnListRelationFilter
+  countedStockCounts?: Prisma.StockCountListRelationFilter
+  approvedStockCounts?: Prisma.StockCountListRelationFilter
 }
 
 export type UserOrderByWithRelationInput = {
@@ -245,6 +256,17 @@ export type UserOrderByWithRelationInput = {
   sessions?: Prisma.SessionOrderByRelationAggregateInput
   accounts?: Prisma.AccountOrderByRelationAggregateInput
   auditLogs?: Prisma.AuditLogOrderByRelationAggregateInput
+  stockLedgers?: Prisma.StockLedgerOrderByRelationAggregateInput
+  createdPurchaseOrders?: Prisma.PurchaseOrderOrderByRelationAggregateInput
+  approvedPurchaseOrders?: Prisma.PurchaseOrderOrderByRelationAggregateInput
+  receivedGrns?: Prisma.GrnOrderByRelationAggregateInput
+  recordedPayments?: Prisma.SupplierPaymentOrderByRelationAggregateInput
+  createdSalesOrders?: Prisma.SalesOrderOrderByRelationAggregateInput
+  requestedTransfers?: Prisma.TransferOrderByRelationAggregateInput
+  approvedTransfers?: Prisma.TransferOrderByRelationAggregateInput
+  inspectedReturns?: Prisma.StockReturnOrderByRelationAggregateInput
+  countedStockCounts?: Prisma.StockCountOrderByRelationAggregateInput
+  approvedStockCounts?: Prisma.StockCountOrderByRelationAggregateInput
 }
 
 export type UserWhereUniqueInput = Prisma.AtLeast<{
@@ -266,6 +288,17 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   sessions?: Prisma.SessionListRelationFilter
   accounts?: Prisma.AccountListRelationFilter
   auditLogs?: Prisma.AuditLogListRelationFilter
+  stockLedgers?: Prisma.StockLedgerListRelationFilter
+  createdPurchaseOrders?: Prisma.PurchaseOrderListRelationFilter
+  approvedPurchaseOrders?: Prisma.PurchaseOrderListRelationFilter
+  receivedGrns?: Prisma.GrnListRelationFilter
+  recordedPayments?: Prisma.SupplierPaymentListRelationFilter
+  createdSalesOrders?: Prisma.SalesOrderListRelationFilter
+  requestedTransfers?: Prisma.TransferListRelationFilter
+  approvedTransfers?: Prisma.TransferListRelationFilter
+  inspectedReturns?: Prisma.StockReturnListRelationFilter
+  countedStockCounts?: Prisma.StockCountListRelationFilter
+  approvedStockCounts?: Prisma.StockCountListRelationFilter
 }, "id" | "email">
 
 export type UserOrderByWithAggregationInput = {
@@ -315,6 +348,17 @@ export type UserCreateInput = {
   sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
   accounts?: Prisma.AccountCreateNestedManyWithoutUserInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutUserInput
+  stockLedgers?: Prisma.StockLedgerCreateNestedManyWithoutUserInput
+  createdPurchaseOrders?: Prisma.PurchaseOrderCreateNestedManyWithoutCreatorInput
+  approvedPurchaseOrders?: Prisma.PurchaseOrderCreateNestedManyWithoutApproverInput
+  receivedGrns?: Prisma.GrnCreateNestedManyWithoutReceiverInput
+  recordedPayments?: Prisma.SupplierPaymentCreateNestedManyWithoutRecorderInput
+  createdSalesOrders?: Prisma.SalesOrderCreateNestedManyWithoutCreatorInput
+  requestedTransfers?: Prisma.TransferCreateNestedManyWithoutRequesterInput
+  approvedTransfers?: Prisma.TransferCreateNestedManyWithoutApproverInput
+  inspectedReturns?: Prisma.StockReturnCreateNestedManyWithoutInspectorInput
+  countedStockCounts?: Prisma.StockCountCreateNestedManyWithoutCounterInput
+  approvedStockCounts?: Prisma.StockCountCreateNestedManyWithoutApproverInput
 }
 
 export type UserUncheckedCreateInput = {
@@ -332,6 +376,17 @@ export type UserUncheckedCreateInput = {
   sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
   accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutUserInput
+  stockLedgers?: Prisma.StockLedgerUncheckedCreateNestedManyWithoutUserInput
+  createdPurchaseOrders?: Prisma.PurchaseOrderUncheckedCreateNestedManyWithoutCreatorInput
+  approvedPurchaseOrders?: Prisma.PurchaseOrderUncheckedCreateNestedManyWithoutApproverInput
+  receivedGrns?: Prisma.GrnUncheckedCreateNestedManyWithoutReceiverInput
+  recordedPayments?: Prisma.SupplierPaymentUncheckedCreateNestedManyWithoutRecorderInput
+  createdSalesOrders?: Prisma.SalesOrderUncheckedCreateNestedManyWithoutCreatorInput
+  requestedTransfers?: Prisma.TransferUncheckedCreateNestedManyWithoutRequesterInput
+  approvedTransfers?: Prisma.TransferUncheckedCreateNestedManyWithoutApproverInput
+  inspectedReturns?: Prisma.StockReturnUncheckedCreateNestedManyWithoutInspectorInput
+  countedStockCounts?: Prisma.StockCountUncheckedCreateNestedManyWithoutCounterInput
+  approvedStockCounts?: Prisma.StockCountUncheckedCreateNestedManyWithoutApproverInput
 }
 
 export type UserUpdateInput = {
@@ -349,6 +404,17 @@ export type UserUpdateInput = {
   sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
   accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutUserNestedInput
+  stockLedgers?: Prisma.StockLedgerUpdateManyWithoutUserNestedInput
+  createdPurchaseOrders?: Prisma.PurchaseOrderUpdateManyWithoutCreatorNestedInput
+  approvedPurchaseOrders?: Prisma.PurchaseOrderUpdateManyWithoutApproverNestedInput
+  receivedGrns?: Prisma.GrnUpdateManyWithoutReceiverNestedInput
+  recordedPayments?: Prisma.SupplierPaymentUpdateManyWithoutRecorderNestedInput
+  createdSalesOrders?: Prisma.SalesOrderUpdateManyWithoutCreatorNestedInput
+  requestedTransfers?: Prisma.TransferUpdateManyWithoutRequesterNestedInput
+  approvedTransfers?: Prisma.TransferUpdateManyWithoutApproverNestedInput
+  inspectedReturns?: Prisma.StockReturnUpdateManyWithoutInspectorNestedInput
+  countedStockCounts?: Prisma.StockCountUpdateManyWithoutCounterNestedInput
+  approvedStockCounts?: Prisma.StockCountUpdateManyWithoutApproverNestedInput
 }
 
 export type UserUncheckedUpdateInput = {
@@ -366,6 +432,17 @@ export type UserUncheckedUpdateInput = {
   sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
   accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutUserNestedInput
+  stockLedgers?: Prisma.StockLedgerUncheckedUpdateManyWithoutUserNestedInput
+  createdPurchaseOrders?: Prisma.PurchaseOrderUncheckedUpdateManyWithoutCreatorNestedInput
+  approvedPurchaseOrders?: Prisma.PurchaseOrderUncheckedUpdateManyWithoutApproverNestedInput
+  receivedGrns?: Prisma.GrnUncheckedUpdateManyWithoutReceiverNestedInput
+  recordedPayments?: Prisma.SupplierPaymentUncheckedUpdateManyWithoutRecorderNestedInput
+  createdSalesOrders?: Prisma.SalesOrderUncheckedUpdateManyWithoutCreatorNestedInput
+  requestedTransfers?: Prisma.TransferUncheckedUpdateManyWithoutRequesterNestedInput
+  approvedTransfers?: Prisma.TransferUncheckedUpdateManyWithoutApproverNestedInput
+  inspectedReturns?: Prisma.StockReturnUncheckedUpdateManyWithoutInspectorNestedInput
+  countedStockCounts?: Prisma.StockCountUncheckedUpdateManyWithoutCounterNestedInput
+  approvedStockCounts?: Prisma.StockCountUncheckedUpdateManyWithoutApproverNestedInput
 }
 
 export type UserCreateManyInput = {
@@ -458,6 +535,11 @@ export type UserListRelationFilter = {
 
 export type UserOrderByRelationAggregateInput = {
   _count?: Prisma.SortOrder
+}
+
+export type UserNullableScalarRelationFilter = {
+  is?: Prisma.UserWhereInput | null
+  isNot?: Prisma.UserWhereInput | null
 }
 
 export type StringFieldUpdateOperationsInput = {
@@ -574,6 +656,168 @@ export type UserUpdateOneRequiredWithoutAccountsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutAccountsInput, Prisma.UserUpdateWithoutAccountsInput>, Prisma.UserUncheckedUpdateWithoutAccountsInput>
 }
 
+export type UserCreateNestedOneWithoutStockLedgersInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutStockLedgersInput, Prisma.UserUncheckedCreateWithoutStockLedgersInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutStockLedgersInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutStockLedgersNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutStockLedgersInput, Prisma.UserUncheckedCreateWithoutStockLedgersInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutStockLedgersInput
+  upsert?: Prisma.UserUpsertWithoutStockLedgersInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutStockLedgersInput, Prisma.UserUpdateWithoutStockLedgersInput>, Prisma.UserUncheckedUpdateWithoutStockLedgersInput>
+}
+
+export type UserCreateNestedOneWithoutCreatedPurchaseOrdersInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutCreatedPurchaseOrdersInput, Prisma.UserUncheckedCreateWithoutCreatedPurchaseOrdersInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutCreatedPurchaseOrdersInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserCreateNestedOneWithoutApprovedPurchaseOrdersInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutApprovedPurchaseOrdersInput, Prisma.UserUncheckedCreateWithoutApprovedPurchaseOrdersInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutApprovedPurchaseOrdersInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutCreatedPurchaseOrdersNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutCreatedPurchaseOrdersInput, Prisma.UserUncheckedCreateWithoutCreatedPurchaseOrdersInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutCreatedPurchaseOrdersInput
+  upsert?: Prisma.UserUpsertWithoutCreatedPurchaseOrdersInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutCreatedPurchaseOrdersInput, Prisma.UserUpdateWithoutCreatedPurchaseOrdersInput>, Prisma.UserUncheckedUpdateWithoutCreatedPurchaseOrdersInput>
+}
+
+export type UserUpdateOneWithoutApprovedPurchaseOrdersNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutApprovedPurchaseOrdersInput, Prisma.UserUncheckedCreateWithoutApprovedPurchaseOrdersInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutApprovedPurchaseOrdersInput
+  upsert?: Prisma.UserUpsertWithoutApprovedPurchaseOrdersInput
+  disconnect?: Prisma.UserWhereInput | boolean
+  delete?: Prisma.UserWhereInput | boolean
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutApprovedPurchaseOrdersInput, Prisma.UserUpdateWithoutApprovedPurchaseOrdersInput>, Prisma.UserUncheckedUpdateWithoutApprovedPurchaseOrdersInput>
+}
+
+export type UserCreateNestedOneWithoutReceivedGrnsInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutReceivedGrnsInput, Prisma.UserUncheckedCreateWithoutReceivedGrnsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutReceivedGrnsInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutReceivedGrnsNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutReceivedGrnsInput, Prisma.UserUncheckedCreateWithoutReceivedGrnsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutReceivedGrnsInput
+  upsert?: Prisma.UserUpsertWithoutReceivedGrnsInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutReceivedGrnsInput, Prisma.UserUpdateWithoutReceivedGrnsInput>, Prisma.UserUncheckedUpdateWithoutReceivedGrnsInput>
+}
+
+export type UserCreateNestedOneWithoutRecordedPaymentsInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutRecordedPaymentsInput, Prisma.UserUncheckedCreateWithoutRecordedPaymentsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutRecordedPaymentsInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutRecordedPaymentsNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutRecordedPaymentsInput, Prisma.UserUncheckedCreateWithoutRecordedPaymentsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutRecordedPaymentsInput
+  upsert?: Prisma.UserUpsertWithoutRecordedPaymentsInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutRecordedPaymentsInput, Prisma.UserUpdateWithoutRecordedPaymentsInput>, Prisma.UserUncheckedUpdateWithoutRecordedPaymentsInput>
+}
+
+export type UserCreateNestedOneWithoutCreatedSalesOrdersInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutCreatedSalesOrdersInput, Prisma.UserUncheckedCreateWithoutCreatedSalesOrdersInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutCreatedSalesOrdersInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutCreatedSalesOrdersNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutCreatedSalesOrdersInput, Prisma.UserUncheckedCreateWithoutCreatedSalesOrdersInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutCreatedSalesOrdersInput
+  upsert?: Prisma.UserUpsertWithoutCreatedSalesOrdersInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutCreatedSalesOrdersInput, Prisma.UserUpdateWithoutCreatedSalesOrdersInput>, Prisma.UserUncheckedUpdateWithoutCreatedSalesOrdersInput>
+}
+
+export type UserCreateNestedOneWithoutRequestedTransfersInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutRequestedTransfersInput, Prisma.UserUncheckedCreateWithoutRequestedTransfersInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutRequestedTransfersInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserCreateNestedOneWithoutApprovedTransfersInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutApprovedTransfersInput, Prisma.UserUncheckedCreateWithoutApprovedTransfersInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutApprovedTransfersInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutRequestedTransfersNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutRequestedTransfersInput, Prisma.UserUncheckedCreateWithoutRequestedTransfersInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutRequestedTransfersInput
+  upsert?: Prisma.UserUpsertWithoutRequestedTransfersInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutRequestedTransfersInput, Prisma.UserUpdateWithoutRequestedTransfersInput>, Prisma.UserUncheckedUpdateWithoutRequestedTransfersInput>
+}
+
+export type UserUpdateOneWithoutApprovedTransfersNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutApprovedTransfersInput, Prisma.UserUncheckedCreateWithoutApprovedTransfersInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutApprovedTransfersInput
+  upsert?: Prisma.UserUpsertWithoutApprovedTransfersInput
+  disconnect?: Prisma.UserWhereInput | boolean
+  delete?: Prisma.UserWhereInput | boolean
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutApprovedTransfersInput, Prisma.UserUpdateWithoutApprovedTransfersInput>, Prisma.UserUncheckedUpdateWithoutApprovedTransfersInput>
+}
+
+export type UserCreateNestedOneWithoutInspectedReturnsInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutInspectedReturnsInput, Prisma.UserUncheckedCreateWithoutInspectedReturnsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutInspectedReturnsInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneWithoutInspectedReturnsNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutInspectedReturnsInput, Prisma.UserUncheckedCreateWithoutInspectedReturnsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutInspectedReturnsInput
+  upsert?: Prisma.UserUpsertWithoutInspectedReturnsInput
+  disconnect?: Prisma.UserWhereInput | boolean
+  delete?: Prisma.UserWhereInput | boolean
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutInspectedReturnsInput, Prisma.UserUpdateWithoutInspectedReturnsInput>, Prisma.UserUncheckedUpdateWithoutInspectedReturnsInput>
+}
+
+export type UserCreateNestedOneWithoutCountedStockCountsInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutCountedStockCountsInput, Prisma.UserUncheckedCreateWithoutCountedStockCountsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutCountedStockCountsInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserCreateNestedOneWithoutApprovedStockCountsInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutApprovedStockCountsInput, Prisma.UserUncheckedCreateWithoutApprovedStockCountsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutApprovedStockCountsInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutCountedStockCountsNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutCountedStockCountsInput, Prisma.UserUncheckedCreateWithoutCountedStockCountsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutCountedStockCountsInput
+  upsert?: Prisma.UserUpsertWithoutCountedStockCountsInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutCountedStockCountsInput, Prisma.UserUpdateWithoutCountedStockCountsInput>, Prisma.UserUncheckedUpdateWithoutCountedStockCountsInput>
+}
+
+export type UserUpdateOneWithoutApprovedStockCountsNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutApprovedStockCountsInput, Prisma.UserUncheckedCreateWithoutApprovedStockCountsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutApprovedStockCountsInput
+  upsert?: Prisma.UserUpsertWithoutApprovedStockCountsInput
+  disconnect?: Prisma.UserWhereInput | boolean
+  delete?: Prisma.UserWhereInput | boolean
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutApprovedStockCountsInput, Prisma.UserUpdateWithoutApprovedStockCountsInput>, Prisma.UserUncheckedUpdateWithoutApprovedStockCountsInput>
+}
+
 export type UserCreateWithoutOwnedOrganizationInput = {
   id: string
   name: string
@@ -588,6 +832,17 @@ export type UserCreateWithoutOwnedOrganizationInput = {
   sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
   accounts?: Prisma.AccountCreateNestedManyWithoutUserInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutUserInput
+  stockLedgers?: Prisma.StockLedgerCreateNestedManyWithoutUserInput
+  createdPurchaseOrders?: Prisma.PurchaseOrderCreateNestedManyWithoutCreatorInput
+  approvedPurchaseOrders?: Prisma.PurchaseOrderCreateNestedManyWithoutApproverInput
+  receivedGrns?: Prisma.GrnCreateNestedManyWithoutReceiverInput
+  recordedPayments?: Prisma.SupplierPaymentCreateNestedManyWithoutRecorderInput
+  createdSalesOrders?: Prisma.SalesOrderCreateNestedManyWithoutCreatorInput
+  requestedTransfers?: Prisma.TransferCreateNestedManyWithoutRequesterInput
+  approvedTransfers?: Prisma.TransferCreateNestedManyWithoutApproverInput
+  inspectedReturns?: Prisma.StockReturnCreateNestedManyWithoutInspectorInput
+  countedStockCounts?: Prisma.StockCountCreateNestedManyWithoutCounterInput
+  approvedStockCounts?: Prisma.StockCountCreateNestedManyWithoutApproverInput
 }
 
 export type UserUncheckedCreateWithoutOwnedOrganizationInput = {
@@ -604,6 +859,17 @@ export type UserUncheckedCreateWithoutOwnedOrganizationInput = {
   sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
   accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutUserInput
+  stockLedgers?: Prisma.StockLedgerUncheckedCreateNestedManyWithoutUserInput
+  createdPurchaseOrders?: Prisma.PurchaseOrderUncheckedCreateNestedManyWithoutCreatorInput
+  approvedPurchaseOrders?: Prisma.PurchaseOrderUncheckedCreateNestedManyWithoutApproverInput
+  receivedGrns?: Prisma.GrnUncheckedCreateNestedManyWithoutReceiverInput
+  recordedPayments?: Prisma.SupplierPaymentUncheckedCreateNestedManyWithoutRecorderInput
+  createdSalesOrders?: Prisma.SalesOrderUncheckedCreateNestedManyWithoutCreatorInput
+  requestedTransfers?: Prisma.TransferUncheckedCreateNestedManyWithoutRequesterInput
+  approvedTransfers?: Prisma.TransferUncheckedCreateNestedManyWithoutApproverInput
+  inspectedReturns?: Prisma.StockReturnUncheckedCreateNestedManyWithoutInspectorInput
+  countedStockCounts?: Prisma.StockCountUncheckedCreateNestedManyWithoutCounterInput
+  approvedStockCounts?: Prisma.StockCountUncheckedCreateNestedManyWithoutApproverInput
 }
 
 export type UserCreateOrConnectWithoutOwnedOrganizationInput = {
@@ -625,6 +891,17 @@ export type UserCreateWithoutOrganizationInput = {
   sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
   accounts?: Prisma.AccountCreateNestedManyWithoutUserInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutUserInput
+  stockLedgers?: Prisma.StockLedgerCreateNestedManyWithoutUserInput
+  createdPurchaseOrders?: Prisma.PurchaseOrderCreateNestedManyWithoutCreatorInput
+  approvedPurchaseOrders?: Prisma.PurchaseOrderCreateNestedManyWithoutApproverInput
+  receivedGrns?: Prisma.GrnCreateNestedManyWithoutReceiverInput
+  recordedPayments?: Prisma.SupplierPaymentCreateNestedManyWithoutRecorderInput
+  createdSalesOrders?: Prisma.SalesOrderCreateNestedManyWithoutCreatorInput
+  requestedTransfers?: Prisma.TransferCreateNestedManyWithoutRequesterInput
+  approvedTransfers?: Prisma.TransferCreateNestedManyWithoutApproverInput
+  inspectedReturns?: Prisma.StockReturnCreateNestedManyWithoutInspectorInput
+  countedStockCounts?: Prisma.StockCountCreateNestedManyWithoutCounterInput
+  approvedStockCounts?: Prisma.StockCountCreateNestedManyWithoutApproverInput
 }
 
 export type UserUncheckedCreateWithoutOrganizationInput = {
@@ -641,6 +918,17 @@ export type UserUncheckedCreateWithoutOrganizationInput = {
   sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
   accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutUserInput
+  stockLedgers?: Prisma.StockLedgerUncheckedCreateNestedManyWithoutUserInput
+  createdPurchaseOrders?: Prisma.PurchaseOrderUncheckedCreateNestedManyWithoutCreatorInput
+  approvedPurchaseOrders?: Prisma.PurchaseOrderUncheckedCreateNestedManyWithoutApproverInput
+  receivedGrns?: Prisma.GrnUncheckedCreateNestedManyWithoutReceiverInput
+  recordedPayments?: Prisma.SupplierPaymentUncheckedCreateNestedManyWithoutRecorderInput
+  createdSalesOrders?: Prisma.SalesOrderUncheckedCreateNestedManyWithoutCreatorInput
+  requestedTransfers?: Prisma.TransferUncheckedCreateNestedManyWithoutRequesterInput
+  approvedTransfers?: Prisma.TransferUncheckedCreateNestedManyWithoutApproverInput
+  inspectedReturns?: Prisma.StockReturnUncheckedCreateNestedManyWithoutInspectorInput
+  countedStockCounts?: Prisma.StockCountUncheckedCreateNestedManyWithoutCounterInput
+  approvedStockCounts?: Prisma.StockCountUncheckedCreateNestedManyWithoutApproverInput
 }
 
 export type UserCreateOrConnectWithoutOrganizationInput = {
@@ -678,6 +966,17 @@ export type UserUpdateWithoutOwnedOrganizationInput = {
   sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
   accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutUserNestedInput
+  stockLedgers?: Prisma.StockLedgerUpdateManyWithoutUserNestedInput
+  createdPurchaseOrders?: Prisma.PurchaseOrderUpdateManyWithoutCreatorNestedInput
+  approvedPurchaseOrders?: Prisma.PurchaseOrderUpdateManyWithoutApproverNestedInput
+  receivedGrns?: Prisma.GrnUpdateManyWithoutReceiverNestedInput
+  recordedPayments?: Prisma.SupplierPaymentUpdateManyWithoutRecorderNestedInput
+  createdSalesOrders?: Prisma.SalesOrderUpdateManyWithoutCreatorNestedInput
+  requestedTransfers?: Prisma.TransferUpdateManyWithoutRequesterNestedInput
+  approvedTransfers?: Prisma.TransferUpdateManyWithoutApproverNestedInput
+  inspectedReturns?: Prisma.StockReturnUpdateManyWithoutInspectorNestedInput
+  countedStockCounts?: Prisma.StockCountUpdateManyWithoutCounterNestedInput
+  approvedStockCounts?: Prisma.StockCountUpdateManyWithoutApproverNestedInput
 }
 
 export type UserUncheckedUpdateWithoutOwnedOrganizationInput = {
@@ -694,6 +993,17 @@ export type UserUncheckedUpdateWithoutOwnedOrganizationInput = {
   sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
   accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutUserNestedInput
+  stockLedgers?: Prisma.StockLedgerUncheckedUpdateManyWithoutUserNestedInput
+  createdPurchaseOrders?: Prisma.PurchaseOrderUncheckedUpdateManyWithoutCreatorNestedInput
+  approvedPurchaseOrders?: Prisma.PurchaseOrderUncheckedUpdateManyWithoutApproverNestedInput
+  receivedGrns?: Prisma.GrnUncheckedUpdateManyWithoutReceiverNestedInput
+  recordedPayments?: Prisma.SupplierPaymentUncheckedUpdateManyWithoutRecorderNestedInput
+  createdSalesOrders?: Prisma.SalesOrderUncheckedUpdateManyWithoutCreatorNestedInput
+  requestedTransfers?: Prisma.TransferUncheckedUpdateManyWithoutRequesterNestedInput
+  approvedTransfers?: Prisma.TransferUncheckedUpdateManyWithoutApproverNestedInput
+  inspectedReturns?: Prisma.StockReturnUncheckedUpdateManyWithoutInspectorNestedInput
+  countedStockCounts?: Prisma.StockCountUncheckedUpdateManyWithoutCounterNestedInput
+  approvedStockCounts?: Prisma.StockCountUncheckedUpdateManyWithoutApproverNestedInput
 }
 
 export type UserUpsertWithWhereUniqueWithoutOrganizationInput = {
@@ -742,6 +1052,17 @@ export type UserCreateWithoutAuditLogsInput = {
   ownedOrganization?: Prisma.OrganizationCreateNestedOneWithoutOwnerInput
   sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
   accounts?: Prisma.AccountCreateNestedManyWithoutUserInput
+  stockLedgers?: Prisma.StockLedgerCreateNestedManyWithoutUserInput
+  createdPurchaseOrders?: Prisma.PurchaseOrderCreateNestedManyWithoutCreatorInput
+  approvedPurchaseOrders?: Prisma.PurchaseOrderCreateNestedManyWithoutApproverInput
+  receivedGrns?: Prisma.GrnCreateNestedManyWithoutReceiverInput
+  recordedPayments?: Prisma.SupplierPaymentCreateNestedManyWithoutRecorderInput
+  createdSalesOrders?: Prisma.SalesOrderCreateNestedManyWithoutCreatorInput
+  requestedTransfers?: Prisma.TransferCreateNestedManyWithoutRequesterInput
+  approvedTransfers?: Prisma.TransferCreateNestedManyWithoutApproverInput
+  inspectedReturns?: Prisma.StockReturnCreateNestedManyWithoutInspectorInput
+  countedStockCounts?: Prisma.StockCountCreateNestedManyWithoutCounterInput
+  approvedStockCounts?: Prisma.StockCountCreateNestedManyWithoutApproverInput
 }
 
 export type UserUncheckedCreateWithoutAuditLogsInput = {
@@ -758,6 +1079,17 @@ export type UserUncheckedCreateWithoutAuditLogsInput = {
   ownedOrganization?: Prisma.OrganizationUncheckedCreateNestedOneWithoutOwnerInput
   sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
   accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput
+  stockLedgers?: Prisma.StockLedgerUncheckedCreateNestedManyWithoutUserInput
+  createdPurchaseOrders?: Prisma.PurchaseOrderUncheckedCreateNestedManyWithoutCreatorInput
+  approvedPurchaseOrders?: Prisma.PurchaseOrderUncheckedCreateNestedManyWithoutApproverInput
+  receivedGrns?: Prisma.GrnUncheckedCreateNestedManyWithoutReceiverInput
+  recordedPayments?: Prisma.SupplierPaymentUncheckedCreateNestedManyWithoutRecorderInput
+  createdSalesOrders?: Prisma.SalesOrderUncheckedCreateNestedManyWithoutCreatorInput
+  requestedTransfers?: Prisma.TransferUncheckedCreateNestedManyWithoutRequesterInput
+  approvedTransfers?: Prisma.TransferUncheckedCreateNestedManyWithoutApproverInput
+  inspectedReturns?: Prisma.StockReturnUncheckedCreateNestedManyWithoutInspectorInput
+  countedStockCounts?: Prisma.StockCountUncheckedCreateNestedManyWithoutCounterInput
+  approvedStockCounts?: Prisma.StockCountUncheckedCreateNestedManyWithoutApproverInput
 }
 
 export type UserCreateOrConnectWithoutAuditLogsInput = {
@@ -790,6 +1122,17 @@ export type UserUpdateWithoutAuditLogsInput = {
   ownedOrganization?: Prisma.OrganizationUpdateOneWithoutOwnerNestedInput
   sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
   accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput
+  stockLedgers?: Prisma.StockLedgerUpdateManyWithoutUserNestedInput
+  createdPurchaseOrders?: Prisma.PurchaseOrderUpdateManyWithoutCreatorNestedInput
+  approvedPurchaseOrders?: Prisma.PurchaseOrderUpdateManyWithoutApproverNestedInput
+  receivedGrns?: Prisma.GrnUpdateManyWithoutReceiverNestedInput
+  recordedPayments?: Prisma.SupplierPaymentUpdateManyWithoutRecorderNestedInput
+  createdSalesOrders?: Prisma.SalesOrderUpdateManyWithoutCreatorNestedInput
+  requestedTransfers?: Prisma.TransferUpdateManyWithoutRequesterNestedInput
+  approvedTransfers?: Prisma.TransferUpdateManyWithoutApproverNestedInput
+  inspectedReturns?: Prisma.StockReturnUpdateManyWithoutInspectorNestedInput
+  countedStockCounts?: Prisma.StockCountUpdateManyWithoutCounterNestedInput
+  approvedStockCounts?: Prisma.StockCountUpdateManyWithoutApproverNestedInput
 }
 
 export type UserUncheckedUpdateWithoutAuditLogsInput = {
@@ -806,6 +1149,17 @@ export type UserUncheckedUpdateWithoutAuditLogsInput = {
   ownedOrganization?: Prisma.OrganizationUncheckedUpdateOneWithoutOwnerNestedInput
   sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
   accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
+  stockLedgers?: Prisma.StockLedgerUncheckedUpdateManyWithoutUserNestedInput
+  createdPurchaseOrders?: Prisma.PurchaseOrderUncheckedUpdateManyWithoutCreatorNestedInput
+  approvedPurchaseOrders?: Prisma.PurchaseOrderUncheckedUpdateManyWithoutApproverNestedInput
+  receivedGrns?: Prisma.GrnUncheckedUpdateManyWithoutReceiverNestedInput
+  recordedPayments?: Prisma.SupplierPaymentUncheckedUpdateManyWithoutRecorderNestedInput
+  createdSalesOrders?: Prisma.SalesOrderUncheckedUpdateManyWithoutCreatorNestedInput
+  requestedTransfers?: Prisma.TransferUncheckedUpdateManyWithoutRequesterNestedInput
+  approvedTransfers?: Prisma.TransferUncheckedUpdateManyWithoutApproverNestedInput
+  inspectedReturns?: Prisma.StockReturnUncheckedUpdateManyWithoutInspectorNestedInput
+  countedStockCounts?: Prisma.StockCountUncheckedUpdateManyWithoutCounterNestedInput
+  approvedStockCounts?: Prisma.StockCountUncheckedUpdateManyWithoutApproverNestedInput
 }
 
 export type UserCreateWithoutSessionsInput = {
@@ -822,6 +1176,17 @@ export type UserCreateWithoutSessionsInput = {
   ownedOrganization?: Prisma.OrganizationCreateNestedOneWithoutOwnerInput
   accounts?: Prisma.AccountCreateNestedManyWithoutUserInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutUserInput
+  stockLedgers?: Prisma.StockLedgerCreateNestedManyWithoutUserInput
+  createdPurchaseOrders?: Prisma.PurchaseOrderCreateNestedManyWithoutCreatorInput
+  approvedPurchaseOrders?: Prisma.PurchaseOrderCreateNestedManyWithoutApproverInput
+  receivedGrns?: Prisma.GrnCreateNestedManyWithoutReceiverInput
+  recordedPayments?: Prisma.SupplierPaymentCreateNestedManyWithoutRecorderInput
+  createdSalesOrders?: Prisma.SalesOrderCreateNestedManyWithoutCreatorInput
+  requestedTransfers?: Prisma.TransferCreateNestedManyWithoutRequesterInput
+  approvedTransfers?: Prisma.TransferCreateNestedManyWithoutApproverInput
+  inspectedReturns?: Prisma.StockReturnCreateNestedManyWithoutInspectorInput
+  countedStockCounts?: Prisma.StockCountCreateNestedManyWithoutCounterInput
+  approvedStockCounts?: Prisma.StockCountCreateNestedManyWithoutApproverInput
 }
 
 export type UserUncheckedCreateWithoutSessionsInput = {
@@ -838,6 +1203,17 @@ export type UserUncheckedCreateWithoutSessionsInput = {
   ownedOrganization?: Prisma.OrganizationUncheckedCreateNestedOneWithoutOwnerInput
   accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutUserInput
+  stockLedgers?: Prisma.StockLedgerUncheckedCreateNestedManyWithoutUserInput
+  createdPurchaseOrders?: Prisma.PurchaseOrderUncheckedCreateNestedManyWithoutCreatorInput
+  approvedPurchaseOrders?: Prisma.PurchaseOrderUncheckedCreateNestedManyWithoutApproverInput
+  receivedGrns?: Prisma.GrnUncheckedCreateNestedManyWithoutReceiverInput
+  recordedPayments?: Prisma.SupplierPaymentUncheckedCreateNestedManyWithoutRecorderInput
+  createdSalesOrders?: Prisma.SalesOrderUncheckedCreateNestedManyWithoutCreatorInput
+  requestedTransfers?: Prisma.TransferUncheckedCreateNestedManyWithoutRequesterInput
+  approvedTransfers?: Prisma.TransferUncheckedCreateNestedManyWithoutApproverInput
+  inspectedReturns?: Prisma.StockReturnUncheckedCreateNestedManyWithoutInspectorInput
+  countedStockCounts?: Prisma.StockCountUncheckedCreateNestedManyWithoutCounterInput
+  approvedStockCounts?: Prisma.StockCountUncheckedCreateNestedManyWithoutApproverInput
 }
 
 export type UserCreateOrConnectWithoutSessionsInput = {
@@ -870,6 +1246,17 @@ export type UserUpdateWithoutSessionsInput = {
   ownedOrganization?: Prisma.OrganizationUpdateOneWithoutOwnerNestedInput
   accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutUserNestedInput
+  stockLedgers?: Prisma.StockLedgerUpdateManyWithoutUserNestedInput
+  createdPurchaseOrders?: Prisma.PurchaseOrderUpdateManyWithoutCreatorNestedInput
+  approvedPurchaseOrders?: Prisma.PurchaseOrderUpdateManyWithoutApproverNestedInput
+  receivedGrns?: Prisma.GrnUpdateManyWithoutReceiverNestedInput
+  recordedPayments?: Prisma.SupplierPaymentUpdateManyWithoutRecorderNestedInput
+  createdSalesOrders?: Prisma.SalesOrderUpdateManyWithoutCreatorNestedInput
+  requestedTransfers?: Prisma.TransferUpdateManyWithoutRequesterNestedInput
+  approvedTransfers?: Prisma.TransferUpdateManyWithoutApproverNestedInput
+  inspectedReturns?: Prisma.StockReturnUpdateManyWithoutInspectorNestedInput
+  countedStockCounts?: Prisma.StockCountUpdateManyWithoutCounterNestedInput
+  approvedStockCounts?: Prisma.StockCountUpdateManyWithoutApproverNestedInput
 }
 
 export type UserUncheckedUpdateWithoutSessionsInput = {
@@ -886,6 +1273,17 @@ export type UserUncheckedUpdateWithoutSessionsInput = {
   ownedOrganization?: Prisma.OrganizationUncheckedUpdateOneWithoutOwnerNestedInput
   accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutUserNestedInput
+  stockLedgers?: Prisma.StockLedgerUncheckedUpdateManyWithoutUserNestedInput
+  createdPurchaseOrders?: Prisma.PurchaseOrderUncheckedUpdateManyWithoutCreatorNestedInput
+  approvedPurchaseOrders?: Prisma.PurchaseOrderUncheckedUpdateManyWithoutApproverNestedInput
+  receivedGrns?: Prisma.GrnUncheckedUpdateManyWithoutReceiverNestedInput
+  recordedPayments?: Prisma.SupplierPaymentUncheckedUpdateManyWithoutRecorderNestedInput
+  createdSalesOrders?: Prisma.SalesOrderUncheckedUpdateManyWithoutCreatorNestedInput
+  requestedTransfers?: Prisma.TransferUncheckedUpdateManyWithoutRequesterNestedInput
+  approvedTransfers?: Prisma.TransferUncheckedUpdateManyWithoutApproverNestedInput
+  inspectedReturns?: Prisma.StockReturnUncheckedUpdateManyWithoutInspectorNestedInput
+  countedStockCounts?: Prisma.StockCountUncheckedUpdateManyWithoutCounterNestedInput
+  approvedStockCounts?: Prisma.StockCountUncheckedUpdateManyWithoutApproverNestedInput
 }
 
 export type UserCreateWithoutAccountsInput = {
@@ -902,6 +1300,17 @@ export type UserCreateWithoutAccountsInput = {
   ownedOrganization?: Prisma.OrganizationCreateNestedOneWithoutOwnerInput
   sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutUserInput
+  stockLedgers?: Prisma.StockLedgerCreateNestedManyWithoutUserInput
+  createdPurchaseOrders?: Prisma.PurchaseOrderCreateNestedManyWithoutCreatorInput
+  approvedPurchaseOrders?: Prisma.PurchaseOrderCreateNestedManyWithoutApproverInput
+  receivedGrns?: Prisma.GrnCreateNestedManyWithoutReceiverInput
+  recordedPayments?: Prisma.SupplierPaymentCreateNestedManyWithoutRecorderInput
+  createdSalesOrders?: Prisma.SalesOrderCreateNestedManyWithoutCreatorInput
+  requestedTransfers?: Prisma.TransferCreateNestedManyWithoutRequesterInput
+  approvedTransfers?: Prisma.TransferCreateNestedManyWithoutApproverInput
+  inspectedReturns?: Prisma.StockReturnCreateNestedManyWithoutInspectorInput
+  countedStockCounts?: Prisma.StockCountCreateNestedManyWithoutCounterInput
+  approvedStockCounts?: Prisma.StockCountCreateNestedManyWithoutApproverInput
 }
 
 export type UserUncheckedCreateWithoutAccountsInput = {
@@ -918,6 +1327,17 @@ export type UserUncheckedCreateWithoutAccountsInput = {
   ownedOrganization?: Prisma.OrganizationUncheckedCreateNestedOneWithoutOwnerInput
   sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutUserInput
+  stockLedgers?: Prisma.StockLedgerUncheckedCreateNestedManyWithoutUserInput
+  createdPurchaseOrders?: Prisma.PurchaseOrderUncheckedCreateNestedManyWithoutCreatorInput
+  approvedPurchaseOrders?: Prisma.PurchaseOrderUncheckedCreateNestedManyWithoutApproverInput
+  receivedGrns?: Prisma.GrnUncheckedCreateNestedManyWithoutReceiverInput
+  recordedPayments?: Prisma.SupplierPaymentUncheckedCreateNestedManyWithoutRecorderInput
+  createdSalesOrders?: Prisma.SalesOrderUncheckedCreateNestedManyWithoutCreatorInput
+  requestedTransfers?: Prisma.TransferUncheckedCreateNestedManyWithoutRequesterInput
+  approvedTransfers?: Prisma.TransferUncheckedCreateNestedManyWithoutApproverInput
+  inspectedReturns?: Prisma.StockReturnUncheckedCreateNestedManyWithoutInspectorInput
+  countedStockCounts?: Prisma.StockCountUncheckedCreateNestedManyWithoutCounterInput
+  approvedStockCounts?: Prisma.StockCountUncheckedCreateNestedManyWithoutApproverInput
 }
 
 export type UserCreateOrConnectWithoutAccountsInput = {
@@ -950,6 +1370,17 @@ export type UserUpdateWithoutAccountsInput = {
   ownedOrganization?: Prisma.OrganizationUpdateOneWithoutOwnerNestedInput
   sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutUserNestedInput
+  stockLedgers?: Prisma.StockLedgerUpdateManyWithoutUserNestedInput
+  createdPurchaseOrders?: Prisma.PurchaseOrderUpdateManyWithoutCreatorNestedInput
+  approvedPurchaseOrders?: Prisma.PurchaseOrderUpdateManyWithoutApproverNestedInput
+  receivedGrns?: Prisma.GrnUpdateManyWithoutReceiverNestedInput
+  recordedPayments?: Prisma.SupplierPaymentUpdateManyWithoutRecorderNestedInput
+  createdSalesOrders?: Prisma.SalesOrderUpdateManyWithoutCreatorNestedInput
+  requestedTransfers?: Prisma.TransferUpdateManyWithoutRequesterNestedInput
+  approvedTransfers?: Prisma.TransferUpdateManyWithoutApproverNestedInput
+  inspectedReturns?: Prisma.StockReturnUpdateManyWithoutInspectorNestedInput
+  countedStockCounts?: Prisma.StockCountUpdateManyWithoutCounterNestedInput
+  approvedStockCounts?: Prisma.StockCountUpdateManyWithoutApproverNestedInput
 }
 
 export type UserUncheckedUpdateWithoutAccountsInput = {
@@ -966,6 +1397,1381 @@ export type UserUncheckedUpdateWithoutAccountsInput = {
   ownedOrganization?: Prisma.OrganizationUncheckedUpdateOneWithoutOwnerNestedInput
   sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutUserNestedInput
+  stockLedgers?: Prisma.StockLedgerUncheckedUpdateManyWithoutUserNestedInput
+  createdPurchaseOrders?: Prisma.PurchaseOrderUncheckedUpdateManyWithoutCreatorNestedInput
+  approvedPurchaseOrders?: Prisma.PurchaseOrderUncheckedUpdateManyWithoutApproverNestedInput
+  receivedGrns?: Prisma.GrnUncheckedUpdateManyWithoutReceiverNestedInput
+  recordedPayments?: Prisma.SupplierPaymentUncheckedUpdateManyWithoutRecorderNestedInput
+  createdSalesOrders?: Prisma.SalesOrderUncheckedUpdateManyWithoutCreatorNestedInput
+  requestedTransfers?: Prisma.TransferUncheckedUpdateManyWithoutRequesterNestedInput
+  approvedTransfers?: Prisma.TransferUncheckedUpdateManyWithoutApproverNestedInput
+  inspectedReturns?: Prisma.StockReturnUncheckedUpdateManyWithoutInspectorNestedInput
+  countedStockCounts?: Prisma.StockCountUncheckedUpdateManyWithoutCounterNestedInput
+  approvedStockCounts?: Prisma.StockCountUncheckedUpdateManyWithoutApproverNestedInput
+}
+
+export type UserCreateWithoutStockLedgersInput = {
+  id: string
+  name: string
+  email: string
+  emailVerified?: boolean
+  image?: string | null
+  role?: string
+  status?: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  organization?: Prisma.OrganizationCreateNestedOneWithoutUsersInput
+  ownedOrganization?: Prisma.OrganizationCreateNestedOneWithoutOwnerInput
+  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
+  accounts?: Prisma.AccountCreateNestedManyWithoutUserInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutUserInput
+  createdPurchaseOrders?: Prisma.PurchaseOrderCreateNestedManyWithoutCreatorInput
+  approvedPurchaseOrders?: Prisma.PurchaseOrderCreateNestedManyWithoutApproverInput
+  receivedGrns?: Prisma.GrnCreateNestedManyWithoutReceiverInput
+  recordedPayments?: Prisma.SupplierPaymentCreateNestedManyWithoutRecorderInput
+  createdSalesOrders?: Prisma.SalesOrderCreateNestedManyWithoutCreatorInput
+  requestedTransfers?: Prisma.TransferCreateNestedManyWithoutRequesterInput
+  approvedTransfers?: Prisma.TransferCreateNestedManyWithoutApproverInput
+  inspectedReturns?: Prisma.StockReturnCreateNestedManyWithoutInspectorInput
+  countedStockCounts?: Prisma.StockCountCreateNestedManyWithoutCounterInput
+  approvedStockCounts?: Prisma.StockCountCreateNestedManyWithoutApproverInput
+}
+
+export type UserUncheckedCreateWithoutStockLedgersInput = {
+  id: string
+  name: string
+  email: string
+  emailVerified?: boolean
+  image?: string | null
+  role?: string
+  status?: string
+  organizationId?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  ownedOrganization?: Prisma.OrganizationUncheckedCreateNestedOneWithoutOwnerInput
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutUserInput
+  createdPurchaseOrders?: Prisma.PurchaseOrderUncheckedCreateNestedManyWithoutCreatorInput
+  approvedPurchaseOrders?: Prisma.PurchaseOrderUncheckedCreateNestedManyWithoutApproverInput
+  receivedGrns?: Prisma.GrnUncheckedCreateNestedManyWithoutReceiverInput
+  recordedPayments?: Prisma.SupplierPaymentUncheckedCreateNestedManyWithoutRecorderInput
+  createdSalesOrders?: Prisma.SalesOrderUncheckedCreateNestedManyWithoutCreatorInput
+  requestedTransfers?: Prisma.TransferUncheckedCreateNestedManyWithoutRequesterInput
+  approvedTransfers?: Prisma.TransferUncheckedCreateNestedManyWithoutApproverInput
+  inspectedReturns?: Prisma.StockReturnUncheckedCreateNestedManyWithoutInspectorInput
+  countedStockCounts?: Prisma.StockCountUncheckedCreateNestedManyWithoutCounterInput
+  approvedStockCounts?: Prisma.StockCountUncheckedCreateNestedManyWithoutApproverInput
+}
+
+export type UserCreateOrConnectWithoutStockLedgersInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutStockLedgersInput, Prisma.UserUncheckedCreateWithoutStockLedgersInput>
+}
+
+export type UserUpsertWithoutStockLedgersInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutStockLedgersInput, Prisma.UserUncheckedUpdateWithoutStockLedgersInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutStockLedgersInput, Prisma.UserUncheckedCreateWithoutStockLedgersInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutStockLedgersInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutStockLedgersInput, Prisma.UserUncheckedUpdateWithoutStockLedgersInput>
+}
+
+export type UserUpdateWithoutStockLedgersInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  role?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  organization?: Prisma.OrganizationUpdateOneWithoutUsersNestedInput
+  ownedOrganization?: Prisma.OrganizationUpdateOneWithoutOwnerNestedInput
+  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutUserNestedInput
+  createdPurchaseOrders?: Prisma.PurchaseOrderUpdateManyWithoutCreatorNestedInput
+  approvedPurchaseOrders?: Prisma.PurchaseOrderUpdateManyWithoutApproverNestedInput
+  receivedGrns?: Prisma.GrnUpdateManyWithoutReceiverNestedInput
+  recordedPayments?: Prisma.SupplierPaymentUpdateManyWithoutRecorderNestedInput
+  createdSalesOrders?: Prisma.SalesOrderUpdateManyWithoutCreatorNestedInput
+  requestedTransfers?: Prisma.TransferUpdateManyWithoutRequesterNestedInput
+  approvedTransfers?: Prisma.TransferUpdateManyWithoutApproverNestedInput
+  inspectedReturns?: Prisma.StockReturnUpdateManyWithoutInspectorNestedInput
+  countedStockCounts?: Prisma.StockCountUpdateManyWithoutCounterNestedInput
+  approvedStockCounts?: Prisma.StockCountUpdateManyWithoutApproverNestedInput
+}
+
+export type UserUncheckedUpdateWithoutStockLedgersInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  role?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  organizationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  ownedOrganization?: Prisma.OrganizationUncheckedUpdateOneWithoutOwnerNestedInput
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutUserNestedInput
+  createdPurchaseOrders?: Prisma.PurchaseOrderUncheckedUpdateManyWithoutCreatorNestedInput
+  approvedPurchaseOrders?: Prisma.PurchaseOrderUncheckedUpdateManyWithoutApproverNestedInput
+  receivedGrns?: Prisma.GrnUncheckedUpdateManyWithoutReceiverNestedInput
+  recordedPayments?: Prisma.SupplierPaymentUncheckedUpdateManyWithoutRecorderNestedInput
+  createdSalesOrders?: Prisma.SalesOrderUncheckedUpdateManyWithoutCreatorNestedInput
+  requestedTransfers?: Prisma.TransferUncheckedUpdateManyWithoutRequesterNestedInput
+  approvedTransfers?: Prisma.TransferUncheckedUpdateManyWithoutApproverNestedInput
+  inspectedReturns?: Prisma.StockReturnUncheckedUpdateManyWithoutInspectorNestedInput
+  countedStockCounts?: Prisma.StockCountUncheckedUpdateManyWithoutCounterNestedInput
+  approvedStockCounts?: Prisma.StockCountUncheckedUpdateManyWithoutApproverNestedInput
+}
+
+export type UserCreateWithoutCreatedPurchaseOrdersInput = {
+  id: string
+  name: string
+  email: string
+  emailVerified?: boolean
+  image?: string | null
+  role?: string
+  status?: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  organization?: Prisma.OrganizationCreateNestedOneWithoutUsersInput
+  ownedOrganization?: Prisma.OrganizationCreateNestedOneWithoutOwnerInput
+  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
+  accounts?: Prisma.AccountCreateNestedManyWithoutUserInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutUserInput
+  stockLedgers?: Prisma.StockLedgerCreateNestedManyWithoutUserInput
+  approvedPurchaseOrders?: Prisma.PurchaseOrderCreateNestedManyWithoutApproverInput
+  receivedGrns?: Prisma.GrnCreateNestedManyWithoutReceiverInput
+  recordedPayments?: Prisma.SupplierPaymentCreateNestedManyWithoutRecorderInput
+  createdSalesOrders?: Prisma.SalesOrderCreateNestedManyWithoutCreatorInput
+  requestedTransfers?: Prisma.TransferCreateNestedManyWithoutRequesterInput
+  approvedTransfers?: Prisma.TransferCreateNestedManyWithoutApproverInput
+  inspectedReturns?: Prisma.StockReturnCreateNestedManyWithoutInspectorInput
+  countedStockCounts?: Prisma.StockCountCreateNestedManyWithoutCounterInput
+  approvedStockCounts?: Prisma.StockCountCreateNestedManyWithoutApproverInput
+}
+
+export type UserUncheckedCreateWithoutCreatedPurchaseOrdersInput = {
+  id: string
+  name: string
+  email: string
+  emailVerified?: boolean
+  image?: string | null
+  role?: string
+  status?: string
+  organizationId?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  ownedOrganization?: Prisma.OrganizationUncheckedCreateNestedOneWithoutOwnerInput
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutUserInput
+  stockLedgers?: Prisma.StockLedgerUncheckedCreateNestedManyWithoutUserInput
+  approvedPurchaseOrders?: Prisma.PurchaseOrderUncheckedCreateNestedManyWithoutApproverInput
+  receivedGrns?: Prisma.GrnUncheckedCreateNestedManyWithoutReceiverInput
+  recordedPayments?: Prisma.SupplierPaymentUncheckedCreateNestedManyWithoutRecorderInput
+  createdSalesOrders?: Prisma.SalesOrderUncheckedCreateNestedManyWithoutCreatorInput
+  requestedTransfers?: Prisma.TransferUncheckedCreateNestedManyWithoutRequesterInput
+  approvedTransfers?: Prisma.TransferUncheckedCreateNestedManyWithoutApproverInput
+  inspectedReturns?: Prisma.StockReturnUncheckedCreateNestedManyWithoutInspectorInput
+  countedStockCounts?: Prisma.StockCountUncheckedCreateNestedManyWithoutCounterInput
+  approvedStockCounts?: Prisma.StockCountUncheckedCreateNestedManyWithoutApproverInput
+}
+
+export type UserCreateOrConnectWithoutCreatedPurchaseOrdersInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutCreatedPurchaseOrdersInput, Prisma.UserUncheckedCreateWithoutCreatedPurchaseOrdersInput>
+}
+
+export type UserCreateWithoutApprovedPurchaseOrdersInput = {
+  id: string
+  name: string
+  email: string
+  emailVerified?: boolean
+  image?: string | null
+  role?: string
+  status?: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  organization?: Prisma.OrganizationCreateNestedOneWithoutUsersInput
+  ownedOrganization?: Prisma.OrganizationCreateNestedOneWithoutOwnerInput
+  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
+  accounts?: Prisma.AccountCreateNestedManyWithoutUserInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutUserInput
+  stockLedgers?: Prisma.StockLedgerCreateNestedManyWithoutUserInput
+  createdPurchaseOrders?: Prisma.PurchaseOrderCreateNestedManyWithoutCreatorInput
+  receivedGrns?: Prisma.GrnCreateNestedManyWithoutReceiverInput
+  recordedPayments?: Prisma.SupplierPaymentCreateNestedManyWithoutRecorderInput
+  createdSalesOrders?: Prisma.SalesOrderCreateNestedManyWithoutCreatorInput
+  requestedTransfers?: Prisma.TransferCreateNestedManyWithoutRequesterInput
+  approvedTransfers?: Prisma.TransferCreateNestedManyWithoutApproverInput
+  inspectedReturns?: Prisma.StockReturnCreateNestedManyWithoutInspectorInput
+  countedStockCounts?: Prisma.StockCountCreateNestedManyWithoutCounterInput
+  approvedStockCounts?: Prisma.StockCountCreateNestedManyWithoutApproverInput
+}
+
+export type UserUncheckedCreateWithoutApprovedPurchaseOrdersInput = {
+  id: string
+  name: string
+  email: string
+  emailVerified?: boolean
+  image?: string | null
+  role?: string
+  status?: string
+  organizationId?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  ownedOrganization?: Prisma.OrganizationUncheckedCreateNestedOneWithoutOwnerInput
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutUserInput
+  stockLedgers?: Prisma.StockLedgerUncheckedCreateNestedManyWithoutUserInput
+  createdPurchaseOrders?: Prisma.PurchaseOrderUncheckedCreateNestedManyWithoutCreatorInput
+  receivedGrns?: Prisma.GrnUncheckedCreateNestedManyWithoutReceiverInput
+  recordedPayments?: Prisma.SupplierPaymentUncheckedCreateNestedManyWithoutRecorderInput
+  createdSalesOrders?: Prisma.SalesOrderUncheckedCreateNestedManyWithoutCreatorInput
+  requestedTransfers?: Prisma.TransferUncheckedCreateNestedManyWithoutRequesterInput
+  approvedTransfers?: Prisma.TransferUncheckedCreateNestedManyWithoutApproverInput
+  inspectedReturns?: Prisma.StockReturnUncheckedCreateNestedManyWithoutInspectorInput
+  countedStockCounts?: Prisma.StockCountUncheckedCreateNestedManyWithoutCounterInput
+  approvedStockCounts?: Prisma.StockCountUncheckedCreateNestedManyWithoutApproverInput
+}
+
+export type UserCreateOrConnectWithoutApprovedPurchaseOrdersInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutApprovedPurchaseOrdersInput, Prisma.UserUncheckedCreateWithoutApprovedPurchaseOrdersInput>
+}
+
+export type UserUpsertWithoutCreatedPurchaseOrdersInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutCreatedPurchaseOrdersInput, Prisma.UserUncheckedUpdateWithoutCreatedPurchaseOrdersInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutCreatedPurchaseOrdersInput, Prisma.UserUncheckedCreateWithoutCreatedPurchaseOrdersInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutCreatedPurchaseOrdersInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutCreatedPurchaseOrdersInput, Prisma.UserUncheckedUpdateWithoutCreatedPurchaseOrdersInput>
+}
+
+export type UserUpdateWithoutCreatedPurchaseOrdersInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  role?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  organization?: Prisma.OrganizationUpdateOneWithoutUsersNestedInput
+  ownedOrganization?: Prisma.OrganizationUpdateOneWithoutOwnerNestedInput
+  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutUserNestedInput
+  stockLedgers?: Prisma.StockLedgerUpdateManyWithoutUserNestedInput
+  approvedPurchaseOrders?: Prisma.PurchaseOrderUpdateManyWithoutApproverNestedInput
+  receivedGrns?: Prisma.GrnUpdateManyWithoutReceiverNestedInput
+  recordedPayments?: Prisma.SupplierPaymentUpdateManyWithoutRecorderNestedInput
+  createdSalesOrders?: Prisma.SalesOrderUpdateManyWithoutCreatorNestedInput
+  requestedTransfers?: Prisma.TransferUpdateManyWithoutRequesterNestedInput
+  approvedTransfers?: Prisma.TransferUpdateManyWithoutApproverNestedInput
+  inspectedReturns?: Prisma.StockReturnUpdateManyWithoutInspectorNestedInput
+  countedStockCounts?: Prisma.StockCountUpdateManyWithoutCounterNestedInput
+  approvedStockCounts?: Prisma.StockCountUpdateManyWithoutApproverNestedInput
+}
+
+export type UserUncheckedUpdateWithoutCreatedPurchaseOrdersInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  role?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  organizationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  ownedOrganization?: Prisma.OrganizationUncheckedUpdateOneWithoutOwnerNestedInput
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutUserNestedInput
+  stockLedgers?: Prisma.StockLedgerUncheckedUpdateManyWithoutUserNestedInput
+  approvedPurchaseOrders?: Prisma.PurchaseOrderUncheckedUpdateManyWithoutApproverNestedInput
+  receivedGrns?: Prisma.GrnUncheckedUpdateManyWithoutReceiverNestedInput
+  recordedPayments?: Prisma.SupplierPaymentUncheckedUpdateManyWithoutRecorderNestedInput
+  createdSalesOrders?: Prisma.SalesOrderUncheckedUpdateManyWithoutCreatorNestedInput
+  requestedTransfers?: Prisma.TransferUncheckedUpdateManyWithoutRequesterNestedInput
+  approvedTransfers?: Prisma.TransferUncheckedUpdateManyWithoutApproverNestedInput
+  inspectedReturns?: Prisma.StockReturnUncheckedUpdateManyWithoutInspectorNestedInput
+  countedStockCounts?: Prisma.StockCountUncheckedUpdateManyWithoutCounterNestedInput
+  approvedStockCounts?: Prisma.StockCountUncheckedUpdateManyWithoutApproverNestedInput
+}
+
+export type UserUpsertWithoutApprovedPurchaseOrdersInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutApprovedPurchaseOrdersInput, Prisma.UserUncheckedUpdateWithoutApprovedPurchaseOrdersInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutApprovedPurchaseOrdersInput, Prisma.UserUncheckedCreateWithoutApprovedPurchaseOrdersInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutApprovedPurchaseOrdersInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutApprovedPurchaseOrdersInput, Prisma.UserUncheckedUpdateWithoutApprovedPurchaseOrdersInput>
+}
+
+export type UserUpdateWithoutApprovedPurchaseOrdersInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  role?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  organization?: Prisma.OrganizationUpdateOneWithoutUsersNestedInput
+  ownedOrganization?: Prisma.OrganizationUpdateOneWithoutOwnerNestedInput
+  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutUserNestedInput
+  stockLedgers?: Prisma.StockLedgerUpdateManyWithoutUserNestedInput
+  createdPurchaseOrders?: Prisma.PurchaseOrderUpdateManyWithoutCreatorNestedInput
+  receivedGrns?: Prisma.GrnUpdateManyWithoutReceiverNestedInput
+  recordedPayments?: Prisma.SupplierPaymentUpdateManyWithoutRecorderNestedInput
+  createdSalesOrders?: Prisma.SalesOrderUpdateManyWithoutCreatorNestedInput
+  requestedTransfers?: Prisma.TransferUpdateManyWithoutRequesterNestedInput
+  approvedTransfers?: Prisma.TransferUpdateManyWithoutApproverNestedInput
+  inspectedReturns?: Prisma.StockReturnUpdateManyWithoutInspectorNestedInput
+  countedStockCounts?: Prisma.StockCountUpdateManyWithoutCounterNestedInput
+  approvedStockCounts?: Prisma.StockCountUpdateManyWithoutApproverNestedInput
+}
+
+export type UserUncheckedUpdateWithoutApprovedPurchaseOrdersInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  role?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  organizationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  ownedOrganization?: Prisma.OrganizationUncheckedUpdateOneWithoutOwnerNestedInput
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutUserNestedInput
+  stockLedgers?: Prisma.StockLedgerUncheckedUpdateManyWithoutUserNestedInput
+  createdPurchaseOrders?: Prisma.PurchaseOrderUncheckedUpdateManyWithoutCreatorNestedInput
+  receivedGrns?: Prisma.GrnUncheckedUpdateManyWithoutReceiverNestedInput
+  recordedPayments?: Prisma.SupplierPaymentUncheckedUpdateManyWithoutRecorderNestedInput
+  createdSalesOrders?: Prisma.SalesOrderUncheckedUpdateManyWithoutCreatorNestedInput
+  requestedTransfers?: Prisma.TransferUncheckedUpdateManyWithoutRequesterNestedInput
+  approvedTransfers?: Prisma.TransferUncheckedUpdateManyWithoutApproverNestedInput
+  inspectedReturns?: Prisma.StockReturnUncheckedUpdateManyWithoutInspectorNestedInput
+  countedStockCounts?: Prisma.StockCountUncheckedUpdateManyWithoutCounterNestedInput
+  approvedStockCounts?: Prisma.StockCountUncheckedUpdateManyWithoutApproverNestedInput
+}
+
+export type UserCreateWithoutReceivedGrnsInput = {
+  id: string
+  name: string
+  email: string
+  emailVerified?: boolean
+  image?: string | null
+  role?: string
+  status?: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  organization?: Prisma.OrganizationCreateNestedOneWithoutUsersInput
+  ownedOrganization?: Prisma.OrganizationCreateNestedOneWithoutOwnerInput
+  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
+  accounts?: Prisma.AccountCreateNestedManyWithoutUserInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutUserInput
+  stockLedgers?: Prisma.StockLedgerCreateNestedManyWithoutUserInput
+  createdPurchaseOrders?: Prisma.PurchaseOrderCreateNestedManyWithoutCreatorInput
+  approvedPurchaseOrders?: Prisma.PurchaseOrderCreateNestedManyWithoutApproverInput
+  recordedPayments?: Prisma.SupplierPaymentCreateNestedManyWithoutRecorderInput
+  createdSalesOrders?: Prisma.SalesOrderCreateNestedManyWithoutCreatorInput
+  requestedTransfers?: Prisma.TransferCreateNestedManyWithoutRequesterInput
+  approvedTransfers?: Prisma.TransferCreateNestedManyWithoutApproverInput
+  inspectedReturns?: Prisma.StockReturnCreateNestedManyWithoutInspectorInput
+  countedStockCounts?: Prisma.StockCountCreateNestedManyWithoutCounterInput
+  approvedStockCounts?: Prisma.StockCountCreateNestedManyWithoutApproverInput
+}
+
+export type UserUncheckedCreateWithoutReceivedGrnsInput = {
+  id: string
+  name: string
+  email: string
+  emailVerified?: boolean
+  image?: string | null
+  role?: string
+  status?: string
+  organizationId?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  ownedOrganization?: Prisma.OrganizationUncheckedCreateNestedOneWithoutOwnerInput
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutUserInput
+  stockLedgers?: Prisma.StockLedgerUncheckedCreateNestedManyWithoutUserInput
+  createdPurchaseOrders?: Prisma.PurchaseOrderUncheckedCreateNestedManyWithoutCreatorInput
+  approvedPurchaseOrders?: Prisma.PurchaseOrderUncheckedCreateNestedManyWithoutApproverInput
+  recordedPayments?: Prisma.SupplierPaymentUncheckedCreateNestedManyWithoutRecorderInput
+  createdSalesOrders?: Prisma.SalesOrderUncheckedCreateNestedManyWithoutCreatorInput
+  requestedTransfers?: Prisma.TransferUncheckedCreateNestedManyWithoutRequesterInput
+  approvedTransfers?: Prisma.TransferUncheckedCreateNestedManyWithoutApproverInput
+  inspectedReturns?: Prisma.StockReturnUncheckedCreateNestedManyWithoutInspectorInput
+  countedStockCounts?: Prisma.StockCountUncheckedCreateNestedManyWithoutCounterInput
+  approvedStockCounts?: Prisma.StockCountUncheckedCreateNestedManyWithoutApproverInput
+}
+
+export type UserCreateOrConnectWithoutReceivedGrnsInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutReceivedGrnsInput, Prisma.UserUncheckedCreateWithoutReceivedGrnsInput>
+}
+
+export type UserUpsertWithoutReceivedGrnsInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutReceivedGrnsInput, Prisma.UserUncheckedUpdateWithoutReceivedGrnsInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutReceivedGrnsInput, Prisma.UserUncheckedCreateWithoutReceivedGrnsInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutReceivedGrnsInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutReceivedGrnsInput, Prisma.UserUncheckedUpdateWithoutReceivedGrnsInput>
+}
+
+export type UserUpdateWithoutReceivedGrnsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  role?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  organization?: Prisma.OrganizationUpdateOneWithoutUsersNestedInput
+  ownedOrganization?: Prisma.OrganizationUpdateOneWithoutOwnerNestedInput
+  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutUserNestedInput
+  stockLedgers?: Prisma.StockLedgerUpdateManyWithoutUserNestedInput
+  createdPurchaseOrders?: Prisma.PurchaseOrderUpdateManyWithoutCreatorNestedInput
+  approvedPurchaseOrders?: Prisma.PurchaseOrderUpdateManyWithoutApproverNestedInput
+  recordedPayments?: Prisma.SupplierPaymentUpdateManyWithoutRecorderNestedInput
+  createdSalesOrders?: Prisma.SalesOrderUpdateManyWithoutCreatorNestedInput
+  requestedTransfers?: Prisma.TransferUpdateManyWithoutRequesterNestedInput
+  approvedTransfers?: Prisma.TransferUpdateManyWithoutApproverNestedInput
+  inspectedReturns?: Prisma.StockReturnUpdateManyWithoutInspectorNestedInput
+  countedStockCounts?: Prisma.StockCountUpdateManyWithoutCounterNestedInput
+  approvedStockCounts?: Prisma.StockCountUpdateManyWithoutApproverNestedInput
+}
+
+export type UserUncheckedUpdateWithoutReceivedGrnsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  role?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  organizationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  ownedOrganization?: Prisma.OrganizationUncheckedUpdateOneWithoutOwnerNestedInput
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutUserNestedInput
+  stockLedgers?: Prisma.StockLedgerUncheckedUpdateManyWithoutUserNestedInput
+  createdPurchaseOrders?: Prisma.PurchaseOrderUncheckedUpdateManyWithoutCreatorNestedInput
+  approvedPurchaseOrders?: Prisma.PurchaseOrderUncheckedUpdateManyWithoutApproverNestedInput
+  recordedPayments?: Prisma.SupplierPaymentUncheckedUpdateManyWithoutRecorderNestedInput
+  createdSalesOrders?: Prisma.SalesOrderUncheckedUpdateManyWithoutCreatorNestedInput
+  requestedTransfers?: Prisma.TransferUncheckedUpdateManyWithoutRequesterNestedInput
+  approvedTransfers?: Prisma.TransferUncheckedUpdateManyWithoutApproverNestedInput
+  inspectedReturns?: Prisma.StockReturnUncheckedUpdateManyWithoutInspectorNestedInput
+  countedStockCounts?: Prisma.StockCountUncheckedUpdateManyWithoutCounterNestedInput
+  approvedStockCounts?: Prisma.StockCountUncheckedUpdateManyWithoutApproverNestedInput
+}
+
+export type UserCreateWithoutRecordedPaymentsInput = {
+  id: string
+  name: string
+  email: string
+  emailVerified?: boolean
+  image?: string | null
+  role?: string
+  status?: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  organization?: Prisma.OrganizationCreateNestedOneWithoutUsersInput
+  ownedOrganization?: Prisma.OrganizationCreateNestedOneWithoutOwnerInput
+  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
+  accounts?: Prisma.AccountCreateNestedManyWithoutUserInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutUserInput
+  stockLedgers?: Prisma.StockLedgerCreateNestedManyWithoutUserInput
+  createdPurchaseOrders?: Prisma.PurchaseOrderCreateNestedManyWithoutCreatorInput
+  approvedPurchaseOrders?: Prisma.PurchaseOrderCreateNestedManyWithoutApproverInput
+  receivedGrns?: Prisma.GrnCreateNestedManyWithoutReceiverInput
+  createdSalesOrders?: Prisma.SalesOrderCreateNestedManyWithoutCreatorInput
+  requestedTransfers?: Prisma.TransferCreateNestedManyWithoutRequesterInput
+  approvedTransfers?: Prisma.TransferCreateNestedManyWithoutApproverInput
+  inspectedReturns?: Prisma.StockReturnCreateNestedManyWithoutInspectorInput
+  countedStockCounts?: Prisma.StockCountCreateNestedManyWithoutCounterInput
+  approvedStockCounts?: Prisma.StockCountCreateNestedManyWithoutApproverInput
+}
+
+export type UserUncheckedCreateWithoutRecordedPaymentsInput = {
+  id: string
+  name: string
+  email: string
+  emailVerified?: boolean
+  image?: string | null
+  role?: string
+  status?: string
+  organizationId?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  ownedOrganization?: Prisma.OrganizationUncheckedCreateNestedOneWithoutOwnerInput
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutUserInput
+  stockLedgers?: Prisma.StockLedgerUncheckedCreateNestedManyWithoutUserInput
+  createdPurchaseOrders?: Prisma.PurchaseOrderUncheckedCreateNestedManyWithoutCreatorInput
+  approvedPurchaseOrders?: Prisma.PurchaseOrderUncheckedCreateNestedManyWithoutApproverInput
+  receivedGrns?: Prisma.GrnUncheckedCreateNestedManyWithoutReceiverInput
+  createdSalesOrders?: Prisma.SalesOrderUncheckedCreateNestedManyWithoutCreatorInput
+  requestedTransfers?: Prisma.TransferUncheckedCreateNestedManyWithoutRequesterInput
+  approvedTransfers?: Prisma.TransferUncheckedCreateNestedManyWithoutApproverInput
+  inspectedReturns?: Prisma.StockReturnUncheckedCreateNestedManyWithoutInspectorInput
+  countedStockCounts?: Prisma.StockCountUncheckedCreateNestedManyWithoutCounterInput
+  approvedStockCounts?: Prisma.StockCountUncheckedCreateNestedManyWithoutApproverInput
+}
+
+export type UserCreateOrConnectWithoutRecordedPaymentsInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutRecordedPaymentsInput, Prisma.UserUncheckedCreateWithoutRecordedPaymentsInput>
+}
+
+export type UserUpsertWithoutRecordedPaymentsInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutRecordedPaymentsInput, Prisma.UserUncheckedUpdateWithoutRecordedPaymentsInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutRecordedPaymentsInput, Prisma.UserUncheckedCreateWithoutRecordedPaymentsInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutRecordedPaymentsInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutRecordedPaymentsInput, Prisma.UserUncheckedUpdateWithoutRecordedPaymentsInput>
+}
+
+export type UserUpdateWithoutRecordedPaymentsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  role?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  organization?: Prisma.OrganizationUpdateOneWithoutUsersNestedInput
+  ownedOrganization?: Prisma.OrganizationUpdateOneWithoutOwnerNestedInput
+  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutUserNestedInput
+  stockLedgers?: Prisma.StockLedgerUpdateManyWithoutUserNestedInput
+  createdPurchaseOrders?: Prisma.PurchaseOrderUpdateManyWithoutCreatorNestedInput
+  approvedPurchaseOrders?: Prisma.PurchaseOrderUpdateManyWithoutApproverNestedInput
+  receivedGrns?: Prisma.GrnUpdateManyWithoutReceiverNestedInput
+  createdSalesOrders?: Prisma.SalesOrderUpdateManyWithoutCreatorNestedInput
+  requestedTransfers?: Prisma.TransferUpdateManyWithoutRequesterNestedInput
+  approvedTransfers?: Prisma.TransferUpdateManyWithoutApproverNestedInput
+  inspectedReturns?: Prisma.StockReturnUpdateManyWithoutInspectorNestedInput
+  countedStockCounts?: Prisma.StockCountUpdateManyWithoutCounterNestedInput
+  approvedStockCounts?: Prisma.StockCountUpdateManyWithoutApproverNestedInput
+}
+
+export type UserUncheckedUpdateWithoutRecordedPaymentsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  role?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  organizationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  ownedOrganization?: Prisma.OrganizationUncheckedUpdateOneWithoutOwnerNestedInput
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutUserNestedInput
+  stockLedgers?: Prisma.StockLedgerUncheckedUpdateManyWithoutUserNestedInput
+  createdPurchaseOrders?: Prisma.PurchaseOrderUncheckedUpdateManyWithoutCreatorNestedInput
+  approvedPurchaseOrders?: Prisma.PurchaseOrderUncheckedUpdateManyWithoutApproverNestedInput
+  receivedGrns?: Prisma.GrnUncheckedUpdateManyWithoutReceiverNestedInput
+  createdSalesOrders?: Prisma.SalesOrderUncheckedUpdateManyWithoutCreatorNestedInput
+  requestedTransfers?: Prisma.TransferUncheckedUpdateManyWithoutRequesterNestedInput
+  approvedTransfers?: Prisma.TransferUncheckedUpdateManyWithoutApproverNestedInput
+  inspectedReturns?: Prisma.StockReturnUncheckedUpdateManyWithoutInspectorNestedInput
+  countedStockCounts?: Prisma.StockCountUncheckedUpdateManyWithoutCounterNestedInput
+  approvedStockCounts?: Prisma.StockCountUncheckedUpdateManyWithoutApproverNestedInput
+}
+
+export type UserCreateWithoutCreatedSalesOrdersInput = {
+  id: string
+  name: string
+  email: string
+  emailVerified?: boolean
+  image?: string | null
+  role?: string
+  status?: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  organization?: Prisma.OrganizationCreateNestedOneWithoutUsersInput
+  ownedOrganization?: Prisma.OrganizationCreateNestedOneWithoutOwnerInput
+  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
+  accounts?: Prisma.AccountCreateNestedManyWithoutUserInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutUserInput
+  stockLedgers?: Prisma.StockLedgerCreateNestedManyWithoutUserInput
+  createdPurchaseOrders?: Prisma.PurchaseOrderCreateNestedManyWithoutCreatorInput
+  approvedPurchaseOrders?: Prisma.PurchaseOrderCreateNestedManyWithoutApproverInput
+  receivedGrns?: Prisma.GrnCreateNestedManyWithoutReceiverInput
+  recordedPayments?: Prisma.SupplierPaymentCreateNestedManyWithoutRecorderInput
+  requestedTransfers?: Prisma.TransferCreateNestedManyWithoutRequesterInput
+  approvedTransfers?: Prisma.TransferCreateNestedManyWithoutApproverInput
+  inspectedReturns?: Prisma.StockReturnCreateNestedManyWithoutInspectorInput
+  countedStockCounts?: Prisma.StockCountCreateNestedManyWithoutCounterInput
+  approvedStockCounts?: Prisma.StockCountCreateNestedManyWithoutApproverInput
+}
+
+export type UserUncheckedCreateWithoutCreatedSalesOrdersInput = {
+  id: string
+  name: string
+  email: string
+  emailVerified?: boolean
+  image?: string | null
+  role?: string
+  status?: string
+  organizationId?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  ownedOrganization?: Prisma.OrganizationUncheckedCreateNestedOneWithoutOwnerInput
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutUserInput
+  stockLedgers?: Prisma.StockLedgerUncheckedCreateNestedManyWithoutUserInput
+  createdPurchaseOrders?: Prisma.PurchaseOrderUncheckedCreateNestedManyWithoutCreatorInput
+  approvedPurchaseOrders?: Prisma.PurchaseOrderUncheckedCreateNestedManyWithoutApproverInput
+  receivedGrns?: Prisma.GrnUncheckedCreateNestedManyWithoutReceiverInput
+  recordedPayments?: Prisma.SupplierPaymentUncheckedCreateNestedManyWithoutRecorderInput
+  requestedTransfers?: Prisma.TransferUncheckedCreateNestedManyWithoutRequesterInput
+  approvedTransfers?: Prisma.TransferUncheckedCreateNestedManyWithoutApproverInput
+  inspectedReturns?: Prisma.StockReturnUncheckedCreateNestedManyWithoutInspectorInput
+  countedStockCounts?: Prisma.StockCountUncheckedCreateNestedManyWithoutCounterInput
+  approvedStockCounts?: Prisma.StockCountUncheckedCreateNestedManyWithoutApproverInput
+}
+
+export type UserCreateOrConnectWithoutCreatedSalesOrdersInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutCreatedSalesOrdersInput, Prisma.UserUncheckedCreateWithoutCreatedSalesOrdersInput>
+}
+
+export type UserUpsertWithoutCreatedSalesOrdersInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutCreatedSalesOrdersInput, Prisma.UserUncheckedUpdateWithoutCreatedSalesOrdersInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutCreatedSalesOrdersInput, Prisma.UserUncheckedCreateWithoutCreatedSalesOrdersInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutCreatedSalesOrdersInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutCreatedSalesOrdersInput, Prisma.UserUncheckedUpdateWithoutCreatedSalesOrdersInput>
+}
+
+export type UserUpdateWithoutCreatedSalesOrdersInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  role?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  organization?: Prisma.OrganizationUpdateOneWithoutUsersNestedInput
+  ownedOrganization?: Prisma.OrganizationUpdateOneWithoutOwnerNestedInput
+  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutUserNestedInput
+  stockLedgers?: Prisma.StockLedgerUpdateManyWithoutUserNestedInput
+  createdPurchaseOrders?: Prisma.PurchaseOrderUpdateManyWithoutCreatorNestedInput
+  approvedPurchaseOrders?: Prisma.PurchaseOrderUpdateManyWithoutApproverNestedInput
+  receivedGrns?: Prisma.GrnUpdateManyWithoutReceiverNestedInput
+  recordedPayments?: Prisma.SupplierPaymentUpdateManyWithoutRecorderNestedInput
+  requestedTransfers?: Prisma.TransferUpdateManyWithoutRequesterNestedInput
+  approvedTransfers?: Prisma.TransferUpdateManyWithoutApproverNestedInput
+  inspectedReturns?: Prisma.StockReturnUpdateManyWithoutInspectorNestedInput
+  countedStockCounts?: Prisma.StockCountUpdateManyWithoutCounterNestedInput
+  approvedStockCounts?: Prisma.StockCountUpdateManyWithoutApproverNestedInput
+}
+
+export type UserUncheckedUpdateWithoutCreatedSalesOrdersInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  role?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  organizationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  ownedOrganization?: Prisma.OrganizationUncheckedUpdateOneWithoutOwnerNestedInput
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutUserNestedInput
+  stockLedgers?: Prisma.StockLedgerUncheckedUpdateManyWithoutUserNestedInput
+  createdPurchaseOrders?: Prisma.PurchaseOrderUncheckedUpdateManyWithoutCreatorNestedInput
+  approvedPurchaseOrders?: Prisma.PurchaseOrderUncheckedUpdateManyWithoutApproverNestedInput
+  receivedGrns?: Prisma.GrnUncheckedUpdateManyWithoutReceiverNestedInput
+  recordedPayments?: Prisma.SupplierPaymentUncheckedUpdateManyWithoutRecorderNestedInput
+  requestedTransfers?: Prisma.TransferUncheckedUpdateManyWithoutRequesterNestedInput
+  approvedTransfers?: Prisma.TransferUncheckedUpdateManyWithoutApproverNestedInput
+  inspectedReturns?: Prisma.StockReturnUncheckedUpdateManyWithoutInspectorNestedInput
+  countedStockCounts?: Prisma.StockCountUncheckedUpdateManyWithoutCounterNestedInput
+  approvedStockCounts?: Prisma.StockCountUncheckedUpdateManyWithoutApproverNestedInput
+}
+
+export type UserCreateWithoutRequestedTransfersInput = {
+  id: string
+  name: string
+  email: string
+  emailVerified?: boolean
+  image?: string | null
+  role?: string
+  status?: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  organization?: Prisma.OrganizationCreateNestedOneWithoutUsersInput
+  ownedOrganization?: Prisma.OrganizationCreateNestedOneWithoutOwnerInput
+  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
+  accounts?: Prisma.AccountCreateNestedManyWithoutUserInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutUserInput
+  stockLedgers?: Prisma.StockLedgerCreateNestedManyWithoutUserInput
+  createdPurchaseOrders?: Prisma.PurchaseOrderCreateNestedManyWithoutCreatorInput
+  approvedPurchaseOrders?: Prisma.PurchaseOrderCreateNestedManyWithoutApproverInput
+  receivedGrns?: Prisma.GrnCreateNestedManyWithoutReceiverInput
+  recordedPayments?: Prisma.SupplierPaymentCreateNestedManyWithoutRecorderInput
+  createdSalesOrders?: Prisma.SalesOrderCreateNestedManyWithoutCreatorInput
+  approvedTransfers?: Prisma.TransferCreateNestedManyWithoutApproverInput
+  inspectedReturns?: Prisma.StockReturnCreateNestedManyWithoutInspectorInput
+  countedStockCounts?: Prisma.StockCountCreateNestedManyWithoutCounterInput
+  approvedStockCounts?: Prisma.StockCountCreateNestedManyWithoutApproverInput
+}
+
+export type UserUncheckedCreateWithoutRequestedTransfersInput = {
+  id: string
+  name: string
+  email: string
+  emailVerified?: boolean
+  image?: string | null
+  role?: string
+  status?: string
+  organizationId?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  ownedOrganization?: Prisma.OrganizationUncheckedCreateNestedOneWithoutOwnerInput
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutUserInput
+  stockLedgers?: Prisma.StockLedgerUncheckedCreateNestedManyWithoutUserInput
+  createdPurchaseOrders?: Prisma.PurchaseOrderUncheckedCreateNestedManyWithoutCreatorInput
+  approvedPurchaseOrders?: Prisma.PurchaseOrderUncheckedCreateNestedManyWithoutApproverInput
+  receivedGrns?: Prisma.GrnUncheckedCreateNestedManyWithoutReceiverInput
+  recordedPayments?: Prisma.SupplierPaymentUncheckedCreateNestedManyWithoutRecorderInput
+  createdSalesOrders?: Prisma.SalesOrderUncheckedCreateNestedManyWithoutCreatorInput
+  approvedTransfers?: Prisma.TransferUncheckedCreateNestedManyWithoutApproverInput
+  inspectedReturns?: Prisma.StockReturnUncheckedCreateNestedManyWithoutInspectorInput
+  countedStockCounts?: Prisma.StockCountUncheckedCreateNestedManyWithoutCounterInput
+  approvedStockCounts?: Prisma.StockCountUncheckedCreateNestedManyWithoutApproverInput
+}
+
+export type UserCreateOrConnectWithoutRequestedTransfersInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutRequestedTransfersInput, Prisma.UserUncheckedCreateWithoutRequestedTransfersInput>
+}
+
+export type UserCreateWithoutApprovedTransfersInput = {
+  id: string
+  name: string
+  email: string
+  emailVerified?: boolean
+  image?: string | null
+  role?: string
+  status?: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  organization?: Prisma.OrganizationCreateNestedOneWithoutUsersInput
+  ownedOrganization?: Prisma.OrganizationCreateNestedOneWithoutOwnerInput
+  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
+  accounts?: Prisma.AccountCreateNestedManyWithoutUserInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutUserInput
+  stockLedgers?: Prisma.StockLedgerCreateNestedManyWithoutUserInput
+  createdPurchaseOrders?: Prisma.PurchaseOrderCreateNestedManyWithoutCreatorInput
+  approvedPurchaseOrders?: Prisma.PurchaseOrderCreateNestedManyWithoutApproverInput
+  receivedGrns?: Prisma.GrnCreateNestedManyWithoutReceiverInput
+  recordedPayments?: Prisma.SupplierPaymentCreateNestedManyWithoutRecorderInput
+  createdSalesOrders?: Prisma.SalesOrderCreateNestedManyWithoutCreatorInput
+  requestedTransfers?: Prisma.TransferCreateNestedManyWithoutRequesterInput
+  inspectedReturns?: Prisma.StockReturnCreateNestedManyWithoutInspectorInput
+  countedStockCounts?: Prisma.StockCountCreateNestedManyWithoutCounterInput
+  approvedStockCounts?: Prisma.StockCountCreateNestedManyWithoutApproverInput
+}
+
+export type UserUncheckedCreateWithoutApprovedTransfersInput = {
+  id: string
+  name: string
+  email: string
+  emailVerified?: boolean
+  image?: string | null
+  role?: string
+  status?: string
+  organizationId?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  ownedOrganization?: Prisma.OrganizationUncheckedCreateNestedOneWithoutOwnerInput
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutUserInput
+  stockLedgers?: Prisma.StockLedgerUncheckedCreateNestedManyWithoutUserInput
+  createdPurchaseOrders?: Prisma.PurchaseOrderUncheckedCreateNestedManyWithoutCreatorInput
+  approvedPurchaseOrders?: Prisma.PurchaseOrderUncheckedCreateNestedManyWithoutApproverInput
+  receivedGrns?: Prisma.GrnUncheckedCreateNestedManyWithoutReceiverInput
+  recordedPayments?: Prisma.SupplierPaymentUncheckedCreateNestedManyWithoutRecorderInput
+  createdSalesOrders?: Prisma.SalesOrderUncheckedCreateNestedManyWithoutCreatorInput
+  requestedTransfers?: Prisma.TransferUncheckedCreateNestedManyWithoutRequesterInput
+  inspectedReturns?: Prisma.StockReturnUncheckedCreateNestedManyWithoutInspectorInput
+  countedStockCounts?: Prisma.StockCountUncheckedCreateNestedManyWithoutCounterInput
+  approvedStockCounts?: Prisma.StockCountUncheckedCreateNestedManyWithoutApproverInput
+}
+
+export type UserCreateOrConnectWithoutApprovedTransfersInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutApprovedTransfersInput, Prisma.UserUncheckedCreateWithoutApprovedTransfersInput>
+}
+
+export type UserUpsertWithoutRequestedTransfersInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutRequestedTransfersInput, Prisma.UserUncheckedUpdateWithoutRequestedTransfersInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutRequestedTransfersInput, Prisma.UserUncheckedCreateWithoutRequestedTransfersInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutRequestedTransfersInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutRequestedTransfersInput, Prisma.UserUncheckedUpdateWithoutRequestedTransfersInput>
+}
+
+export type UserUpdateWithoutRequestedTransfersInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  role?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  organization?: Prisma.OrganizationUpdateOneWithoutUsersNestedInput
+  ownedOrganization?: Prisma.OrganizationUpdateOneWithoutOwnerNestedInput
+  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutUserNestedInput
+  stockLedgers?: Prisma.StockLedgerUpdateManyWithoutUserNestedInput
+  createdPurchaseOrders?: Prisma.PurchaseOrderUpdateManyWithoutCreatorNestedInput
+  approvedPurchaseOrders?: Prisma.PurchaseOrderUpdateManyWithoutApproverNestedInput
+  receivedGrns?: Prisma.GrnUpdateManyWithoutReceiverNestedInput
+  recordedPayments?: Prisma.SupplierPaymentUpdateManyWithoutRecorderNestedInput
+  createdSalesOrders?: Prisma.SalesOrderUpdateManyWithoutCreatorNestedInput
+  approvedTransfers?: Prisma.TransferUpdateManyWithoutApproverNestedInput
+  inspectedReturns?: Prisma.StockReturnUpdateManyWithoutInspectorNestedInput
+  countedStockCounts?: Prisma.StockCountUpdateManyWithoutCounterNestedInput
+  approvedStockCounts?: Prisma.StockCountUpdateManyWithoutApproverNestedInput
+}
+
+export type UserUncheckedUpdateWithoutRequestedTransfersInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  role?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  organizationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  ownedOrganization?: Prisma.OrganizationUncheckedUpdateOneWithoutOwnerNestedInput
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutUserNestedInput
+  stockLedgers?: Prisma.StockLedgerUncheckedUpdateManyWithoutUserNestedInput
+  createdPurchaseOrders?: Prisma.PurchaseOrderUncheckedUpdateManyWithoutCreatorNestedInput
+  approvedPurchaseOrders?: Prisma.PurchaseOrderUncheckedUpdateManyWithoutApproverNestedInput
+  receivedGrns?: Prisma.GrnUncheckedUpdateManyWithoutReceiverNestedInput
+  recordedPayments?: Prisma.SupplierPaymentUncheckedUpdateManyWithoutRecorderNestedInput
+  createdSalesOrders?: Prisma.SalesOrderUncheckedUpdateManyWithoutCreatorNestedInput
+  approvedTransfers?: Prisma.TransferUncheckedUpdateManyWithoutApproverNestedInput
+  inspectedReturns?: Prisma.StockReturnUncheckedUpdateManyWithoutInspectorNestedInput
+  countedStockCounts?: Prisma.StockCountUncheckedUpdateManyWithoutCounterNestedInput
+  approvedStockCounts?: Prisma.StockCountUncheckedUpdateManyWithoutApproverNestedInput
+}
+
+export type UserUpsertWithoutApprovedTransfersInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutApprovedTransfersInput, Prisma.UserUncheckedUpdateWithoutApprovedTransfersInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutApprovedTransfersInput, Prisma.UserUncheckedCreateWithoutApprovedTransfersInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutApprovedTransfersInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutApprovedTransfersInput, Prisma.UserUncheckedUpdateWithoutApprovedTransfersInput>
+}
+
+export type UserUpdateWithoutApprovedTransfersInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  role?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  organization?: Prisma.OrganizationUpdateOneWithoutUsersNestedInput
+  ownedOrganization?: Prisma.OrganizationUpdateOneWithoutOwnerNestedInput
+  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutUserNestedInput
+  stockLedgers?: Prisma.StockLedgerUpdateManyWithoutUserNestedInput
+  createdPurchaseOrders?: Prisma.PurchaseOrderUpdateManyWithoutCreatorNestedInput
+  approvedPurchaseOrders?: Prisma.PurchaseOrderUpdateManyWithoutApproverNestedInput
+  receivedGrns?: Prisma.GrnUpdateManyWithoutReceiverNestedInput
+  recordedPayments?: Prisma.SupplierPaymentUpdateManyWithoutRecorderNestedInput
+  createdSalesOrders?: Prisma.SalesOrderUpdateManyWithoutCreatorNestedInput
+  requestedTransfers?: Prisma.TransferUpdateManyWithoutRequesterNestedInput
+  inspectedReturns?: Prisma.StockReturnUpdateManyWithoutInspectorNestedInput
+  countedStockCounts?: Prisma.StockCountUpdateManyWithoutCounterNestedInput
+  approvedStockCounts?: Prisma.StockCountUpdateManyWithoutApproverNestedInput
+}
+
+export type UserUncheckedUpdateWithoutApprovedTransfersInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  role?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  organizationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  ownedOrganization?: Prisma.OrganizationUncheckedUpdateOneWithoutOwnerNestedInput
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutUserNestedInput
+  stockLedgers?: Prisma.StockLedgerUncheckedUpdateManyWithoutUserNestedInput
+  createdPurchaseOrders?: Prisma.PurchaseOrderUncheckedUpdateManyWithoutCreatorNestedInput
+  approvedPurchaseOrders?: Prisma.PurchaseOrderUncheckedUpdateManyWithoutApproverNestedInput
+  receivedGrns?: Prisma.GrnUncheckedUpdateManyWithoutReceiverNestedInput
+  recordedPayments?: Prisma.SupplierPaymentUncheckedUpdateManyWithoutRecorderNestedInput
+  createdSalesOrders?: Prisma.SalesOrderUncheckedUpdateManyWithoutCreatorNestedInput
+  requestedTransfers?: Prisma.TransferUncheckedUpdateManyWithoutRequesterNestedInput
+  inspectedReturns?: Prisma.StockReturnUncheckedUpdateManyWithoutInspectorNestedInput
+  countedStockCounts?: Prisma.StockCountUncheckedUpdateManyWithoutCounterNestedInput
+  approvedStockCounts?: Prisma.StockCountUncheckedUpdateManyWithoutApproverNestedInput
+}
+
+export type UserCreateWithoutInspectedReturnsInput = {
+  id: string
+  name: string
+  email: string
+  emailVerified?: boolean
+  image?: string | null
+  role?: string
+  status?: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  organization?: Prisma.OrganizationCreateNestedOneWithoutUsersInput
+  ownedOrganization?: Prisma.OrganizationCreateNestedOneWithoutOwnerInput
+  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
+  accounts?: Prisma.AccountCreateNestedManyWithoutUserInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutUserInput
+  stockLedgers?: Prisma.StockLedgerCreateNestedManyWithoutUserInput
+  createdPurchaseOrders?: Prisma.PurchaseOrderCreateNestedManyWithoutCreatorInput
+  approvedPurchaseOrders?: Prisma.PurchaseOrderCreateNestedManyWithoutApproverInput
+  receivedGrns?: Prisma.GrnCreateNestedManyWithoutReceiverInput
+  recordedPayments?: Prisma.SupplierPaymentCreateNestedManyWithoutRecorderInput
+  createdSalesOrders?: Prisma.SalesOrderCreateNestedManyWithoutCreatorInput
+  requestedTransfers?: Prisma.TransferCreateNestedManyWithoutRequesterInput
+  approvedTransfers?: Prisma.TransferCreateNestedManyWithoutApproverInput
+  countedStockCounts?: Prisma.StockCountCreateNestedManyWithoutCounterInput
+  approvedStockCounts?: Prisma.StockCountCreateNestedManyWithoutApproverInput
+}
+
+export type UserUncheckedCreateWithoutInspectedReturnsInput = {
+  id: string
+  name: string
+  email: string
+  emailVerified?: boolean
+  image?: string | null
+  role?: string
+  status?: string
+  organizationId?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  ownedOrganization?: Prisma.OrganizationUncheckedCreateNestedOneWithoutOwnerInput
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutUserInput
+  stockLedgers?: Prisma.StockLedgerUncheckedCreateNestedManyWithoutUserInput
+  createdPurchaseOrders?: Prisma.PurchaseOrderUncheckedCreateNestedManyWithoutCreatorInput
+  approvedPurchaseOrders?: Prisma.PurchaseOrderUncheckedCreateNestedManyWithoutApproverInput
+  receivedGrns?: Prisma.GrnUncheckedCreateNestedManyWithoutReceiverInput
+  recordedPayments?: Prisma.SupplierPaymentUncheckedCreateNestedManyWithoutRecorderInput
+  createdSalesOrders?: Prisma.SalesOrderUncheckedCreateNestedManyWithoutCreatorInput
+  requestedTransfers?: Prisma.TransferUncheckedCreateNestedManyWithoutRequesterInput
+  approvedTransfers?: Prisma.TransferUncheckedCreateNestedManyWithoutApproverInput
+  countedStockCounts?: Prisma.StockCountUncheckedCreateNestedManyWithoutCounterInput
+  approvedStockCounts?: Prisma.StockCountUncheckedCreateNestedManyWithoutApproverInput
+}
+
+export type UserCreateOrConnectWithoutInspectedReturnsInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutInspectedReturnsInput, Prisma.UserUncheckedCreateWithoutInspectedReturnsInput>
+}
+
+export type UserUpsertWithoutInspectedReturnsInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutInspectedReturnsInput, Prisma.UserUncheckedUpdateWithoutInspectedReturnsInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutInspectedReturnsInput, Prisma.UserUncheckedCreateWithoutInspectedReturnsInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutInspectedReturnsInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutInspectedReturnsInput, Prisma.UserUncheckedUpdateWithoutInspectedReturnsInput>
+}
+
+export type UserUpdateWithoutInspectedReturnsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  role?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  organization?: Prisma.OrganizationUpdateOneWithoutUsersNestedInput
+  ownedOrganization?: Prisma.OrganizationUpdateOneWithoutOwnerNestedInput
+  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutUserNestedInput
+  stockLedgers?: Prisma.StockLedgerUpdateManyWithoutUserNestedInput
+  createdPurchaseOrders?: Prisma.PurchaseOrderUpdateManyWithoutCreatorNestedInput
+  approvedPurchaseOrders?: Prisma.PurchaseOrderUpdateManyWithoutApproverNestedInput
+  receivedGrns?: Prisma.GrnUpdateManyWithoutReceiverNestedInput
+  recordedPayments?: Prisma.SupplierPaymentUpdateManyWithoutRecorderNestedInput
+  createdSalesOrders?: Prisma.SalesOrderUpdateManyWithoutCreatorNestedInput
+  requestedTransfers?: Prisma.TransferUpdateManyWithoutRequesterNestedInput
+  approvedTransfers?: Prisma.TransferUpdateManyWithoutApproverNestedInput
+  countedStockCounts?: Prisma.StockCountUpdateManyWithoutCounterNestedInput
+  approvedStockCounts?: Prisma.StockCountUpdateManyWithoutApproverNestedInput
+}
+
+export type UserUncheckedUpdateWithoutInspectedReturnsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  role?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  organizationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  ownedOrganization?: Prisma.OrganizationUncheckedUpdateOneWithoutOwnerNestedInput
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutUserNestedInput
+  stockLedgers?: Prisma.StockLedgerUncheckedUpdateManyWithoutUserNestedInput
+  createdPurchaseOrders?: Prisma.PurchaseOrderUncheckedUpdateManyWithoutCreatorNestedInput
+  approvedPurchaseOrders?: Prisma.PurchaseOrderUncheckedUpdateManyWithoutApproverNestedInput
+  receivedGrns?: Prisma.GrnUncheckedUpdateManyWithoutReceiverNestedInput
+  recordedPayments?: Prisma.SupplierPaymentUncheckedUpdateManyWithoutRecorderNestedInput
+  createdSalesOrders?: Prisma.SalesOrderUncheckedUpdateManyWithoutCreatorNestedInput
+  requestedTransfers?: Prisma.TransferUncheckedUpdateManyWithoutRequesterNestedInput
+  approvedTransfers?: Prisma.TransferUncheckedUpdateManyWithoutApproverNestedInput
+  countedStockCounts?: Prisma.StockCountUncheckedUpdateManyWithoutCounterNestedInput
+  approvedStockCounts?: Prisma.StockCountUncheckedUpdateManyWithoutApproverNestedInput
+}
+
+export type UserCreateWithoutCountedStockCountsInput = {
+  id: string
+  name: string
+  email: string
+  emailVerified?: boolean
+  image?: string | null
+  role?: string
+  status?: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  organization?: Prisma.OrganizationCreateNestedOneWithoutUsersInput
+  ownedOrganization?: Prisma.OrganizationCreateNestedOneWithoutOwnerInput
+  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
+  accounts?: Prisma.AccountCreateNestedManyWithoutUserInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutUserInput
+  stockLedgers?: Prisma.StockLedgerCreateNestedManyWithoutUserInput
+  createdPurchaseOrders?: Prisma.PurchaseOrderCreateNestedManyWithoutCreatorInput
+  approvedPurchaseOrders?: Prisma.PurchaseOrderCreateNestedManyWithoutApproverInput
+  receivedGrns?: Prisma.GrnCreateNestedManyWithoutReceiverInput
+  recordedPayments?: Prisma.SupplierPaymentCreateNestedManyWithoutRecorderInput
+  createdSalesOrders?: Prisma.SalesOrderCreateNestedManyWithoutCreatorInput
+  requestedTransfers?: Prisma.TransferCreateNestedManyWithoutRequesterInput
+  approvedTransfers?: Prisma.TransferCreateNestedManyWithoutApproverInput
+  inspectedReturns?: Prisma.StockReturnCreateNestedManyWithoutInspectorInput
+  approvedStockCounts?: Prisma.StockCountCreateNestedManyWithoutApproverInput
+}
+
+export type UserUncheckedCreateWithoutCountedStockCountsInput = {
+  id: string
+  name: string
+  email: string
+  emailVerified?: boolean
+  image?: string | null
+  role?: string
+  status?: string
+  organizationId?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  ownedOrganization?: Prisma.OrganizationUncheckedCreateNestedOneWithoutOwnerInput
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutUserInput
+  stockLedgers?: Prisma.StockLedgerUncheckedCreateNestedManyWithoutUserInput
+  createdPurchaseOrders?: Prisma.PurchaseOrderUncheckedCreateNestedManyWithoutCreatorInput
+  approvedPurchaseOrders?: Prisma.PurchaseOrderUncheckedCreateNestedManyWithoutApproverInput
+  receivedGrns?: Prisma.GrnUncheckedCreateNestedManyWithoutReceiverInput
+  recordedPayments?: Prisma.SupplierPaymentUncheckedCreateNestedManyWithoutRecorderInput
+  createdSalesOrders?: Prisma.SalesOrderUncheckedCreateNestedManyWithoutCreatorInput
+  requestedTransfers?: Prisma.TransferUncheckedCreateNestedManyWithoutRequesterInput
+  approvedTransfers?: Prisma.TransferUncheckedCreateNestedManyWithoutApproverInput
+  inspectedReturns?: Prisma.StockReturnUncheckedCreateNestedManyWithoutInspectorInput
+  approvedStockCounts?: Prisma.StockCountUncheckedCreateNestedManyWithoutApproverInput
+}
+
+export type UserCreateOrConnectWithoutCountedStockCountsInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutCountedStockCountsInput, Prisma.UserUncheckedCreateWithoutCountedStockCountsInput>
+}
+
+export type UserCreateWithoutApprovedStockCountsInput = {
+  id: string
+  name: string
+  email: string
+  emailVerified?: boolean
+  image?: string | null
+  role?: string
+  status?: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  organization?: Prisma.OrganizationCreateNestedOneWithoutUsersInput
+  ownedOrganization?: Prisma.OrganizationCreateNestedOneWithoutOwnerInput
+  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
+  accounts?: Prisma.AccountCreateNestedManyWithoutUserInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutUserInput
+  stockLedgers?: Prisma.StockLedgerCreateNestedManyWithoutUserInput
+  createdPurchaseOrders?: Prisma.PurchaseOrderCreateNestedManyWithoutCreatorInput
+  approvedPurchaseOrders?: Prisma.PurchaseOrderCreateNestedManyWithoutApproverInput
+  receivedGrns?: Prisma.GrnCreateNestedManyWithoutReceiverInput
+  recordedPayments?: Prisma.SupplierPaymentCreateNestedManyWithoutRecorderInput
+  createdSalesOrders?: Prisma.SalesOrderCreateNestedManyWithoutCreatorInput
+  requestedTransfers?: Prisma.TransferCreateNestedManyWithoutRequesterInput
+  approvedTransfers?: Prisma.TransferCreateNestedManyWithoutApproverInput
+  inspectedReturns?: Prisma.StockReturnCreateNestedManyWithoutInspectorInput
+  countedStockCounts?: Prisma.StockCountCreateNestedManyWithoutCounterInput
+}
+
+export type UserUncheckedCreateWithoutApprovedStockCountsInput = {
+  id: string
+  name: string
+  email: string
+  emailVerified?: boolean
+  image?: string | null
+  role?: string
+  status?: string
+  organizationId?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  ownedOrganization?: Prisma.OrganizationUncheckedCreateNestedOneWithoutOwnerInput
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutUserInput
+  stockLedgers?: Prisma.StockLedgerUncheckedCreateNestedManyWithoutUserInput
+  createdPurchaseOrders?: Prisma.PurchaseOrderUncheckedCreateNestedManyWithoutCreatorInput
+  approvedPurchaseOrders?: Prisma.PurchaseOrderUncheckedCreateNestedManyWithoutApproverInput
+  receivedGrns?: Prisma.GrnUncheckedCreateNestedManyWithoutReceiverInput
+  recordedPayments?: Prisma.SupplierPaymentUncheckedCreateNestedManyWithoutRecorderInput
+  createdSalesOrders?: Prisma.SalesOrderUncheckedCreateNestedManyWithoutCreatorInput
+  requestedTransfers?: Prisma.TransferUncheckedCreateNestedManyWithoutRequesterInput
+  approvedTransfers?: Prisma.TransferUncheckedCreateNestedManyWithoutApproverInput
+  inspectedReturns?: Prisma.StockReturnUncheckedCreateNestedManyWithoutInspectorInput
+  countedStockCounts?: Prisma.StockCountUncheckedCreateNestedManyWithoutCounterInput
+}
+
+export type UserCreateOrConnectWithoutApprovedStockCountsInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutApprovedStockCountsInput, Prisma.UserUncheckedCreateWithoutApprovedStockCountsInput>
+}
+
+export type UserUpsertWithoutCountedStockCountsInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutCountedStockCountsInput, Prisma.UserUncheckedUpdateWithoutCountedStockCountsInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutCountedStockCountsInput, Prisma.UserUncheckedCreateWithoutCountedStockCountsInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutCountedStockCountsInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutCountedStockCountsInput, Prisma.UserUncheckedUpdateWithoutCountedStockCountsInput>
+}
+
+export type UserUpdateWithoutCountedStockCountsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  role?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  organization?: Prisma.OrganizationUpdateOneWithoutUsersNestedInput
+  ownedOrganization?: Prisma.OrganizationUpdateOneWithoutOwnerNestedInput
+  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutUserNestedInput
+  stockLedgers?: Prisma.StockLedgerUpdateManyWithoutUserNestedInput
+  createdPurchaseOrders?: Prisma.PurchaseOrderUpdateManyWithoutCreatorNestedInput
+  approvedPurchaseOrders?: Prisma.PurchaseOrderUpdateManyWithoutApproverNestedInput
+  receivedGrns?: Prisma.GrnUpdateManyWithoutReceiverNestedInput
+  recordedPayments?: Prisma.SupplierPaymentUpdateManyWithoutRecorderNestedInput
+  createdSalesOrders?: Prisma.SalesOrderUpdateManyWithoutCreatorNestedInput
+  requestedTransfers?: Prisma.TransferUpdateManyWithoutRequesterNestedInput
+  approvedTransfers?: Prisma.TransferUpdateManyWithoutApproverNestedInput
+  inspectedReturns?: Prisma.StockReturnUpdateManyWithoutInspectorNestedInput
+  approvedStockCounts?: Prisma.StockCountUpdateManyWithoutApproverNestedInput
+}
+
+export type UserUncheckedUpdateWithoutCountedStockCountsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  role?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  organizationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  ownedOrganization?: Prisma.OrganizationUncheckedUpdateOneWithoutOwnerNestedInput
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutUserNestedInput
+  stockLedgers?: Prisma.StockLedgerUncheckedUpdateManyWithoutUserNestedInput
+  createdPurchaseOrders?: Prisma.PurchaseOrderUncheckedUpdateManyWithoutCreatorNestedInput
+  approvedPurchaseOrders?: Prisma.PurchaseOrderUncheckedUpdateManyWithoutApproverNestedInput
+  receivedGrns?: Prisma.GrnUncheckedUpdateManyWithoutReceiverNestedInput
+  recordedPayments?: Prisma.SupplierPaymentUncheckedUpdateManyWithoutRecorderNestedInput
+  createdSalesOrders?: Prisma.SalesOrderUncheckedUpdateManyWithoutCreatorNestedInput
+  requestedTransfers?: Prisma.TransferUncheckedUpdateManyWithoutRequesterNestedInput
+  approvedTransfers?: Prisma.TransferUncheckedUpdateManyWithoutApproverNestedInput
+  inspectedReturns?: Prisma.StockReturnUncheckedUpdateManyWithoutInspectorNestedInput
+  approvedStockCounts?: Prisma.StockCountUncheckedUpdateManyWithoutApproverNestedInput
+}
+
+export type UserUpsertWithoutApprovedStockCountsInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutApprovedStockCountsInput, Prisma.UserUncheckedUpdateWithoutApprovedStockCountsInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutApprovedStockCountsInput, Prisma.UserUncheckedCreateWithoutApprovedStockCountsInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutApprovedStockCountsInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutApprovedStockCountsInput, Prisma.UserUncheckedUpdateWithoutApprovedStockCountsInput>
+}
+
+export type UserUpdateWithoutApprovedStockCountsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  role?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  organization?: Prisma.OrganizationUpdateOneWithoutUsersNestedInput
+  ownedOrganization?: Prisma.OrganizationUpdateOneWithoutOwnerNestedInput
+  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutUserNestedInput
+  stockLedgers?: Prisma.StockLedgerUpdateManyWithoutUserNestedInput
+  createdPurchaseOrders?: Prisma.PurchaseOrderUpdateManyWithoutCreatorNestedInput
+  approvedPurchaseOrders?: Prisma.PurchaseOrderUpdateManyWithoutApproverNestedInput
+  receivedGrns?: Prisma.GrnUpdateManyWithoutReceiverNestedInput
+  recordedPayments?: Prisma.SupplierPaymentUpdateManyWithoutRecorderNestedInput
+  createdSalesOrders?: Prisma.SalesOrderUpdateManyWithoutCreatorNestedInput
+  requestedTransfers?: Prisma.TransferUpdateManyWithoutRequesterNestedInput
+  approvedTransfers?: Prisma.TransferUpdateManyWithoutApproverNestedInput
+  inspectedReturns?: Prisma.StockReturnUpdateManyWithoutInspectorNestedInput
+  countedStockCounts?: Prisma.StockCountUpdateManyWithoutCounterNestedInput
+}
+
+export type UserUncheckedUpdateWithoutApprovedStockCountsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  role?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  organizationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  ownedOrganization?: Prisma.OrganizationUncheckedUpdateOneWithoutOwnerNestedInput
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutUserNestedInput
+  stockLedgers?: Prisma.StockLedgerUncheckedUpdateManyWithoutUserNestedInput
+  createdPurchaseOrders?: Prisma.PurchaseOrderUncheckedUpdateManyWithoutCreatorNestedInput
+  approvedPurchaseOrders?: Prisma.PurchaseOrderUncheckedUpdateManyWithoutApproverNestedInput
+  receivedGrns?: Prisma.GrnUncheckedUpdateManyWithoutReceiverNestedInput
+  recordedPayments?: Prisma.SupplierPaymentUncheckedUpdateManyWithoutRecorderNestedInput
+  createdSalesOrders?: Prisma.SalesOrderUncheckedUpdateManyWithoutCreatorNestedInput
+  requestedTransfers?: Prisma.TransferUncheckedUpdateManyWithoutRequesterNestedInput
+  approvedTransfers?: Prisma.TransferUncheckedUpdateManyWithoutApproverNestedInput
+  inspectedReturns?: Prisma.StockReturnUncheckedUpdateManyWithoutInspectorNestedInput
+  countedStockCounts?: Prisma.StockCountUncheckedUpdateManyWithoutCounterNestedInput
 }
 
 export type UserCreateManyOrganizationInput = {
@@ -994,6 +2800,17 @@ export type UserUpdateWithoutOrganizationInput = {
   sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
   accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutUserNestedInput
+  stockLedgers?: Prisma.StockLedgerUpdateManyWithoutUserNestedInput
+  createdPurchaseOrders?: Prisma.PurchaseOrderUpdateManyWithoutCreatorNestedInput
+  approvedPurchaseOrders?: Prisma.PurchaseOrderUpdateManyWithoutApproverNestedInput
+  receivedGrns?: Prisma.GrnUpdateManyWithoutReceiverNestedInput
+  recordedPayments?: Prisma.SupplierPaymentUpdateManyWithoutRecorderNestedInput
+  createdSalesOrders?: Prisma.SalesOrderUpdateManyWithoutCreatorNestedInput
+  requestedTransfers?: Prisma.TransferUpdateManyWithoutRequesterNestedInput
+  approvedTransfers?: Prisma.TransferUpdateManyWithoutApproverNestedInput
+  inspectedReturns?: Prisma.StockReturnUpdateManyWithoutInspectorNestedInput
+  countedStockCounts?: Prisma.StockCountUpdateManyWithoutCounterNestedInput
+  approvedStockCounts?: Prisma.StockCountUpdateManyWithoutApproverNestedInput
 }
 
 export type UserUncheckedUpdateWithoutOrganizationInput = {
@@ -1010,6 +2827,17 @@ export type UserUncheckedUpdateWithoutOrganizationInput = {
   sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
   accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutUserNestedInput
+  stockLedgers?: Prisma.StockLedgerUncheckedUpdateManyWithoutUserNestedInput
+  createdPurchaseOrders?: Prisma.PurchaseOrderUncheckedUpdateManyWithoutCreatorNestedInput
+  approvedPurchaseOrders?: Prisma.PurchaseOrderUncheckedUpdateManyWithoutApproverNestedInput
+  receivedGrns?: Prisma.GrnUncheckedUpdateManyWithoutReceiverNestedInput
+  recordedPayments?: Prisma.SupplierPaymentUncheckedUpdateManyWithoutRecorderNestedInput
+  createdSalesOrders?: Prisma.SalesOrderUncheckedUpdateManyWithoutCreatorNestedInput
+  requestedTransfers?: Prisma.TransferUncheckedUpdateManyWithoutRequesterNestedInput
+  approvedTransfers?: Prisma.TransferUncheckedUpdateManyWithoutApproverNestedInput
+  inspectedReturns?: Prisma.StockReturnUncheckedUpdateManyWithoutInspectorNestedInput
+  countedStockCounts?: Prisma.StockCountUncheckedUpdateManyWithoutCounterNestedInput
+  approvedStockCounts?: Prisma.StockCountUncheckedUpdateManyWithoutApproverNestedInput
 }
 
 export type UserUncheckedUpdateManyWithoutOrganizationInput = {
@@ -1033,12 +2861,34 @@ export type UserCountOutputType = {
   sessions: number
   accounts: number
   auditLogs: number
+  stockLedgers: number
+  createdPurchaseOrders: number
+  approvedPurchaseOrders: number
+  receivedGrns: number
+  recordedPayments: number
+  createdSalesOrders: number
+  requestedTransfers: number
+  approvedTransfers: number
+  inspectedReturns: number
+  countedStockCounts: number
+  approvedStockCounts: number
 }
 
 export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   sessions?: boolean | UserCountOutputTypeCountSessionsArgs
   accounts?: boolean | UserCountOutputTypeCountAccountsArgs
   auditLogs?: boolean | UserCountOutputTypeCountAuditLogsArgs
+  stockLedgers?: boolean | UserCountOutputTypeCountStockLedgersArgs
+  createdPurchaseOrders?: boolean | UserCountOutputTypeCountCreatedPurchaseOrdersArgs
+  approvedPurchaseOrders?: boolean | UserCountOutputTypeCountApprovedPurchaseOrdersArgs
+  receivedGrns?: boolean | UserCountOutputTypeCountReceivedGrnsArgs
+  recordedPayments?: boolean | UserCountOutputTypeCountRecordedPaymentsArgs
+  createdSalesOrders?: boolean | UserCountOutputTypeCountCreatedSalesOrdersArgs
+  requestedTransfers?: boolean | UserCountOutputTypeCountRequestedTransfersArgs
+  approvedTransfers?: boolean | UserCountOutputTypeCountApprovedTransfersArgs
+  inspectedReturns?: boolean | UserCountOutputTypeCountInspectedReturnsArgs
+  countedStockCounts?: boolean | UserCountOutputTypeCountCountedStockCountsArgs
+  approvedStockCounts?: boolean | UserCountOutputTypeCountApprovedStockCountsArgs
 }
 
 /**
@@ -1072,6 +2922,83 @@ export type UserCountOutputTypeCountAuditLogsArgs<ExtArgs extends runtime.Types.
   where?: Prisma.AuditLogWhereInput
 }
 
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountStockLedgersArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.StockLedgerWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountCreatedPurchaseOrdersArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.PurchaseOrderWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountApprovedPurchaseOrdersArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.PurchaseOrderWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountReceivedGrnsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.GrnWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountRecordedPaymentsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.SupplierPaymentWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountCreatedSalesOrdersArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.SalesOrderWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountRequestedTransfersArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.TransferWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountApprovedTransfersArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.TransferWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountInspectedReturnsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.StockReturnWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountCountedStockCountsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.StockCountWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountApprovedStockCountsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.StockCountWhereInput
+}
+
 
 export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -1089,6 +3016,17 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   sessions?: boolean | Prisma.User$sessionsArgs<ExtArgs>
   accounts?: boolean | Prisma.User$accountsArgs<ExtArgs>
   auditLogs?: boolean | Prisma.User$auditLogsArgs<ExtArgs>
+  stockLedgers?: boolean | Prisma.User$stockLedgersArgs<ExtArgs>
+  createdPurchaseOrders?: boolean | Prisma.User$createdPurchaseOrdersArgs<ExtArgs>
+  approvedPurchaseOrders?: boolean | Prisma.User$approvedPurchaseOrdersArgs<ExtArgs>
+  receivedGrns?: boolean | Prisma.User$receivedGrnsArgs<ExtArgs>
+  recordedPayments?: boolean | Prisma.User$recordedPaymentsArgs<ExtArgs>
+  createdSalesOrders?: boolean | Prisma.User$createdSalesOrdersArgs<ExtArgs>
+  requestedTransfers?: boolean | Prisma.User$requestedTransfersArgs<ExtArgs>
+  approvedTransfers?: boolean | Prisma.User$approvedTransfersArgs<ExtArgs>
+  inspectedReturns?: boolean | Prisma.User$inspectedReturnsArgs<ExtArgs>
+  countedStockCounts?: boolean | Prisma.User$countedStockCountsArgs<ExtArgs>
+  approvedStockCounts?: boolean | Prisma.User$approvedStockCountsArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["user"]>
 
@@ -1140,6 +3078,17 @@ export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   sessions?: boolean | Prisma.User$sessionsArgs<ExtArgs>
   accounts?: boolean | Prisma.User$accountsArgs<ExtArgs>
   auditLogs?: boolean | Prisma.User$auditLogsArgs<ExtArgs>
+  stockLedgers?: boolean | Prisma.User$stockLedgersArgs<ExtArgs>
+  createdPurchaseOrders?: boolean | Prisma.User$createdPurchaseOrdersArgs<ExtArgs>
+  approvedPurchaseOrders?: boolean | Prisma.User$approvedPurchaseOrdersArgs<ExtArgs>
+  receivedGrns?: boolean | Prisma.User$receivedGrnsArgs<ExtArgs>
+  recordedPayments?: boolean | Prisma.User$recordedPaymentsArgs<ExtArgs>
+  createdSalesOrders?: boolean | Prisma.User$createdSalesOrdersArgs<ExtArgs>
+  requestedTransfers?: boolean | Prisma.User$requestedTransfersArgs<ExtArgs>
+  approvedTransfers?: boolean | Prisma.User$approvedTransfersArgs<ExtArgs>
+  inspectedReturns?: boolean | Prisma.User$inspectedReturnsArgs<ExtArgs>
+  countedStockCounts?: boolean | Prisma.User$countedStockCountsArgs<ExtArgs>
+  approvedStockCounts?: boolean | Prisma.User$approvedStockCountsArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type UserIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1157,6 +3106,17 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     sessions: Prisma.$SessionPayload<ExtArgs>[]
     accounts: Prisma.$AccountPayload<ExtArgs>[]
     auditLogs: Prisma.$AuditLogPayload<ExtArgs>[]
+    stockLedgers: Prisma.$StockLedgerPayload<ExtArgs>[]
+    createdPurchaseOrders: Prisma.$PurchaseOrderPayload<ExtArgs>[]
+    approvedPurchaseOrders: Prisma.$PurchaseOrderPayload<ExtArgs>[]
+    receivedGrns: Prisma.$GrnPayload<ExtArgs>[]
+    recordedPayments: Prisma.$SupplierPaymentPayload<ExtArgs>[]
+    createdSalesOrders: Prisma.$SalesOrderPayload<ExtArgs>[]
+    requestedTransfers: Prisma.$TransferPayload<ExtArgs>[]
+    approvedTransfers: Prisma.$TransferPayload<ExtArgs>[]
+    inspectedReturns: Prisma.$StockReturnPayload<ExtArgs>[]
+    countedStockCounts: Prisma.$StockCountPayload<ExtArgs>[]
+    approvedStockCounts: Prisma.$StockCountPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1568,6 +3528,17 @@ export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Typ
   sessions<T extends Prisma.User$sessionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$sessionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SessionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   accounts<T extends Prisma.User$accountsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$accountsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AccountPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   auditLogs<T extends Prisma.User$auditLogsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$auditLogsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AuditLogPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  stockLedgers<T extends Prisma.User$stockLedgersArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$stockLedgersArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$StockLedgerPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  createdPurchaseOrders<T extends Prisma.User$createdPurchaseOrdersArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$createdPurchaseOrdersArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PurchaseOrderPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  approvedPurchaseOrders<T extends Prisma.User$approvedPurchaseOrdersArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$approvedPurchaseOrdersArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PurchaseOrderPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  receivedGrns<T extends Prisma.User$receivedGrnsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$receivedGrnsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$GrnPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  recordedPayments<T extends Prisma.User$recordedPaymentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$recordedPaymentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SupplierPaymentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  createdSalesOrders<T extends Prisma.User$createdSalesOrdersArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$createdSalesOrdersArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SalesOrderPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  requestedTransfers<T extends Prisma.User$requestedTransfersArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$requestedTransfersArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$TransferPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  approvedTransfers<T extends Prisma.User$approvedTransfersArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$approvedTransfersArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$TransferPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  inspectedReturns<T extends Prisma.User$inspectedReturnsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$inspectedReturnsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$StockReturnPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  countedStockCounts<T extends Prisma.User$countedStockCountsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$countedStockCountsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$StockCountPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  approvedStockCounts<T extends Prisma.User$approvedStockCountsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$approvedStockCountsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$StockCountPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -2115,6 +4086,270 @@ export type User$auditLogsArgs<ExtArgs extends runtime.Types.Extensions.Internal
   take?: number
   skip?: number
   distinct?: Prisma.AuditLogScalarFieldEnum | Prisma.AuditLogScalarFieldEnum[]
+}
+
+/**
+ * User.stockLedgers
+ */
+export type User$stockLedgersArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the StockLedger
+   */
+  select?: Prisma.StockLedgerSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the StockLedger
+   */
+  omit?: Prisma.StockLedgerOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.StockLedgerInclude<ExtArgs> | null
+  where?: Prisma.StockLedgerWhereInput
+  orderBy?: Prisma.StockLedgerOrderByWithRelationInput | Prisma.StockLedgerOrderByWithRelationInput[]
+  cursor?: Prisma.StockLedgerWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.StockLedgerScalarFieldEnum | Prisma.StockLedgerScalarFieldEnum[]
+}
+
+/**
+ * User.createdPurchaseOrders
+ */
+export type User$createdPurchaseOrdersArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the PurchaseOrder
+   */
+  select?: Prisma.PurchaseOrderSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the PurchaseOrder
+   */
+  omit?: Prisma.PurchaseOrderOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PurchaseOrderInclude<ExtArgs> | null
+  where?: Prisma.PurchaseOrderWhereInput
+  orderBy?: Prisma.PurchaseOrderOrderByWithRelationInput | Prisma.PurchaseOrderOrderByWithRelationInput[]
+  cursor?: Prisma.PurchaseOrderWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.PurchaseOrderScalarFieldEnum | Prisma.PurchaseOrderScalarFieldEnum[]
+}
+
+/**
+ * User.approvedPurchaseOrders
+ */
+export type User$approvedPurchaseOrdersArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the PurchaseOrder
+   */
+  select?: Prisma.PurchaseOrderSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the PurchaseOrder
+   */
+  omit?: Prisma.PurchaseOrderOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PurchaseOrderInclude<ExtArgs> | null
+  where?: Prisma.PurchaseOrderWhereInput
+  orderBy?: Prisma.PurchaseOrderOrderByWithRelationInput | Prisma.PurchaseOrderOrderByWithRelationInput[]
+  cursor?: Prisma.PurchaseOrderWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.PurchaseOrderScalarFieldEnum | Prisma.PurchaseOrderScalarFieldEnum[]
+}
+
+/**
+ * User.receivedGrns
+ */
+export type User$receivedGrnsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Grn
+   */
+  select?: Prisma.GrnSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Grn
+   */
+  omit?: Prisma.GrnOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.GrnInclude<ExtArgs> | null
+  where?: Prisma.GrnWhereInput
+  orderBy?: Prisma.GrnOrderByWithRelationInput | Prisma.GrnOrderByWithRelationInput[]
+  cursor?: Prisma.GrnWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.GrnScalarFieldEnum | Prisma.GrnScalarFieldEnum[]
+}
+
+/**
+ * User.recordedPayments
+ */
+export type User$recordedPaymentsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the SupplierPayment
+   */
+  select?: Prisma.SupplierPaymentSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the SupplierPayment
+   */
+  omit?: Prisma.SupplierPaymentOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.SupplierPaymentInclude<ExtArgs> | null
+  where?: Prisma.SupplierPaymentWhereInput
+  orderBy?: Prisma.SupplierPaymentOrderByWithRelationInput | Prisma.SupplierPaymentOrderByWithRelationInput[]
+  cursor?: Prisma.SupplierPaymentWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.SupplierPaymentScalarFieldEnum | Prisma.SupplierPaymentScalarFieldEnum[]
+}
+
+/**
+ * User.createdSalesOrders
+ */
+export type User$createdSalesOrdersArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the SalesOrder
+   */
+  select?: Prisma.SalesOrderSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the SalesOrder
+   */
+  omit?: Prisma.SalesOrderOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.SalesOrderInclude<ExtArgs> | null
+  where?: Prisma.SalesOrderWhereInput
+  orderBy?: Prisma.SalesOrderOrderByWithRelationInput | Prisma.SalesOrderOrderByWithRelationInput[]
+  cursor?: Prisma.SalesOrderWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.SalesOrderScalarFieldEnum | Prisma.SalesOrderScalarFieldEnum[]
+}
+
+/**
+ * User.requestedTransfers
+ */
+export type User$requestedTransfersArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Transfer
+   */
+  select?: Prisma.TransferSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Transfer
+   */
+  omit?: Prisma.TransferOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.TransferInclude<ExtArgs> | null
+  where?: Prisma.TransferWhereInput
+  orderBy?: Prisma.TransferOrderByWithRelationInput | Prisma.TransferOrderByWithRelationInput[]
+  cursor?: Prisma.TransferWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.TransferScalarFieldEnum | Prisma.TransferScalarFieldEnum[]
+}
+
+/**
+ * User.approvedTransfers
+ */
+export type User$approvedTransfersArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Transfer
+   */
+  select?: Prisma.TransferSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Transfer
+   */
+  omit?: Prisma.TransferOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.TransferInclude<ExtArgs> | null
+  where?: Prisma.TransferWhereInput
+  orderBy?: Prisma.TransferOrderByWithRelationInput | Prisma.TransferOrderByWithRelationInput[]
+  cursor?: Prisma.TransferWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.TransferScalarFieldEnum | Prisma.TransferScalarFieldEnum[]
+}
+
+/**
+ * User.inspectedReturns
+ */
+export type User$inspectedReturnsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the StockReturn
+   */
+  select?: Prisma.StockReturnSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the StockReturn
+   */
+  omit?: Prisma.StockReturnOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.StockReturnInclude<ExtArgs> | null
+  where?: Prisma.StockReturnWhereInput
+  orderBy?: Prisma.StockReturnOrderByWithRelationInput | Prisma.StockReturnOrderByWithRelationInput[]
+  cursor?: Prisma.StockReturnWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.StockReturnScalarFieldEnum | Prisma.StockReturnScalarFieldEnum[]
+}
+
+/**
+ * User.countedStockCounts
+ */
+export type User$countedStockCountsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the StockCount
+   */
+  select?: Prisma.StockCountSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the StockCount
+   */
+  omit?: Prisma.StockCountOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.StockCountInclude<ExtArgs> | null
+  where?: Prisma.StockCountWhereInput
+  orderBy?: Prisma.StockCountOrderByWithRelationInput | Prisma.StockCountOrderByWithRelationInput[]
+  cursor?: Prisma.StockCountWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.StockCountScalarFieldEnum | Prisma.StockCountScalarFieldEnum[]
+}
+
+/**
+ * User.approvedStockCounts
+ */
+export type User$approvedStockCountsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the StockCount
+   */
+  select?: Prisma.StockCountSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the StockCount
+   */
+  omit?: Prisma.StockCountOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.StockCountInclude<ExtArgs> | null
+  where?: Prisma.StockCountWhereInput
+  orderBy?: Prisma.StockCountOrderByWithRelationInput | Prisma.StockCountOrderByWithRelationInput[]
+  cursor?: Prisma.StockCountWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.StockCountScalarFieldEnum | Prisma.StockCountScalarFieldEnum[]
 }
 
 /**

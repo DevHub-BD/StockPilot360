@@ -1,4 +1,9 @@
-import TenantPagePlaceholder from "@/components/layout/TenantPagePlaceholder";
-export default function IntelligencePage() {
-  return <TenantPagePlaceholder title="Intelligence" permission="intelligence:read" description="Forecasting and business insights will appear here." />;
+import PermissionDenied from "@/components/layout/PermissionDenied";
+import { IntelligenceWorkspace } from "@/features/intelligence";
+import { getPageAccess } from "@/lib/access.server";
+
+export default async function IntelligencePage() {
+  const allowed = await getPageAccess("intelligence:read");
+  if (!allowed) return <PermissionDenied />;
+  return <IntelligenceWorkspace />;
 }

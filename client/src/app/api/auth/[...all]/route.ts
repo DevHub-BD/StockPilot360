@@ -49,8 +49,8 @@ export async function POST(request: Request) {
           {
             code: blockedReason,
             message: blockedReason === "ACCOUNT_DISABLED"
-              ? "This account is disabled. Contact your organization owner."
-              : "This organization is suspended. Contact the platform administrator.",
+              ? "Your account is disabled. Contact your admin."
+              : "Your company account is suspended.",
           },
           { status: 403 },
         );
@@ -71,6 +71,16 @@ export async function POST(request: Request) {
             },
           },
         });
+        if ([400, 401, 403].includes(response.status)) {
+          // AUTH-03: do not reveal whether the email exists.
+          return Response.json(
+            {
+              code: "INVALID_CREDENTIALS",
+              message: "Invalid email or password.",
+            },
+            { status: 401 },
+          );
+        }
       }
       return response;
     }
