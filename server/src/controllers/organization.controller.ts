@@ -79,8 +79,8 @@ export async function createOrganization(request: Request, response: Response) {
 
     await connection.query(
       `INSERT INTO organization
-         (id, name, slug, type, email, phone, "updatedAt")
-       VALUES ($1, $2, $3, $4, $5, $6, NOW())`,
+         (id, name, slug, type, email, phone, "ownerId", "updatedAt")
+       VALUES ($1, $2, $3, $4, $5, $6, $7, NOW())`,
       [
         organizationId,
         name.trim(),
@@ -88,6 +88,7 @@ export async function createOrganization(request: Request, response: Response) {
         type,
         email.trim().toLowerCase(),
         phone.trim(),
+        userId,
       ],
     );
     await connection.query(

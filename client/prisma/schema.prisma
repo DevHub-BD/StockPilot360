@@ -17,6 +17,7 @@ model User {
   status         String        @default("ACTIVE")
   organizationId String?
   organization   Organization? @relation(fields: [organizationId], references: [id], onDelete: SetNull)
+  ownedOrganization  Organization? @relation("OrganizationOwner")
   createdAt      DateTime      @default(now())
   updatedAt      DateTime      @updatedAt
   sessions       Session[]
@@ -28,13 +29,25 @@ model User {
   @@map("user")
 }
 
+enum OrganizationType {
+  RETAIL
+  WHOLESALE
+  DISTRIBUTION
+  MANUFACTURING
+  OTHER
+
+  @@map("organization_type")
+}
+
 model Organization {
   id        String             @id
   name      String
   slug      String             @unique
-  type      String
+  type      OrganizationType
   email     String
   phone     String
+  ownerId   String             @unique
+  owner     User               @relation("OrganizationOwner", fields: [ownerId], references: [id], onDelete: Cascade)
   status    String             @default("ACTIVE")
   createdAt DateTime           @default(now())
   updatedAt DateTime           @updatedAt
@@ -42,6 +55,7 @@ model Organization {
   roles     OrganizationRole[]
   auditLogs AuditLog[]
 
+  @@index([ownerId])
   @@map("organization")
 }
 

@@ -11,15 +11,21 @@ const app = express();
 app.use(helmet());
 const allowedOrigins = (process.env.CLIENT_ORIGINS ?? "http://localhost:3000")
   .split(",")
-  .map((origin) => origin.trim())
+  .map((origin) => origin.trim().replace(/\/$/, ""))
   .filter(Boolean);
 app.use(cors({
   origin(origin, callback) {
-    if (!origin || allowedOrigins.includes(origin)) {
+    if (!origin || allowedOrigins.includes(origin.replace(/\/$/, ""))) {
       callback(null, true);
       return;
     }
-    callback(new Error("Origin is not allowed by CORS."));
+    const corsError = new Error("Origin is not allowed by CORS.") as Error & {
+      status?: number;
+      code?: string;
+    };
+    corsError.status = 403;
+    corsError.code = "CORS_FORBIDDEN";
+    callback(corsError);
   },
   credentials: true,
 }));
@@ -45,6 +51,19 @@ app.use((
 ) => {
   if (response.headersSent) {
     next(error);
+    return;
+  }
+
+  if (
+    typeof error === "object" &&
+    error !== null &&
+    "code" in error &&
+    error.code === "CORS_FORBIDDEN"
+  ) {
+    response.status(403).json({
+      code: "CORS_FORBIDDEN",
+      message: "Origin is not allowed by CORS.",
+    });
     return;
   }
 

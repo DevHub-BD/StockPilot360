@@ -862,6 +862,12 @@ export async function updateUserStatus(request: Request, response: Response) {
        WHERE id = $2 AND "organizationId" = $3`,
       [status, targetUserId, actor.organizationId],
     );
+    if (status === "DISABLED") {
+      await connection.query(
+        `DELETE FROM "session" WHERE "userId" = $1`,
+        [targetUserId],
+      );
+    }
     await connection.query(
       `INSERT INTO audit_log
          (id, "organizationId", "userId", action, "permissionKey", result, details)

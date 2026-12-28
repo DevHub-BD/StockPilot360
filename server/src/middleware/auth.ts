@@ -18,13 +18,27 @@ async function readSession(request: Request) {
   const cookie = request.get("cookie");
   if (!cookie) return null;
 
-  const response = await fetch(`${authBaseUrl}/api/auth/get-session`, {
-    headers: { cookie, accept: "application/json" },
-    cache: "no-store",
-  });
+  let response: globalThis.Response;
+  try {
+    response = await fetch(`${authBaseUrl}/api/auth/get-session`, {
+      headers: { cookie, accept: "application/json" },
+      cache: "no-store",
+      signal: AbortSignal.timeout(5000),
+    });
+  } catch (error) {
+    const authError = new Error(
+      `Authentication service is unreachable: ${error instanceof Error ? error.message : "unknown error"}.`,
+    ) as Error & { code?: string };
+    authError.code = "AUTH_SERVICE_UNAVAILABLE";
+    throw authError;
+  }
 
   if (!response.ok) {
-    throw new Error(`Authentication service returned ${response.status}.`);
+    const authError = new Error(
+      `Authentication service returned ${response.status}.`,
+    ) as Error & { code?: string };
+    authError.code = "AUTH_SERVICE_UNAVAILABLE";
+    throw authError;
   }
 
   return await response.json() as BetterAuthSession | null;
@@ -149,6 +163,18 @@ export async function authenticate(
     };
     next();
   } catch (error) {
+    if (
+      typeof error === "object" &&
+      error !== null &&
+      "code" in error &&
+      error.code === "AUTH_SERVICE_UNAVAILABLE"
+    ) {
+      response.status(503).json({
+        code: "AUTH_SERVICE_UNAVAILABLE",
+        message: "Authentication service is temporarily unavailable.",
+      });
+      return;
+    }
     next(error);
   }
 }

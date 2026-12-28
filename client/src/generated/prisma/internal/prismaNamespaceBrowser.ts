@@ -99,6 +99,7 @@ export const OrganizationScalarFieldEnum = {
   type: 'type',
   email: 'email',
   phone: 'phone',
+  ownerId: 'ownerId',
   status: 'status',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
