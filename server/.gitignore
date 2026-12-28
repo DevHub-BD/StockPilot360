@@ -4,6 +4,7 @@
 # build output
 /dist
 /build
+/src/generated/prisma
 
 # environment variables
 .env

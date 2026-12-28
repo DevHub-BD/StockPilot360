@@ -1,15 +1,11 @@
-import {
-  createRemoteJWKSet,
-  jwtVerify,
-  type JWTPayload,
-} from "jose";
+import { SignJWT, jwtVerify, type JWTPayload } from "jose";
+
+const DEFAULT_ACCESS_TOKEN_TTL_SECONDS = 900;
+const MAX_ACCESS_TOKEN_TTL_SECONDS = 3600;
 
 export interface AuthPayload extends JWTPayload {
   sub: string;
   sid: string;
-  exp: number;
-  email?: string;
-  name?: string;
 }
 
 export class JwtVerificationError extends Error {
@@ -19,68 +15,82 @@ export class JwtVerificationError extends Error {
   }
 }
 
-export interface JWTVerifierConfig {
-  jwksUrl: string;
-  issuer: string;
-  audience: string;
-}
-
-export function createJWTVerifier(
-  config: JWTVerifierConfig,
-): (token: string) => Promise<AuthPayload> {
-  const jwks = createRemoteJWKSet(new URL(config.jwksUrl));
-
-  return async (token) => {
-    const { payload } = await jwtVerify(token, jwks, {
-      issuer: config.issuer,
-      audience: config.audience,
-      algorithms: ["EdDSA"],
-    });
-
-    if (
-      typeof payload.sub !== "string" ||
-      payload.sub.trim().length === 0 ||
-      typeof payload.sid !== "string" ||
-      payload.sid.trim().length === 0 ||
-      typeof payload.exp !== "number"
-    ) {
-      throw new JwtVerificationError(
-        "Invalid JWT subject, expiry, or session",
-      );
-    }
-
-    return payload as AuthPayload;
-  };
-}
-
-let cachedVerifierConfig: JWTVerifierConfig | undefined;
-let cachedVerifier: ((token: string) => Promise<AuthPayload>) | undefined;
-
-function getDefaultVerifier(): (token: string) => Promise<AuthPayload> {
-  const authUrl =
-    process.env.AUTH_URL ??
-    process.env.BETTER_AUTH_URL ??
-    "http://localhost:3000";
-  const config: JWTVerifierConfig = {
-    jwksUrl: process.env.AUTH_JWKS_URL ?? `${authUrl}/api/auth/jwks`,
-    issuer: process.env.AUTH_ISSUER ?? authUrl,
-    audience: process.env.AUTH_AUDIENCE ?? "stockpilot360-api",
-  };
-
-  if (
-    !cachedVerifier ||
-    !cachedVerifierConfig ||
-    cachedVerifierConfig.jwksUrl !== config.jwksUrl ||
-    cachedVerifierConfig.issuer !== config.issuer ||
-    cachedVerifierConfig.audience !== config.audience
-  ) {
-    cachedVerifierConfig = config;
-    cachedVerifier = createJWTVerifier(config);
+function getJwtSettings() {
+  const secret = process.env.JWT_SECRET;
+  if (!secret || Buffer.byteLength(secret, "utf8") < 32) {
+    throw new Error("JWT_SECRET must be set to at least 32 bytes");
   }
 
-  return cachedVerifier;
+  const configuredTtl = process.env.JWT_ACCESS_TTL_SECONDS;
+  const ttl = configuredTtl
+    ? Number(configuredTtl)
+    : DEFAULT_ACCESS_TOKEN_TTL_SECONDS;
+
+  if (
+    !Number.isSafeInteger(ttl) ||
+    ttl < 60 ||
+    ttl > MAX_ACCESS_TOKEN_TTL_SECONDS
+  ) {
+    throw new Error(
+      `JWT_ACCESS_TTL_SECONDS must be between 60 and ${MAX_ACCESS_TOKEN_TTL_SECONDS}`,
+    );
+  }
+
+  return {
+    key: new TextEncoder().encode(secret),
+    issuer: process.env.JWT_ISSUER ?? "stockpilot360-api",
+    audience: process.env.JWT_AUDIENCE ?? "stockpilot360-api",
+    ttl,
+  };
 }
 
-export function verifyJWT(token: string): Promise<AuthPayload> {
-  return getDefaultVerifier()(token);
+export function validateJwtConfiguration(): void {
+  getJwtSettings();
+}
+
+export function getAccessTokenExpiration(now = Date.now()): Date {
+  const { ttl } = getJwtSettings();
+  return new Date(now + ttl * 1000);
+}
+
+export async function createAccessToken(
+  userId: string,
+  sessionId: string,
+  expiresAt: Date,
+): Promise<string> {
+  const { key, issuer, audience } = getJwtSettings();
+  const expiresAtSeconds = Math.floor(expiresAt.getTime() / 1000);
+
+  if (expiresAtSeconds <= Math.floor(Date.now() / 1000)) {
+    throw new Error("JWT expiration must be in the future");
+  }
+
+  return new SignJWT({ sid: sessionId })
+    .setProtectedHeader({ alg: "HS256", typ: "JWT" })
+    .setSubject(userId)
+    .setIssuer(issuer)
+    .setAudience(audience)
+    .setIssuedAt()
+    .setExpirationTime(expiresAtSeconds)
+    .sign(key);
+}
+
+export async function verifyJWT(token: string): Promise<AuthPayload> {
+  const { key, issuer, audience } = getJwtSettings();
+  const { payload } = await jwtVerify(token, key, {
+    issuer,
+    audience,
+    algorithms: ["HS256"],
+  });
+
+  if (
+    typeof payload.sub !== "string" ||
+    payload.sub.trim().length === 0 ||
+    typeof payload.sid !== "string" ||
+    payload.sid.trim().length === 0
+  ) {
+    throw new JwtVerificationError("Invalid JWT subject or session");
+  }
+
+  return payload as AuthPayload;
 }

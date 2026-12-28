@@ -1,5 +1,5 @@
 import { PrismaNeon } from "@prisma/adapter-neon";
-import { PrismaClient } from "../../../client/src/generated/prisma/client";
+import { PrismaClient } from "../generated/prisma/client";
 
 type PrismaGlobal = typeof globalThis & {
   stockPilotPrisma?: PrismaClient;

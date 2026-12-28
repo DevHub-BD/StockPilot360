@@ -88,7 +88,7 @@ export function createAuthenticate(
       req.payload = payload;
       req.user = user;
 
-      next();
+      return next();
     } catch (error: unknown) {
       if (
         error instanceof JwtVerificationError ||

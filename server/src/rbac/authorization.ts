@@ -242,7 +242,8 @@ const prismaRbacRepository: RbacRepository = {
       organizationOwnerId:
         membership?.organization.ownerId ?? null,
       permissionKeys: assignment.role.rolePermissions.map(
-        ({ permission }) => permission.key,
+        (rolePermission: { permission: { key: string } }) =>
+          rolePermission.permission.key,
       ),
     };
   },
@@ -292,9 +293,13 @@ export class AuthorizationService {
       assignment &&
       assignment.roleScope === "TENANT" &&
       (assignment.userId !== userId ||
-        assignment.roleCode !== assignment.membershipRole ||
+        (assignment.roleType === "SYSTEM" &&
+          assignment.roleCode !== assignment.membershipRole) ||
+        (assignment.roleType === "CUSTOM" && assignment.roleCode !== null) ||
         (assignment.organizationOwnerId === assignment.userId &&
-          assignment.membershipRole !== "OW") ||
+          (assignment.roleType !== "SYSTEM" ||
+            assignment.roleCode !== "OW" ||
+            assignment.membershipRole !== "OW")) ||
         (assignment.membershipRole === "OW" &&
           assignment.organizationOwnerId !== assignment.userId))
     ) {

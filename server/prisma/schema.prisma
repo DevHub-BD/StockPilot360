@@ -1,0 +1,251 @@
+generator client {
+  provider     = "prisma-client"
+  output       = "../src/generated/prisma"
+  moduleFormat = "cjs"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model User {
+  id                      String                   @id
+  name                    String
+  email                   String
+  emailVerified           Boolean                  @default(false)
+  image                   String?
+  createdAt               DateTime                 @default(now())
+  updatedAt               DateTime                 @updatedAt
+  sessions                Session[]
+  accounts                Account[]
+  ownedOrganizations      Organization[]           @relation("OrganizationOwner")
+  organizationMemberships OrganizationMembership[]
+  userRoles               UserRole[]               @relation("UserRoleSubject")
+  assignedUserRoles       UserRole[]               @relation("UserRoleAssigner")
+  auditLogsAsActor        AuditLog[]               @relation("AuditActor")
+  auditLogsAsTarget       AuditLog[]               @relation("AuditTarget")
+
+  @@unique([email])
+  @@map("user")
+}
+
+model Session {
+  id        String   @id
+  expiresAt DateTime
+  token     String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  ipAddress String?
+  userAgent String?
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([token])
+  @@index([userId])
+  @@map("session")
+}
+
+model Account {
+  id                    String    @id
+  accountId             String
+  providerId            String
+  userId                String
+  user                  User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  accessToken           String?
+  refreshToken          String?
+  idToken               String?
+  accessTokenExpiresAt  DateTime?
+  refreshTokenExpiresAt DateTime?
+  scope                 String?
+  password              String?
+  createdAt             DateTime  @default(now())
+  updatedAt             DateTime  @updatedAt
+
+  @@index([userId])
+  @@map("account")
+}
+
+model Verification {
+  id         String   @id
+  identifier String
+  value      String
+  expiresAt  DateTime
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  @@index([identifier])
+  @@map("verification")
+}
+
+model Jwks {
+  id         String    @id
+  publicKey  String
+  privateKey String
+  createdAt  DateTime
+  expiresAt  DateTime?
+  alg        String?
+  crv        String?
+
+  @@map("jwks")
+}
+
+enum OrganizationType {
+  RETAIL
+  WHOLESALE
+  DISTRIBUTION
+  MANUFACTURING
+  OTHER
+
+  @@map("organization_type")
+}
+
+enum OrganizationRole {
+  OW
+  OA
+  IM
+  WM
+  PO
+  SM
+  FO
+  VW
+
+  @@map("organization_role")
+}
+
+enum RoleScope {
+  PLATFORM
+  TENANT
+
+  @@map("rbac_role_scope")
+}
+
+enum RoleType {
+  SYSTEM
+  CUSTOM
+
+  @@map("rbac_role_type")
+}
+
+model Role {
+  id              String           @id @default(cuid())
+  code            String?          @unique
+  organizationId  String?          @map("organisation_id")
+  name            String
+  type            RoleType
+  scope           RoleScope
+  isActive        Boolean          @default(true) @map("is_active")
+  createdAt       DateTime         @default(now()) @map("created_at")
+  updatedAt       DateTime         @updatedAt @map("updated_at")
+  organization    Organization?    @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  rolePermissions RolePermission[]
+  userRoles       UserRole[]
+
+  @@unique([organizationId, name])
+  @@unique([id, scope])
+  @@index([organizationId, scope])
+  @@map("rbac_role")
+}
+
+model Permission {
+  id              String           @id @default(cuid())
+  key             String           @unique
+  module          String
+  description     String
+  createdAt       DateTime         @default(now()) @map("created_at")
+  rolePermissions RolePermission[]
+  auditLogs       AuditLog[]
+
+  @@index([module])
+  @@map("permission")
+}
+
+model RolePermission {
+  roleId       String     @map("role_id")
+  roleScope    RoleScope  @map("role_scope")
+  permissionId String     @map("permission_id")
+  createdAt    DateTime   @default(now()) @map("created_at")
+  role         Role       @relation(fields: [roleId, roleScope], references: [id, scope], onDelete: Cascade)
+  permission   Permission @relation(fields: [permissionId], references: [id], onDelete: Cascade)
+
+  @@id([roleId, permissionId])
+  @@index([permissionId])
+  @@map("role_permission")
+}
+
+model UserRole {
+  id               String                  @id @default(cuid())
+  userId           String                  @map("user_id")
+  roleId           String                  @map("role_id")
+  roleScope        RoleScope               @map("role_scope")
+  organizationId   String?                 @map("organisation_id")
+  assignedByUserId String?                 @map("assigned_by_user_id")
+  createdAt        DateTime                @default(now()) @map("created_at")
+  user             User                    @relation("UserRoleSubject", fields: [userId], references: [id], onDelete: Cascade)
+  role             Role                    @relation(fields: [roleId, roleScope], references: [id, scope], onDelete: Restrict)
+  membership       OrganizationMembership? @relation(fields: [organizationId, userId], references: [organizationId, userId], onDelete: Cascade)
+  assignedBy       User?                   @relation("UserRoleAssigner", fields: [assignedByUserId], references: [id], onDelete: SetNull)
+
+  @@unique([userId])
+  @@index([organizationId, roleId])
+  @@index([assignedByUserId])
+  @@map("user_role")
+}
+
+model AuditLog {
+  id             String        @id @default(cuid())
+  organizationId String?       @map("organisation_id")
+  userId         String?       @map("user_id")
+  targetUserId   String?       @map("target_user_id")
+  action         String
+  permissionKey  String?       @map("permission_key")
+  result         String
+  details        Json?         @db.JsonB
+  createdAt      DateTime      @default(now()) @map("created_at")
+  organization   Organization? @relation(fields: [organizationId], references: [id], onDelete: SetNull)
+  user           User?         @relation("AuditActor", fields: [userId], references: [id], onDelete: SetNull)
+  targetUser     User?         @relation("AuditTarget", fields: [targetUserId], references: [id], onDelete: SetNull)
+  permission     Permission?   @relation(fields: [permissionKey], references: [key], onDelete: SetNull)
+
+  @@index([organizationId, createdAt])
+  @@index([userId, createdAt])
+  @@index([targetUserId, createdAt])
+  @@index([action, createdAt])
+  @@map("audit_log")
+}
+
+model Organization {
+  id          String                   @id
+  name        String
+  slug        String
+  type        OrganizationType
+  email       String
+  phone       String
+  ownerId     String                   @unique
+  owner       User                     @relation("OrganizationOwner", fields: [ownerId], references: [id], onDelete: Restrict)
+  memberships OrganizationMembership[]
+  roles       Role[]
+  auditLogs   AuditLog[]
+  createdAt   DateTime                 @default(now())
+  updatedAt   DateTime                 @updatedAt
+
+  @@unique([slug])
+  @@index([ownerId])
+  @@map("organization")
+}
+
+model OrganizationMembership {
+  id             String           @id
+  organizationId String
+  userId         String
+  role           OrganizationRole
+  organization   Organization     @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  user           User             @relation(fields: [userId], references: [id], onDelete: Cascade)
+  userRoles      UserRole[]
+  createdAt      DateTime         @default(now())
+  updatedAt      DateTime         @updatedAt
+
+  @@unique([organizationId, userId])
+  @@unique([userId])
+  @@index([organizationId])
+  @@map("organization_membership")
+}
