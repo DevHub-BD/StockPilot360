@@ -38,7 +38,12 @@ export function validateQuery(schema: ZodType): RequestHandler {
       return;
     }
 
-    request.query = result.data as typeof request.query;
+    Object.defineProperty(request, "query", {
+      configurable: true,
+      enumerable: true,
+      value: result.data,
+      writable: true,
+    });
     next();
   };
 }
