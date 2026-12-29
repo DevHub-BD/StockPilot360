@@ -20,6 +20,7 @@ import {
   type TransferRecord,
 } from "@/lib/api/transfers.api";
 import { formatDate } from "@/lib/formatters";
+import { shouldShowEmptyState } from "@/lib/load-state";
 import { hasPermission } from "@/lib/permissions";
 
 export default function TransfersWorkspace() {
@@ -34,6 +35,7 @@ export default function TransfersWorkspace() {
   const [warehouses, setWarehouses] = useState<WarehouseRecord[]>([]);
   const [products, setProducts] = useState<ProductRecord[]>([]);
   const [loading, setLoading] = useState(true);
+  const [loaded, setLoaded] = useState(false);
   const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
 
@@ -64,7 +66,9 @@ export default function TransfersWorkspace() {
       setTransfers(data.transfers);
       setWarehouses(data.warehouses);
       setProducts(data.products);
+      setLoaded(true);
     } catch (cause) {
+      setLoaded(false);
       setError(cause instanceof Error ? cause.message : "Failed to load transfers.");
     } finally {
       setLoading(false);
@@ -79,9 +83,11 @@ export default function TransfersWorkspace() {
         setTransfers(data.transfers);
         setWarehouses(data.warehouses);
         setProducts(data.products);
+        setLoaded(true);
       })
       .catch((cause: unknown) => {
         if (!active) return;
+        setLoaded(false);
         setError(cause instanceof Error ? cause.message : "Failed to load transfers.");
       })
       .finally(() => {
@@ -194,7 +200,7 @@ export default function TransfersWorkspace() {
 
       {loading ? (
         <div className="space-y-3">{[1, 2, 3].map((i) => <Skeleton key={i} className="h-12 w-full" />)}</div>
-      ) : transfers.length === 0 ? (
+      ) : !loaded ? null : shouldShowEmptyState(loading, loaded, transfers.length) ? (
         <EmptyState title="No transfers yet" description="Create a transfer request to move stock between godowns." />
       ) : (
         <Table headers={["Transfer #", "Route", "Items", "Status", "Requested / Approved", "Actions"]}>

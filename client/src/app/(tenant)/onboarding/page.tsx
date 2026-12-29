@@ -1,7 +1,29 @@
 
+import { headers } from "next/headers";
+import { redirect } from "next/navigation";
+import { auth } from "@/lib/auth";
+import { shouldRedirectOnboardingToDashboard } from "@/lib/auth-flow";
+import { prisma } from "@/lib/prisma";
 import OnboardingForm from "@/features/onboarding/OnboardingForm";
 
-export default function OnboardingPage() {
+export default async function OnboardingPage() {
+  const session = await auth.api.getSession({ headers: await headers() });
+  let organizationId =
+    session && "organizationId" in session.user &&
+    typeof session.user.organizationId === "string"
+      ? session.user.organizationId
+      : null;
+  if (!organizationId && session?.user?.id) {
+    const user = await prisma.user.findUnique({
+      where: { id: session.user.id },
+      select: { organizationId: true },
+    });
+    organizationId = user?.organizationId ?? null;
+  }
+  if (shouldRedirectOnboardingToDashboard(organizationId)) {
+    redirect("/dashboard");
+  }
+
   return (
     <main className="flex min-h-screen items-center justify-center bg-slate-50 px-4 py-10">
       <div className="w-full container">

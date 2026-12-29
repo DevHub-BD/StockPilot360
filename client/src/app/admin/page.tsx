@@ -1,6 +1,10 @@
-import { redirect } from "next/navigation";
+import PermissionDenied from "@/components/layout/PermissionDenied";
+import SuperAdminDashboard from "@/features/auth/SuperAdminDashboard";
+import { getPageAccess } from "@/lib/access.server";
 
-// Legacy route kept for compatibility; the platform dashboard lives at /platform/dashboard.
-export default function AdminPage() {
-  redirect("/platform/dashboard");
+export default async function AdminPage() {
+  const allowed = await getPageAccess("platform:organisation_read", true);
+  if (!allowed) return <PermissionDenied />;
+
+  return <SuperAdminDashboard />;
 }

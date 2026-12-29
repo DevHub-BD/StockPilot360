@@ -1,6 +1,7 @@
 import { createHash, randomBytes, randomUUID } from "node:crypto";
 import type { Request, Response } from "express";
 import { getPool } from "../config/db";
+import { hashPassword } from "../lib/password";
 import {
   canAssignRole,
   getRolePermissions,
@@ -415,66 +416,22 @@ export async function acceptInvite(request: Request, response: Response) {
     return;
   }
 
-  const authBaseUrl = process.env.BETTER_AUTH_URL?.replace(/\/$/, "");
-  if (!authBaseUrl) {
-    throw new Error("BETTER_AUTH_URL is required to accept invitations.");
-  }
-
-  let signUpResponse: globalThis.Response;
-  try {
-    signUpResponse = await fetch(`${authBaseUrl}/api/auth/sign-up/email`, {
-      method: "POST",
-      headers: {
-        "content-type": "application/json",
-        origin: authBaseUrl,
-      },
-      body: JSON.stringify({ email: payload.email, password, name }),
-      signal: AbortSignal.timeout(8000),
-    });
-  } catch {
-    response.status(503).json({
-      code: "AUTH_SERVICE_UNAVAILABLE",
-      message: "Authentication service is temporarily unavailable.",
-    });
-    return;
-  }
-
-  if (!signUpResponse.ok) {
-    response.status(400).json({
-      code: "INVALID_INPUT",
-      message:
-        "Could not create your account. Check the password requirements and try again.",
-    });
-    return;
-  }
-
-  const signUpBody = (await signUpResponse.json().catch(() => null)) as
-    | { user?: { id?: string } }
-    | null;
-  let newUserId = signUpBody?.user?.id;
-  if (!newUserId) {
-    const created = await pool.query<{ id: string }>(
-      `SELECT id FROM "user" WHERE lower(email) = $1`,
-      [payload.email],
-    );
-    newUserId = created.rows[0]?.id;
-  }
-  if (!newUserId) {
-    response.status(500).json({
-      code: "INTERNAL_SERVER_ERROR",
-      message: "The account was created but could not be linked to the invitation.",
-    });
-    return;
-  }
-
+  const passwordHash = await hashPassword(password);
+  const newUserId = randomUUID();
   const connection = await pool.connect();
   try {
     await connection.query("BEGIN");
     await connection.query(
-      `UPDATE "user"
-       SET role = $1, "organizationId" = $2, status = 'ACTIVE', name = $3, "updatedAt" = NOW()
-       WHERE id = $4`,
-      [payload.role, payload.organizationId, name, newUserId],
+      `INSERT INTO "user"
+         (id, name, email, "emailVerified", role, status, "organizationId", "createdAt", "updatedAt")
+       VALUES ($1, $2, $3, false, $4, 'ACTIVE', $5, NOW(), NOW())`,
+      [newUserId, name, payload.email, payload.role, payload.organizationId],
+    );
+    await connection.query(
+      `INSERT INTO account
+         (id, "accountId", "providerId", "userId", password, "createdAt", "updatedAt")
+       VALUES ($1, $2, 'credential', $3, $4, NOW(), NOW())`,
+      [randomUUID(), newUserId, newUserId, passwordHash],
     );
     await connection.query(
       `DELETE FROM verification WHERE identifier = $1`,
@@ -494,6 +451,18 @@ export async function acceptInvite(request: Request, response: Response) {
     await connection.query("COMMIT");
   } catch (error) {
     await connection.query("ROLLBACK");
+    if (
+      typeof error === "object" &&
+      error !== null &&
+      "code" in error &&
+      error.code === "23505"
+    ) {
+      response.status(409).json({
+        code: "EMAIL_IN_USE",
+        message: "An account with this email already exists.",
+      });
+      return;
+    }
     throw error;
   } finally {
     connection.release();

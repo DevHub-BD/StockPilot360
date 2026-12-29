@@ -1,4 +1,9 @@
-export type ApiErrorCode = "UNAUTHORIZED" | "FORBIDDEN" | "RATE_LIMITED" | "API_ERROR";
+export type ApiErrorCode =
+  | "UNAUTHORIZED"
+  | "FORBIDDEN"
+  | "RATE_LIMITED"
+  | "NETWORK_ERROR"
+  | "API_ERROR";
 
 export class ApiError extends Error {
   constructor(
@@ -28,11 +33,24 @@ export async function apiClient<T>(
     headers.set("Content-Type", "application/json");
   }
 
-  const response = await fetch(`${configuredBaseUrl}${path}`, {
-    ...init,
-    credentials: "include",
-    headers,
-  });
+  let response: globalThis.Response;
+  try {
+    response = await fetch(`${configuredBaseUrl}${path}`, {
+      ...init,
+      credentials: "include",
+      headers,
+    });
+  } catch (cause) {
+    const timedOut =
+      cause instanceof DOMException && cause.name === "AbortError";
+    throw new ApiError(
+      timedOut
+        ? "The request timed out. Please try again."
+        : "Unable to reach the server. Check your connection and try again.",
+      0,
+      "NETWORK_ERROR",
+    );
+  }
 
   const data = await response.json().catch(() => null) as
     | { message?: string }

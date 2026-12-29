@@ -19,6 +19,7 @@ export default function FinanceWorkspace() {
     try {
       setData(await getFinanceSummary());
     } catch (cause) {
+      setData(null);
       setError(cause instanceof Error ? cause.message : "Failed to load finance summary.");
     } finally {
       setLoading(false);
@@ -32,7 +33,10 @@ export default function FinanceWorkspace() {
         if (active) setData(res);
       })
       .catch((cause: unknown) => {
-        if (active) setError(cause instanceof Error ? cause.message : "Failed to load finance summary.");
+        if (active) {
+          setData(null);
+          setError(cause instanceof Error ? cause.message : "Failed to load finance summary.");
+        }
       })
       .finally(() => {
         if (active) setLoading(false);
@@ -58,11 +62,11 @@ export default function FinanceWorkspace() {
         </div>
       )}
 
-      {loading || !data ? (
+      {loading ? (
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {[1, 2, 3, 4].map((i) => <Skeleton key={i} className="h-28 w-full" />)}
         </div>
-      ) : (
+      ) : data ? (
         <>
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             <div className="rounded-xl border border-slate-200 bg-white p-5">
@@ -122,7 +126,7 @@ export default function FinanceWorkspace() {
             )}
           </div>
         </>
-      )}
+      ) : null}
     </section>
   );
 }

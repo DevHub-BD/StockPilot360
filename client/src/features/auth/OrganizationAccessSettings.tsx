@@ -4,6 +4,7 @@ import { useCallback, useEffect, useState } from "react";
 import Button from "@/components/ui/Button";
 import { ApiError, apiClient } from "@/lib/api/client";
 import { hasPermission } from "@/lib/permissions";
+import { shouldShowNoUsers } from "@/lib/user-list-state";
 import { useAccess } from "@/components/layout/AccessProvider";
 
 interface OrganizationUser {
@@ -41,7 +42,8 @@ export default function OrganizationAccessSettings() {
   const [selectedPermissions, setSelectedPermissions] = useState<string[]>([]);
   const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
-  const [loading, setLoading] = useState(false);
+  const [loading, setLoading] = useState(true);
+  const [loaded, setLoaded] = useState(false);
 
   const canReadUsers = hasPermission(profile?.permissions ?? [], "user:read");
   const canManageRoles = hasPermission(profile?.permissions ?? [], "role:manage");
@@ -78,7 +80,9 @@ export default function OrganizationAccessSettings() {
     setError("");
     try {
       applyData(await fetchData());
+      setLoaded(true);
     } catch (cause) {
+      setLoaded(false);
       setError(cause instanceof ApiError || cause instanceof Error
         ? cause.message
         : "Unable to load organization access settings.");
@@ -92,10 +96,15 @@ export default function OrganizationAccessSettings() {
     let active = true;
     fetchData()
       .then((data) => {
-        if (active) applyData(data);
+        if (active) {
+          setError("");
+          applyData(data);
+          setLoaded(true);
+        }
       })
       .catch((cause: unknown) => {
         if (active) {
+          setLoaded(false);
           setError(cause instanceof ApiError || cause instanceof Error
             ? cause.message
             : "Unable to load organization access settings.");
@@ -226,8 +235,22 @@ export default function OrganizationAccessSettings() {
         </p>
       </div>
 
-      {error && <p role="alert" className="rounded-lg bg-red-50 p-3 text-sm text-red-700">{error}</p>}
+      {error && (
+        <div role="alert" className="flex items-center justify-between gap-3 rounded-lg bg-red-50 p-3 text-sm text-red-700">
+          <span>{error}</span>
+          {!loading && !loaded && (
+            <button type="button" onClick={() => void loadData()} className="font-semibold underline">
+              Retry
+            </button>
+          )}
+        </div>
+      )}
       {notice && <p role="status" className="rounded-lg bg-green-50 p-3 text-sm text-green-700">{notice}</p>}
+
+      {loading && !loaded ? (
+        <p className="rounded-xl border bg-white p-6 text-sm text-slate-500">Loading access settings...</p>
+      ) : !loaded ? null : (
+        <>
       {inviteLink && (
         <div className="flex flex-col gap-2 rounded-lg border border-blue-200 bg-blue-50 p-3 sm:flex-row sm:items-center">
           <input
@@ -323,7 +346,7 @@ export default function OrganizationAccessSettings() {
                 )}
               </tr>
             ))}
-            {!loading && users.length === 0 && (
+            {shouldShowNoUsers(loading, users.length, loaded) && (
               <tr><td colSpan={4} className="px-4 py-8 text-center text-slate-500">No organization members found.</td></tr>
             )}
           </tbody>
@@ -420,6 +443,8 @@ export default function OrganizationAccessSettings() {
           </div>
           </form>
         </div>
+      )}
+        </>
       )}
     </section>
   );

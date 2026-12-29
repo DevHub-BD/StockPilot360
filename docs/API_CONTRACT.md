@@ -25,10 +25,12 @@ All errors return JSON with `{ code, message }`:
 | HTTP Status | `code` | When it happens |
 |---|---|---|
 | `400` | `INVALID_INPUT` | Missing or invalid request fields |
-| `401` | `UNAUTHORIZED` | Missing/invalid session, or disabled user account |
+| `401` | `UNAUTHORIZED` | Missing/invalid session |
+| `403` | `ACCOUNT_DISABLED` | Disabled user account |
 | `403` | `PERMISSION_DENIED` | Missing permission, tenant mismatch, Super Admin calling tenant API, or privilege escalation |
 | `403` | `ORGANIZATION_SUSPENDED` | User belongs to a suspended organization |
 | `403` | `CORS_FORBIDDEN` | Request origin not allowed by `CLIENT_ORIGINS` |
+| `404` | `NOT_FOUND` | Unknown API route or unsupported method |
 | `404` | `ORGANIZATION_NOT_FOUND` | Organization ID does not exist |
 | `404` | `USER_NOT_FOUND` | User does not belong to current organization |
 | `404` | `ROLE_NOT_FOUND` | Active role does not exist in current organization |
@@ -36,11 +38,13 @@ All errors return JSON with `{ code, message }`:
 | `409` | `ORGANIZATION_EXISTS` | User already belongs to an organization |
 | `409` | `SLUG_EXISTS` | Organization slug already in use |
 | `409` | `ROLE_NAME_EXISTS` | Custom role name already exists in org |
-| `409` | `ROLE_IN_USE` | Trying to deactivate/delete a role assigned to users |
+| `409` | `ROLE_IN_USE` | Trying to update, deactivate, or delete a role assigned to users |
 | `409` | `LAST_OWNER` | Trying to demote or disable the last active Owner |
 | `409` | `SELF_DISABLE` | Trying to disable your own account |
+| `429` | `RATE_LIMITED` | API or authentication rate limit exceeded |
 | `500` | `INTERNAL_SERVER_ERROR` | Unhandled server error |
-| `503` | `AUTH_SERVICE_UNAVAILABLE` | Better Auth service unreachable or returned non-OK |
+
+Authentication is validated directly against the database `session` table (via the Better Auth session cookie), so the API no longer depends on an internal HTTP call to Better Auth and does not emit `AUTH_SERVICE_UNAVAILABLE`.
 
 ---
 

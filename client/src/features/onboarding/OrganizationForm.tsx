@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { organizationSchema } from "@/lib/validation/organization.schema";
+import { organizationSlugFromName } from "@/lib/organization-slug";
 import OrganizationTypeSelect from "./OrganizationTypeSelect";
 
 interface OrganizationFormProps {
@@ -28,21 +29,17 @@ export default function OrganizationForm({
   });
 
   const [errors, setErrors] = useState<Record<string, string>>({});
+  const [slugEdited, setSlugEdited] = useState(false);
 
   const updateField = (name: string, value: string) => {
-    setForm((prev) => ({
-      ...prev,
-      [name]: value,
-      ...(name === "name" && !form.slug
-        ? {
-            slug: value
-              .toLowerCase()
-              .trim()
-              .replace(/[^a-z0-9]+/g, "-")
-              .replace(/^-|-$/g, ""),
-          }
-        : {}),
-    }));
+    if (name === "slug") setSlugEdited(true);
+    setForm((previous) => {
+      const next = { ...previous, [name]: value };
+      if (name === "name" && !slugEdited) {
+        next.slug = organizationSlugFromName(value);
+      }
+      return next;
+    });
   };
 
   const handleSubmit = async (e: React.FormEvent) => {

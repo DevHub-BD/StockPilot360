@@ -19,6 +19,7 @@ export default function IntelligenceWorkspace() {
     try {
       setData(await getIntelligenceSummary());
     } catch (cause) {
+      setData(null);
       setError(cause instanceof Error ? cause.message : "Failed to load intelligence alerts.");
     } finally {
       setLoading(false);
@@ -32,7 +33,10 @@ export default function IntelligenceWorkspace() {
         if (active) setData(res);
       })
       .catch((cause: unknown) => {
-        if (active) setError(cause instanceof Error ? cause.message : "Failed to load intelligence alerts.");
+        if (active) {
+          setData(null);
+          setError(cause instanceof Error ? cause.message : "Failed to load intelligence alerts.");
+        }
       })
       .finally(() => {
         if (active) setLoading(false);
@@ -58,11 +62,11 @@ export default function IntelligenceWorkspace() {
         </div>
       )}
 
-      {loading || !data ? (
+      {loading ? (
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {[1, 2, 3, 4].map((i) => <Skeleton key={i} className="h-24 w-full" />)}
         </div>
-      ) : (
+      ) : data ? (
         <>
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             <div className="rounded-xl border border-amber-200 bg-white p-5">
@@ -151,7 +155,7 @@ export default function IntelligenceWorkspace() {
             )}
           </div>
         </>
-      )}
+      ) : null}
     </section>
   );
 }

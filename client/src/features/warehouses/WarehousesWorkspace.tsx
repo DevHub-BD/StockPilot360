@@ -11,6 +11,7 @@ import Skeleton from "@/components/ui/Skeleton";
 import Table from "@/components/ui/Table";
 import { useAccess } from "@/components/layout/AccessProvider";
 import { formatBDT, formatDate } from "@/lib/formatters";
+import { formatLoadedCount, shouldShowEmptyState } from "@/lib/load-state";
 import { hasPermission } from "@/lib/permissions";
 import {
   createBin,
@@ -48,6 +49,7 @@ export default function WarehousesWorkspace() {
   const [ledger, setLedger] = useState<StockLedgerRecord[]>([]);
   const [warehouseFilter, setWarehouseFilter] = useState("");
   const [loading, setLoading] = useState(true);
+  const [loaded, setLoaded] = useState(false);
   const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
 
@@ -61,6 +63,7 @@ export default function WarehousesWorkspace() {
   // Bins modal
   const [binsWarehouse, setBinsWarehouse] = useState<WarehouseRecord | null>(null);
   const [bins, setBins] = useState<BinRecord[]>([]);
+  const [binsLoading, setBinsLoading] = useState(false);
   const [binForm, setBinForm] = useState({ code: "", description: "" });
   const [binError, setBinError] = useState("");
 
@@ -95,7 +98,9 @@ export default function WarehousesWorkspace() {
       setWarehouses(data.warehouses);
       if (data.balances) setBalances(data.balances);
       if (data.ledger) setLedger(data.ledger);
+      setLoaded(true);
     } catch (cause) {
+      setLoaded(false);
       setError(cause instanceof Error ? cause.message : "Failed to load warehouses.");
     } finally {
       setLoading(false);
@@ -110,9 +115,11 @@ export default function WarehousesWorkspace() {
         setWarehouses(data.warehouses);
         if (data.balances) setBalances(data.balances);
         if (data.ledger) setLedger(data.ledger);
+        setLoaded(true);
       })
       .catch((cause: unknown) => {
         if (!active) return;
+        setLoaded(false);
         setError(cause instanceof Error ? cause.message : "Failed to load warehouses.");
       })
       .finally(() => {
@@ -177,13 +184,17 @@ export default function WarehousesWorkspace() {
 
   const openBinsModal = async (wh: WarehouseRecord) => {
     setBinsWarehouse(wh);
+    setBins([]);
     setBinForm({ code: "", description: "" });
     setBinError("");
+    setBinsLoading(true);
     try {
       const res = await listBins(wh.id);
       setBins(res.bins);
     } catch (cause) {
       setBinError(cause instanceof Error ? cause.message : "Failed to load bins.");
+    } finally {
+      setBinsLoading(false);
     }
   };
 
@@ -255,7 +266,7 @@ export default function WarehousesWorkspace() {
             tab === "warehouses" ? "border-blue-600 text-blue-600" : "border-transparent text-slate-600"
           }`}
         >
-          <Warehouse size={16} /> Godowns ({warehouses.length})
+          <Warehouse size={16} /> Godowns{formatLoadedCount(loading, loaded, warehouses.length)}
         </button>
         {canReadStock && (
           <>
@@ -266,7 +277,7 @@ export default function WarehousesWorkspace() {
                 tab === "balances" ? "border-blue-600 text-blue-600" : "border-transparent text-slate-600"
               }`}
             >
-              <Boxes size={16} /> Stock Balances ({balances.length})
+              <Boxes size={16} /> Stock Balances{formatLoadedCount(loading, loaded, balances.length)}
             </button>
             <button
               type="button"
@@ -275,7 +286,7 @@ export default function WarehousesWorkspace() {
                 tab === "ledger" ? "border-blue-600 text-blue-600" : "border-transparent text-slate-600"
               }`}
             >
-              <History size={16} /> Stock Ledger ({ledger.length})
+              <History size={16} /> Stock Ledger{formatLoadedCount(loading, loaded, ledger.length)}
             </button>
           </>
         )}
@@ -295,12 +306,12 @@ export default function WarehousesWorkspace() {
         </p>
       )}
 
-      {tab === "warehouses" && (
+      {tab === "warehouses" && (loaded || loading) && (
         loading ? (
           <div className="space-y-3">
             {[1, 2, 3].map((i) => <Skeleton key={i} className="h-12 w-full" />)}
           </div>
-        ) : warehouses.length === 0 ? (
+        ) : shouldShowEmptyState(loading, loaded, warehouses.length) ? (
           <EmptyState
             title="No godowns yet"
             description="Add at least two warehouses (e.g., Main Godown & Branch Godown) to enable transfers and receiving."
@@ -378,7 +389,7 @@ export default function WarehousesWorkspace() {
         )
       )}
 
-      {(tab === "balances" || tab === "ledger") && (
+      {(tab === "balances" || tab === "ledger") && (loaded || loading) && (
         <div className="space-y-4">
           <div className="flex items-center gap-3">
             <select
@@ -397,8 +408,8 @@ export default function WarehousesWorkspace() {
 
           {loading ? (
             <Skeleton className="h-40 w-full" />
-          ) : tab === "balances" ? (
-            balances.length === 0 ? (
+          ) : !loaded ? null : tab === "balances" ? (
+            shouldShowEmptyState(loading, loaded, balances.length) ? (
               <EmptyState
                 title="No stock balances yet"
                 description="Receive goods via Procurement (GRN) to populate warehouse stock balances."
@@ -431,7 +442,7 @@ export default function WarehousesWorkspace() {
                 ))}
               </Table>
             )
-          ) : ledger.length === 0 ? (
+          ) : shouldShowEmptyState(loading, loaded, ledger.length) ? (
             <EmptyState
               title="No stock movements yet"
               description="Every receipt, reservation, dispatch, transfer, and adjustment will appear here."
@@ -544,8 +555,12 @@ export default function WarehousesWorkspace() {
             </form>
           )}
           <div className="max-h-60 divide-y overflow-y-auto rounded-lg border border-slate-200">
-            {bins.length === 0 ? (
-              <p className="p-4 text-center text-sm text-slate-500">No bins configured yet.</p>
+            {binsLoading ? (
+              <p className="p-4 text-center text-sm text-slate-500">Loading bins...</p>
+            ) : bins.length === 0 ? (
+              binError ? null : (
+                <p className="p-4 text-center text-sm text-slate-500">No bins configured yet.</p>
+              )
             ) : (
               bins.map((b) => (
                 <div key={b.id} className="flex items-center justify-between px-3 py-2 text-sm">

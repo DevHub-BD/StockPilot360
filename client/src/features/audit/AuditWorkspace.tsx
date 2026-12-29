@@ -12,12 +12,14 @@ import {
   type AuditEntryRecord,
 } from "@/lib/api/audit.api";
 import { formatDate } from "@/lib/formatters";
+import { shouldShowEmptyState } from "@/lib/load-state";
 
 export default function AuditWorkspace({ platform = false }: { platform?: boolean }) {
   const [entries, setEntries] = useState<AuditEntryRecord[]>([]);
   const [search, setSearch] = useState("");
   const [resultFilter, setResultFilter] = useState<"ALL" | "ALLOWED" | "DENIED">("ALL");
   const [loading, setLoading] = useState(true);
+  const [loaded, setLoaded] = useState(false);
   const [error, setError] = useState("");
   const loadEntries = useCallback(
     () => (platform ? listPlatformAuditLogs() : listAuditLogs()),
@@ -30,7 +32,9 @@ export default function AuditWorkspace({ platform = false }: { platform?: boolea
     try {
       const res = await loadEntries();
       setEntries(res.entries);
+      setLoaded(true);
     } catch (cause) {
+      setLoaded(false);
       setError(cause instanceof Error ? cause.message : "Failed to load audit logs.");
     } finally {
       setLoading(false);
@@ -41,10 +45,16 @@ export default function AuditWorkspace({ platform = false }: { platform?: boolea
     let active = true;
     loadEntries()
       .then((res) => {
-        if (active) setEntries(res.entries);
+        if (active) {
+          setEntries(res.entries);
+          setLoaded(true);
+        }
       })
       .catch((cause: unknown) => {
-        if (active) setError(cause instanceof Error ? cause.message : "Failed to load audit logs.");
+        if (active) {
+          setLoaded(false);
+          setError(cause instanceof Error ? cause.message : "Failed to load audit logs.");
+        }
       })
       .finally(() => {
         if (active) setLoading(false);
@@ -112,7 +122,7 @@ export default function AuditWorkspace({ platform = false }: { platform?: boolea
         <div className="space-y-3">
           {[1, 2, 3, 4].map((i) => <Skeleton key={i} className="h-12 w-full" />)}
         </div>
-      ) : filtered.length === 0 ? (
+      ) : !loaded ? null : shouldShowEmptyState(loading, loaded, filtered.length) ? (
         <EmptyState
           title="No audit events found"
           description="Try clearing filters, or perform actions in your workspace to generate audit entries."

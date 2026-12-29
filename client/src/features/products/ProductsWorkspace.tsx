@@ -12,6 +12,7 @@ import Table from "@/components/ui/Table";
 import { useAccess } from "@/components/layout/AccessProvider";
 import { useDebounce } from "@/hooks/useDebounce";
 import { formatBDT } from "@/lib/formatters";
+import { formatLoadedCount, shouldShowEmptyState } from "@/lib/load-state";
 import { hasPermission } from "@/lib/permissions";
 import {
   createCategory,
@@ -59,6 +60,7 @@ export default function ProductsWorkspace() {
   const debouncedSearch = useDebounce(search, 300);
 
   const [loading, setLoading] = useState(true);
+  const [loaded, setLoaded] = useState(false);
   const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
 
@@ -105,7 +107,9 @@ export default function ProductsWorkspace() {
       setProducts(prodRes.products);
       setTotal(prodRes.pagination.total);
       setTotalPages(prodRes.pagination.totalPages);
+      setLoaded(true);
     } catch (cause) {
+      setLoaded(false);
       setError(cause instanceof Error ? cause.message : "Failed to load catalog.");
     } finally {
       setLoading(false);
@@ -121,9 +125,11 @@ export default function ProductsWorkspace() {
         setProducts(prodRes.products);
         setTotal(prodRes.pagination.total);
         setTotalPages(prodRes.pagination.totalPages);
+        setLoaded(true);
       })
       .catch((cause: unknown) => {
         if (!active) return;
+        setLoaded(false);
         setError(cause instanceof Error ? cause.message : "Failed to load catalog.");
       })
       .finally(() => {
@@ -293,7 +299,7 @@ export default function ProductsWorkspace() {
               : "border-transparent text-slate-600 hover:text-slate-900"
           }`}
         >
-          <Package size={16} /> Products ({total})
+          <Package size={16} /> Products{formatLoadedCount(loading, loaded, total)}
         </button>
         <button
           type="button"
@@ -304,7 +310,7 @@ export default function ProductsWorkspace() {
               : "border-transparent text-slate-600 hover:text-slate-900"
           }`}
         >
-          <FolderTree size={16} /> Categories ({categories.length})
+          <FolderTree size={16} /> Categories{formatLoadedCount(loading, loaded, categories.length)}
         </button>
       </div>
 
@@ -322,7 +328,7 @@ export default function ProductsWorkspace() {
         </p>
       )}
 
-      {tab === "products" && (
+      {tab === "products" && (loaded || loading) && (
         <div className="space-y-4">
           <div className="flex flex-col gap-3 sm:flex-row">
             <div className="relative flex-1">
@@ -360,7 +366,7 @@ export default function ProductsWorkspace() {
                 <Skeleton key={i} className="h-12 w-full" />
               ))}
             </div>
-          ) : products.length === 0 ? (
+          ) : shouldShowEmptyState(loading, loaded, products.length) ? (
             <EmptyState
               title="No products found"
               description={
@@ -484,7 +490,7 @@ export default function ProductsWorkspace() {
         </div>
       )}
 
-      {tab === "categories" && (
+      {tab === "categories" && (loaded || loading) && (
         <div>
           {loading ? (
             <div className="space-y-3">
@@ -492,7 +498,7 @@ export default function ProductsWorkspace() {
                 <Skeleton key={i} className="h-12 w-full" />
               ))}
             </div>
-          ) : categories.length === 0 ? (
+          ) : shouldShowEmptyState(loading, loaded, categories.length) ? (
             <EmptyState
               title="No categories yet"
               description="Create categories to organize your product catalog."

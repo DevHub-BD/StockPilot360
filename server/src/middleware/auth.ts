@@ -1,48 +1,8 @@
 import type { NextFunction, Request, Response } from "express";
 import { getPool } from "../config/db";
 import { getRolePermissions, isPermission } from "../lib/rbac";
+import { resolveSessionUserId } from "../lib/session";
 import { recordDenied } from "../services/audit";
-
-interface BetterAuthSession {
-  user?: {
-    id?: string;
-  };
-}
-
-async function readSession(request: Request) {
-  const authBaseUrl = process.env.BETTER_AUTH_URL?.replace(/\/$/, "");
-  if (!authBaseUrl) {
-    throw new Error("BETTER_AUTH_URL is required to validate API sessions.");
-  }
-
-  const cookie = request.get("cookie");
-  if (!cookie) return null;
-
-  let response: globalThis.Response;
-  try {
-    response = await fetch(`${authBaseUrl}/api/auth/get-session`, {
-      headers: { cookie, accept: "application/json" },
-      cache: "no-store",
-      signal: AbortSignal.timeout(5000),
-    });
-  } catch (error) {
-    const authError = new Error(
-      `Authentication service is unreachable: ${error instanceof Error ? error.message : "unknown error"}.`,
-    ) as Error & { code?: string };
-    authError.code = "AUTH_SERVICE_UNAVAILABLE";
-    throw authError;
-  }
-
-  if (!response.ok) {
-    const authError = new Error(
-      `Authentication service returned ${response.status}.`,
-    ) as Error & { code?: string };
-    authError.code = "AUTH_SERVICE_UNAVAILABLE";
-    throw authError;
-  }
-
-  return await response.json() as BetterAuthSession | null;
-}
 
 export async function authenticate(
   request: Request,
@@ -50,8 +10,7 @@ export async function authenticate(
   next: NextFunction,
 ) {
   try {
-    const session = await readSession(request);
-    const userId = session?.user?.id;
+    const userId = await resolveSessionUserId(request.get("cookie"));
 
     if (!userId) {
       response.status(401).json({
@@ -106,8 +65,8 @@ export async function authenticate(
       await recordDenied(request, `${request.method} ${request.path}`, null, {
         reason: "ACCOUNT_DISABLED",
       });
-      response.status(401).json({
-        code: "UNAUTHORIZED",
+      response.status(403).json({
+        code: "ACCOUNT_DISABLED",
         message: "Your account is disabled. Contact your admin.",
       });
       return;
@@ -178,18 +137,6 @@ export async function authenticate(
     };
     next();
   } catch (error) {
-    if (
-      typeof error === "object" &&
-      error !== null &&
-      "code" in error &&
-      error.code === "AUTH_SERVICE_UNAVAILABLE"
-    ) {
-      response.status(503).json({
-        code: "AUTH_SERVICE_UNAVAILABLE",
-        message: "Authentication service is temporarily unavailable.",
-      });
-      return;
-    }
     next(error);
   }
 }

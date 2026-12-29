@@ -15,6 +15,8 @@ import financeRoutes from "./routes/finance.routes";
 import dashboardRoutes from "./routes/dashboard.routes";
 import subscriptionRoutes from "./routes/subscription.routes";
 import inviteRoutes from "./routes/invite.routes";
+import reportsRoutes from "./routes/reports.routes";
+import { createApiRateLimitMiddleware } from "./middleware/rate-limit";
 
 const app = express();
 
@@ -41,6 +43,7 @@ app.use(cors({
 }));
 app.use(express.json());
 app.use(cookieParser());
+app.use("/api", createApiRateLimitMiddleware());
 
 app.use("/api", userRoutes);
 app.use("/api/organizations", organizationRoutes);
@@ -52,6 +55,7 @@ app.use("/api/sales", salesRoutes);
 app.use("/api/transfers", transferRoutes);
 app.use("/api/intelligence", intelligenceRoutes);
 app.use("/api/finance", financeRoutes);
+app.use("/api/reports", reportsRoutes);
 app.use("/api/dashboard", dashboardRoutes);
 app.use("/api/subscription", subscriptionRoutes);
 app.use("/api/invites", inviteRoutes);
@@ -60,6 +64,13 @@ app.get("/", (req, res) => {
   res.status(200).json({
     success: true,
     message: "StockPilot 360 API is running",
+  });
+});
+
+app.use((request: express.Request, response: express.Response) => {
+  response.status(404).json({
+    code: "NOT_FOUND",
+    message: `No API route matches ${request.method} ${request.path}.`,
   });
 });
 

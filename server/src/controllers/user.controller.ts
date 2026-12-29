@@ -11,6 +11,7 @@ import {
   SYSTEM_ROLES,
 } from "../lib/rbac";
 import { recordDenied } from "../services/audit";
+import { isCustomRoleInUse } from "../lib/role-usage";
 
 export async function getCurrentUser(request: Request, response: Response) {
   const user = request.auth;
@@ -467,12 +468,11 @@ export async function updateOrganizationRole(
       `SELECT id FROM organization WHERE id = $1 FOR UPDATE`,
       [actor.organizationId],
     );
-    const role = await connection.query<{ id: string }>(
-      `UPDATE organization_role
-       SET name = $1, permissions = $2::text[], "updatedAt" = NOW()
-       WHERE id = $3 AND "organizationId" = $4 AND "isActive" = true
-       RETURNING id`,
-      [name.trim(), requestedPermissions, roleId, actor.organizationId],
+    const role = await connection.query<{ name: string }>(
+      `SELECT name FROM organization_role
+       WHERE id = $1 AND "organizationId" = $2 AND "isActive" = true
+       FOR UPDATE`,
+      [roleId, actor.organizationId],
     );
     if (!role.rows[0]) {
       await connection.query("ROLLBACK");
@@ -482,6 +482,33 @@ export async function updateOrganizationRole(
       });
       return;
     }
+
+    const assigned = await connection.query<{ count: string }>(
+      `SELECT COUNT(*)::text AS count FROM "user"
+       WHERE role = $1 AND "organizationId" = $2`,
+      [roleId, actor.organizationId],
+    );
+    if (isCustomRoleInUse(Number(assigned.rows[0]?.count))) {
+      await connection.query("ROLLBACK");
+      await recordDenied(
+        request,
+        "organization_role:update",
+        "role:manage",
+        { roleId, reason: "ROLE_IN_USE" },
+      );
+      response.status(409).json({
+        code: "ROLE_IN_USE",
+        message: "Move users to another role before editing this role.",
+      });
+      return;
+    }
+
+    await connection.query(
+      `UPDATE organization_role
+       SET name = $1, permissions = $2::text[], "updatedAt" = NOW()
+       WHERE id = $3 AND "organizationId" = $4 AND "isActive" = true`,
+      [name.trim(), requestedPermissions, roleId, actor.organizationId],
+    );
     await connection.query(
       `INSERT INTO audit_log
          (id, "organizationId", "userId", action, "permissionKey", result, details)

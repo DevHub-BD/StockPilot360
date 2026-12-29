@@ -54,6 +54,7 @@ export default function SuperAdminDashboard() {
     trialsEndingSoon: 0,
   });
   const [loading, setLoading] = useState(true);
+  const [loaded, setLoaded] = useState(false);
   const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
   const [confirmTarget, setConfirmTarget] = useState<OrganizationSummary | null>(null);
@@ -68,7 +69,9 @@ export default function SuperAdminDashboard() {
       const response = await fetchOrganizations();
       setOrganizations(response.organizations);
       if (response.summary) setSummary(response.summary);
+      setLoaded(true);
     } catch (cause) {
+      setLoaded(false);
       setError(
         cause instanceof ApiError || cause instanceof Error
           ? cause.message
@@ -86,9 +89,11 @@ export default function SuperAdminDashboard() {
         if (!active) return;
         setOrganizations(result.organizations);
         if (result.summary) setSummary(result.summary);
+        setLoaded(true);
       })
       .catch((cause: unknown) => {
         if (!active) return;
+        setLoaded(false);
         setError(
           cause instanceof ApiError || cause instanceof Error
             ? cause.message
@@ -166,9 +171,11 @@ export default function SuperAdminDashboard() {
       {error && (
         <div role="alert" className="flex items-center justify-between rounded-lg bg-red-50 p-3 text-sm text-red-700">
           <span>{error}</span>
-          <button type="button" onClick={() => void loadOrganizations()} className="font-semibold underline">
-            Retry
-          </button>
+          {!loading && (
+            <button type="button" onClick={() => void loadOrganizations()} className="font-semibold underline">
+              Retry
+            </button>
+          )}
         </div>
       )}
       {notice && (
@@ -181,7 +188,7 @@ export default function SuperAdminDashboard() {
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
           {[1, 2, 3, 4, 5].map((i) => <Skeleton key={i} className="h-24 w-full" />)}
         </div>
-      ) : (
+      ) : !loaded ? null : (
         <>
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
             {[

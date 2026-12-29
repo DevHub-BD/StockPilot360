@@ -1,5 +1,6 @@
 import { randomUUID } from "node:crypto";
 import { auth } from "@/lib/auth";
+import { signInBlockCode } from "@/lib/auth-flow";
 import { prisma } from "@/lib/prisma";
 import { toNextJsHandler } from "better-auth/next-js";
 
@@ -27,12 +28,10 @@ export async function POST(request: Request) {
           select: { status: true },
         })
         : null;
-      const blockedReason =
-        user && user.status !== "ACTIVE"
-          ? "ACCOUNT_DISABLED"
-          : organization?.status === "SUSPENDED"
-            ? "ORGANIZATION_SUSPENDED"
-            : null;
+      const blockedReason = signInBlockCode(
+        user?.status,
+        organization?.status,
+      );
 
       if (user && blockedReason) {
         await prisma.auditLog.create({

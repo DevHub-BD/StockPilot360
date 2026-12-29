@@ -1,5 +1,7 @@
 import { betterAuth } from "better-auth";
 import { prismaAdapter } from "better-auth/adapters/prisma";
+import { AUTH_RATE_LIMITS } from "./auth-flow";
+import { sendPasswordResetEmail } from "./password-reset-email";
 import { prisma } from "./prisma";
 
 const authBaseUrl = process.env.BETTER_AUTH_URL?.replace(/\/$/, "");
@@ -11,7 +13,14 @@ export const auth = betterAuth({
 
   emailAndPassword: {
     enabled: true,
+    resetPasswordTokenExpiresIn: 60 * 60,
+    revokeSessionsOnPasswordReset: true,
+    sendResetPassword: async ({ user, url }) => {
+      await sendPasswordResetEmail(user.email, url);
+    },
   },
+
+  rateLimit: AUTH_RATE_LIMITS,
 
   user: {
     additionalFields: {

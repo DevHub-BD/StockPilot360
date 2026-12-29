@@ -4,6 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { authClient } from "@/lib/auth-client";
+import { loginDestination } from "@/lib/auth-flow";
 import { apiClient } from "@/lib/api/client";
 import type { AccessProfile } from "@/lib/permissions";
 
@@ -60,18 +61,12 @@ export default function LoginPage() {
       let destination = "/dashboard";
       try {
         const profile = await apiClient<AccessProfile>("/api/me");
-        if (profile.role === "SUPER_ADMIN" && profile.organizationId === null) {
-          destination = "/platform/dashboard";
-        } else if (!profile.organizationId) {
-          destination = "/onboarding";
-        }
+        destination = loginDestination(profile.role, profile.organizationId);
       } catch {
-        const user = (data as { user?: { role?: string; organizationId?: string | null } } | null)?.user;
-        if (user?.role === "SUPER_ADMIN") {
-          destination = "/platform/dashboard";
-        } else if (user && user.organizationId === null) {
-          destination = "/onboarding";
-        }
+        const user = (data as {
+          user?: { role?: string; organizationId?: string | null };
+        } | null)?.user;
+        destination = loginDestination(user?.role, user?.organizationId);
       }
 
       router.push(destination);
@@ -182,6 +177,12 @@ export default function LoginPage() {
             </button>
 
           </form>
+
+          <p className="mt-4 text-center text-sm text-slate-500">
+            <Link href="/forgot-password" className="font-semibold text-blue-600 hover:underline">
+              Forgot password?
+            </Link>
+          </p>
 
           {/* Register Link */}
           <p className="mt-6 text-center text-sm text-slate-500">

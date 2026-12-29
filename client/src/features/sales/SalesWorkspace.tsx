@@ -21,6 +21,7 @@ import {
   type SalesOrderRecord,
 } from "@/lib/api/sales.api";
 import { formatBDT, formatDate } from "@/lib/formatters";
+import { shouldShowEmptyState } from "@/lib/load-state";
 import { hasPermission } from "@/lib/permissions";
 
 export default function SalesWorkspace() {
@@ -37,6 +38,7 @@ export default function SalesWorkspace() {
   const [products, setProducts] = useState<ProductRecord[]>([]);
   const [warehouses, setWarehouses] = useState<WarehouseRecord[]>([]);
   const [loading, setLoading] = useState(true);
+  const [loaded, setLoaded] = useState(false);
   const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
 
@@ -76,7 +78,9 @@ export default function SalesWorkspace() {
       setOrders(data.orders);
       setProducts(data.products);
       setWarehouses(data.warehouses);
+      setLoaded(true);
     } catch (cause) {
+      setLoaded(false);
       setError(cause instanceof Error ? cause.message : "Failed to load sales orders.");
     } finally {
       setLoading(false);
@@ -91,9 +95,11 @@ export default function SalesWorkspace() {
         setOrders(data.orders);
         setProducts(data.products);
         setWarehouses(data.warehouses);
+        setLoaded(true);
       })
       .catch((cause: unknown) => {
         if (!active) return;
+        setLoaded(false);
         setError(cause instanceof Error ? cause.message : "Failed to load sales orders.");
       })
       .finally(() => {
@@ -219,7 +225,7 @@ export default function SalesWorkspace() {
 
       {loading ? (
         <div className="space-y-3">{[1, 2, 3].map((i) => <Skeleton key={i} className="h-12 w-full" />)}</div>
-      ) : orders.length === 0 ? (
+      ) : !loaded ? null : shouldShowEmptyState(loading, loaded, orders.length) ? (
         <EmptyState title="No sales orders yet" description="Create your first sales order to reserve and dispatch stock." />
       ) : (
         <Table headers={["Order #", "Customer / Godown", "Items (Res / Disp / BO)", canSeeProfit ? "Total / COGS" : "Total", "Status", "Actions"]}>

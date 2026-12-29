@@ -29,6 +29,7 @@ import {
   type SupplierRecord,
 } from "@/lib/api/procurement.api";
 import { formatBDT, formatDate } from "@/lib/formatters";
+import { formatLoadedCount, shouldShowEmptyState } from "@/lib/load-state";
 import { hasPermission } from "@/lib/permissions";
 
 export default function ProcurementWorkspace() {
@@ -50,6 +51,7 @@ export default function ProcurementWorkspace() {
   const [warehouses, setWarehouses] = useState<WarehouseRecord[]>([]);
 
   const [loading, setLoading] = useState(true);
+  const [loaded, setLoaded] = useState(false);
   const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
 
@@ -108,7 +110,9 @@ export default function ProcurementWorkspace() {
       setWarehouses(data.warehouses);
       setPos(data.pos);
       setGrns(data.grns);
+      setLoaded(true);
     } catch (cause) {
+      setLoaded(false);
       setError(cause instanceof Error ? cause.message : "Failed to load procurement data.");
     } finally {
       setLoading(false);
@@ -126,9 +130,11 @@ export default function ProcurementWorkspace() {
         setWarehouses(data.warehouses);
         setPos(data.pos);
         setGrns(data.grns);
+        setLoaded(true);
       })
       .catch((cause: unknown) => {
         if (!active) return;
+        setLoaded(false);
         setError(cause instanceof Error ? cause.message : "Failed to load procurement data.");
       })
       .finally(() => {
@@ -303,7 +309,7 @@ export default function ProcurementWorkspace() {
             onClick={() => setTab("pos")}
             className={`inline-flex items-center gap-2 border-b-2 px-4 py-2.5 text-sm font-medium ${tab === "pos" ? "border-blue-600 text-blue-600" : "border-transparent text-slate-600"}`}
           >
-            <FileText size={16} /> Purchase Orders ({pos.length})
+            <FileText size={16} /> Purchase Orders{formatLoadedCount(loading, loaded, pos.length)}
           </button>
         )}
         <button
@@ -311,7 +317,7 @@ export default function ProcurementWorkspace() {
           onClick={() => setTab("suppliers")}
           className={`inline-flex items-center gap-2 border-b-2 px-4 py-2.5 text-sm font-medium ${tab === "suppliers" ? "border-blue-600 text-blue-600" : "border-transparent text-slate-600"}`}
         >
-          <Truck size={16} /> Suppliers ({suppliers.length})
+          <Truck size={16} /> Suppliers{formatLoadedCount(loading, loaded, suppliers.length)}
         </button>
         {canReadPo && (
           <button
@@ -319,7 +325,7 @@ export default function ProcurementWorkspace() {
             onClick={() => setTab("grns")}
             className={`inline-flex items-center gap-2 border-b-2 px-4 py-2.5 text-sm font-medium ${tab === "grns" ? "border-blue-600 text-blue-600" : "border-transparent text-slate-600"}`}
           >
-            <PackageCheck size={16} /> GRNs ({grns.length})
+            <PackageCheck size={16} /> GRNs{formatLoadedCount(loading, loaded, grns.length)}
           </button>
         )}
         <button
@@ -327,7 +333,7 @@ export default function ProcurementWorkspace() {
           onClick={() => setTab("payments")}
           className={`inline-flex items-center gap-2 border-b-2 px-4 py-2.5 text-sm font-medium ${tab === "payments" ? "border-blue-600 text-blue-600" : "border-transparent text-slate-600"}`}
         >
-          <CreditCard size={16} /> Payments ({payments.length})
+          <CreditCard size={16} /> Payments{formatLoadedCount(loading, loaded, payments.length)}
         </button>
       </div>
 
@@ -341,8 +347,8 @@ export default function ProcurementWorkspace() {
 
       {loading ? (
         <div className="space-y-3">{[1, 2, 3].map((i) => <Skeleton key={i} className="h-12 w-full" />)}</div>
-      ) : tab === "suppliers" ? (
-        suppliers.length === 0 ? (
+      ) : !loaded ? null : tab === "suppliers" ? (
+        shouldShowEmptyState(loading, loaded, suppliers.length) ? (
           <EmptyState title="No suppliers yet" description="Add suppliers before creating purchase orders." />
         ) : (
           <Table headers={["Supplier", "Contact", "Ordered", "Paid", "Due", ...(canManageSuppliers ? ["Actions"] : [])]}>
@@ -376,7 +382,7 @@ export default function ProcurementWorkspace() {
           </Table>
         )
       ) : tab === "pos" ? (
-        pos.length === 0 ? (
+        shouldShowEmptyState(loading, loaded, pos.length) ? (
           <EmptyState title="No purchase orders yet" description="Create a PO, approve it, and receive stock via GRN." />
         ) : (
           <Table headers={["PO #", "Supplier", "Items", "Total", "Status", "Actions"]}>
@@ -425,7 +431,7 @@ export default function ProcurementWorkspace() {
           </Table>
         )
       ) : tab === "grns" ? (
-        grns.length === 0 ? (
+        shouldShowEmptyState(loading, loaded, grns.length) ? (
           <EmptyState title="No goods received yet" description="Approved purchase orders can be partially or fully received." />
         ) : (
           <Table headers={["GRN #", "PO #", "Godown", "Good Qty", "Damaged", "Received By", "Date"]}>
@@ -442,7 +448,7 @@ export default function ProcurementWorkspace() {
             ))}
           </Table>
         )
-      ) : payments.length === 0 ? (
+      ) : shouldShowEmptyState(loading, loaded, payments.length) ? (
         <EmptyState title="No payments recorded" description="Record manual supplier payments here." />
       ) : (
         <Table headers={["Date", "Supplier", "PO #", "Amount", "Method", "Reference", "By"]}>
