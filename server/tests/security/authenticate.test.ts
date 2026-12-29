@@ -1,11 +1,31 @@
 import assert from "node:assert/strict";
 import test from "node:test";
+import { SignJWT } from "jose";
 import express from "express";
 import type { AddressInfo } from "node:net";
-import { createAccessToken, getAccessTokenExpiration, verifyJWT } from "../lib/jwt";
-import { createAuthenticate } from "./authenticate";
+import {
+  createAccessToken,
+  getAccessTokenExpiration,
+  verifyJWT,
+} from "../../src/lib/jwt";
+import { createAuthenticate } from "../../src/middleware/authenticate";
 
-process.env.JWT_SECRET = "test-only-secret-that-is-at-least-32-bytes";
+const testSecret = "test-only-secret-that-is-at-least-32-bytes";
+process.env.JWT_SECRET = testSecret;
+
+test("JWT verification rejects malformed and expired tokens", async () => {
+  await assert.rejects(verifyJWT("not-a-jwt"));
+
+  const expiredToken = await new SignJWT({ sid: "session-1" })
+    .setProtectedHeader({ alg: "HS256", typ: "JWT" })
+    .setSubject("user-1")
+    .setIssuer("stockpilot360-api")
+    .setAudience("stockpilot360-api")
+    .setExpirationTime(1)
+    .sign(new TextEncoder().encode(testSecret));
+
+  await assert.rejects(verifyJWT(expiredToken));
+});
 
 test("protected middleware verifies JWTs and rejects revoked sessions", async () => {
   const token = await createAccessToken(

@@ -4,7 +4,8 @@
   "description": "StockPilot 360 Backend API",
   "main": "dist/server.js",
   "scripts": {
-    "test": "tsx --test src/services/auth.service.test.ts src/middleware/authenticate.test.ts src/rbac/authorization.safety.test.ts src/services/business.phase-b.test.ts src/services/inventory.phase-c.test.ts src/services/purchase.phase-d.test.ts",
+    "test": "npm run test:types && tsx --test tests/unit/services/auth.service.test.ts tests/security/authenticate.test.ts tests/security/authorization.safety.test.ts tests/unit/services/business.phase-b.test.ts tests/unit/services/inventory.phase-c.test.ts tests/unit/services/purchase.phase-d.test.ts tests/unit/services/sale.phase-e.test.ts tests/unit/services/transfer.phase-f.test.ts tests/unit/services/reporting.phase-g.test.ts",
+    "test:types": "tsc --noEmit -p tsconfig.test.json",
     "pretest": "npm run prisma:generate",
     "dev": "tsx watch src/server.ts",
     "build": "npm run prisma:generate && tsc",

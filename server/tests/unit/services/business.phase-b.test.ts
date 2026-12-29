@@ -1,8 +1,11 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { wouldCreateCategoryCycle } from "./category.service";
-import { normalizeDecimal } from "./product.service";
-import { evaluatePermission, type RoleAssignment } from "../rbac/authorization";
+import { wouldCreateCategoryCycle } from "../../../src/services/category.service";
+import { normalizeDecimal } from "../../../src/services/product.service";
+import {
+  evaluatePermission,
+  type RoleAssignment,
+} from "../../../src/rbac/authorization";
 
 test("category cycle detection rejects self and ancestor parents", () => {
   assert.equal(

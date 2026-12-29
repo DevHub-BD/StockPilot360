@@ -1,16 +1,16 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { PurchaseStatus } from "../generated/prisma/enums";
+import { PurchaseStatus } from "../../../src/generated/prisma/enums";
 import {
   statusAfterReceipt,
   validateReceiptQuantities,
   type ReceiptItemState,
-} from "./purchase.service";
+} from "../../../src/services/purchase.service";
 import {
   createPurchaseSchema,
   receivePurchaseSchema,
   purchaseListQuerySchema,
-} from "../validators/purchase.validator";
+} from "../../../src/validators/purchase.validator";
 
 const items: ReceiptItemState[] = [
   {

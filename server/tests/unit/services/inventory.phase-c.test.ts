@@ -7,14 +7,17 @@ import {
   availableQuantity,
   calculateAdjustment,
   stockStatus,
-} from "./inventory.service";
+} from "../../../src/services/inventory.service";
 import {
   inventoryListQuerySchema,
   inventoryMovementQuerySchema,
   stockAdjustmentSchema,
-} from "../validators/inventory.validator";
-import { evaluatePermission, type RoleAssignment } from "../rbac/authorization";
-import { validateQuery } from "../middleware/validate";
+} from "../../../src/validators/inventory.validator";
+import {
+  evaluatePermission,
+  type RoleAssignment,
+} from "../../../src/rbac/authorization";
+import { validateQuery } from "../../../src/middleware/validate";
 
 test("available quantity and stock statuses use reserved stock and product reorder level", () => {
   assert.equal(availableQuantity("12.500", "2.250").toFixed(3), "10.250");

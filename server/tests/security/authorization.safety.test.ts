@@ -1,10 +1,12 @@
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { resolve } from "node:path";
 import test from "node:test";
 import {
   AuthorizationService,
   evaluatePermission,
   type RoleAssignment,
-} from "./authorization";
+} from "../../src/rbac/authorization";
 
 const tenantAssignment: RoleAssignment = {
   userId: "user-1",
@@ -61,6 +63,45 @@ test("tenant permission checks enforce permission and organization scope", () =>
       reason: "MEMBERSHIP_INACTIVE",
       organizationId: "org-1",
     },
+  );
+});
+
+test("transfer dispatch requires an explicit role permission grant", () => {
+  const rbacMigration = readFileSync(
+    resolve(
+      __dirname,
+      "../../../client/prisma/migrations/20261226172926_add_rbac_foundation/migration.sql",
+    ),
+    "utf8",
+  );
+  const ownerGrant = rbacMigration.match(
+    /SELECT 'system-role-OW', 'TENANT', "id"\s+FROM "permission"\s+WHERE "key" IN \(([\s\S]*?)\);/,
+  );
+  assert.ok(ownerGrant);
+  assert.match(rbacMigration, /\('transfer:dispatch', 'transfer:dispatch'/);
+  assert.doesNotMatch(ownerGrant[1], /'transfer:dispatch'/);
+
+  const ownerAssignment: RoleAssignment = {
+    ...tenantAssignment,
+    roleCode: "OW",
+    permissionKeys: [],
+  };
+
+  assert.deepEqual(
+    evaluatePermission(ownerAssignment, "transfer:dispatch", ["org-1"]),
+    {
+      allowed: false,
+      reason: "MISSING_PERMISSION",
+      organizationId: "org-1",
+    },
+  );
+  assert.equal(
+    evaluatePermission(
+      { ...ownerAssignment, permissionKeys: ["transfer:dispatch"] },
+      "transfer:dispatch",
+      ["org-1"],
+    ).allowed,
+    true,
   );
 });
 

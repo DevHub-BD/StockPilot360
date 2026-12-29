@@ -6,8 +6,8 @@ import {
   AuthService,
   type AuthRepository,
   type AuthUser,
-} from "./auth.service";
-import { verifyJWT } from "../lib/jwt";
+} from "../../../src/services/auth.service";
+import { verifyJWT } from "../../../src/lib/jwt";
 
 process.env.JWT_SECRET = "test-only-secret-that-is-at-least-32-bytes";
 
