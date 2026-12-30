@@ -20,31 +20,87 @@ export const OrganizationType = {
 export type OrganizationType = (typeof OrganizationType)[keyof typeof OrganizationType]
 
 
-export const OrganizationRole = {
-  OW: 'OW',
-  OA: 'OA',
-  IM: 'IM',
-  WM: 'WM',
-  PO: 'PO',
-  SM: 'SM',
-  FO: 'FO',
-  VW: 'VW'
+export const BatchStatus = {
+  AVAILABLE: 'AVAILABLE',
+  QUARANTINE: 'QUARANTINE',
+  DAMAGED: 'DAMAGED',
+  BLOCKED: 'BLOCKED',
+  EXPIRED: 'EXPIRED'
 } as const
 
-export type OrganizationRole = (typeof OrganizationRole)[keyof typeof OrganizationRole]
+export type BatchStatus = (typeof BatchStatus)[keyof typeof BatchStatus]
 
 
-export const RoleScope = {
-  PLATFORM: 'PLATFORM',
-  TENANT: 'TENANT'
+export const StockMovementType = {
+  GRN_RECEIVE: 'GRN_RECEIVE',
+  SALES_RESERVE: 'SALES_RESERVE',
+  SALES_UNRESERVE: 'SALES_UNRESERVE',
+  SALES_DISPATCH: 'SALES_DISPATCH',
+  TRANSFER_OUT: 'TRANSFER_OUT',
+  TRANSFER_IN: 'TRANSFER_IN',
+  ADJUSTMENT_IN: 'ADJUSTMENT_IN',
+  ADJUSTMENT_OUT: 'ADJUSTMENT_OUT',
+  COUNT_ADJUSTMENT: 'COUNT_ADJUSTMENT',
+  RETURN_RESTOCK: 'RETURN_RESTOCK',
+  RETURN_QUARANTINE: 'RETURN_QUARANTINE',
+  RETURN_DAMAGED: 'RETURN_DAMAGED',
+  EXPIRY_WRITEOFF: 'EXPIRY_WRITEOFF'
 } as const
 
-export type RoleScope = (typeof RoleScope)[keyof typeof RoleScope]
+export type StockMovementType = (typeof StockMovementType)[keyof typeof StockMovementType]
 
 
-export const RoleType = {
-  SYSTEM: 'SYSTEM',
-  CUSTOM: 'CUSTOM'
+export const PurchaseOrderStatus = {
+  DRAFT: 'DRAFT',
+  PENDING_APPROVAL: 'PENDING_APPROVAL',
+  APPROVED: 'APPROVED',
+  PARTIALLY_RECEIVED: 'PARTIALLY_RECEIVED',
+  RECEIVED: 'RECEIVED',
+  CANCELLED: 'CANCELLED'
 } as const
 
-export type RoleType = (typeof RoleType)[keyof typeof RoleType]
+export type PurchaseOrderStatus = (typeof PurchaseOrderStatus)[keyof typeof PurchaseOrderStatus]
+
+
+export const SalesOrderStatus = {
+  DRAFT: 'DRAFT',
+  CONFIRMED: 'CONFIRMED',
+  PARTIALLY_DISPATCHED: 'PARTIALLY_DISPATCHED',
+  DISPATCHED: 'DISPATCHED',
+  BACKORDERED: 'BACKORDERED',
+  CANCELLED: 'CANCELLED'
+} as const
+
+export type SalesOrderStatus = (typeof SalesOrderStatus)[keyof typeof SalesOrderStatus]
+
+
+export const TransferStatus = {
+  REQUESTED: 'REQUESTED',
+  APPROVED: 'APPROVED',
+  IN_TRANSIT: 'IN_TRANSIT',
+  PARTIALLY_RECEIVED: 'PARTIALLY_RECEIVED',
+  RECEIVED: 'RECEIVED',
+  CANCELLED: 'CANCELLED'
+} as const
+
+export type TransferStatus = (typeof TransferStatus)[keyof typeof TransferStatus]
+
+
+export const ReturnDisposition = {
+  PENDING: 'PENDING',
+  RESTOCK: 'RESTOCK',
+  QUARANTINE: 'QUARANTINE',
+  DAMAGED: 'DAMAGED'
+} as const
+
+export type ReturnDisposition = (typeof ReturnDisposition)[keyof typeof ReturnDisposition]
+
+
+export const StockCountStatus = {
+  DRAFT: 'DRAFT',
+  SUBMITTED: 'SUBMITTED',
+  APPROVED: 'APPROVED',
+  REJECTED: 'REJECTED'
+} as const
+
+export type StockCountStatus = (typeof StockCountStatus)[keyof typeof StockCountStatus]

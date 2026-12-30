@@ -1,11 +1,21 @@
 -- CreateEnum
-CREATE TYPE "rbac_role_scope" AS ENUM ('PLATFORM', 'TENANT');
+DO $$
+BEGIN
+    CREATE TYPE "rbac_role_scope" AS ENUM ('PLATFORM', 'TENANT');
+EXCEPTION
+    WHEN duplicate_object THEN NULL;
+END $$;
 
 -- CreateEnum
-CREATE TYPE "rbac_role_type" AS ENUM ('SYSTEM', 'CUSTOM');
+DO $$
+BEGIN
+    CREATE TYPE "rbac_role_type" AS ENUM ('SYSTEM', 'CUSTOM');
+EXCEPTION
+    WHEN duplicate_object THEN NULL;
+END $$;
 
 -- CreateTable
-CREATE TABLE "rbac_role" (
+CREATE TABLE IF NOT EXISTS "rbac_role" (
     "id" TEXT NOT NULL,
     "code" TEXT,
     "organisation_id" TEXT,
@@ -20,7 +30,7 @@ CREATE TABLE "rbac_role" (
 );
 
 -- CreateTable
-CREATE TABLE "permission" (
+CREATE TABLE IF NOT EXISTS "permission" (
     "id" TEXT NOT NULL,
     "key" TEXT NOT NULL,
     "module" TEXT NOT NULL,
@@ -31,7 +41,7 @@ CREATE TABLE "permission" (
 );
 
 -- CreateTable
-CREATE TABLE "role_permission" (
+CREATE TABLE IF NOT EXISTS "role_permission" (
     "role_id" TEXT NOT NULL,
     "role_scope" "rbac_role_scope" NOT NULL,
     "permission_id" TEXT NOT NULL,
@@ -41,7 +51,7 @@ CREATE TABLE "role_permission" (
 );
 
 -- CreateTable
-CREATE TABLE "user_role" (
+CREATE TABLE IF NOT EXISTS "user_role" (
     "id" TEXT NOT NULL,
     "user_id" TEXT NOT NULL,
     "role_id" TEXT NOT NULL,
@@ -53,112 +63,84 @@ CREATE TABLE "user_role" (
     CONSTRAINT "user_role_pkey" PRIMARY KEY ("id")
 );
 
--- CreateTable
-CREATE TABLE "audit_log" (
-    "id" TEXT NOT NULL,
-    "organisation_id" TEXT,
-    "user_id" TEXT,
-    "target_user_id" TEXT,
-    "action" TEXT NOT NULL,
-    "permission_key" TEXT,
-    "result" TEXT NOT NULL,
-    "details" JSONB,
-    "created_at" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
-
-    CONSTRAINT "audit_log_pkey" PRIMARY KEY ("id")
-);
+-- CreateIndex
+CREATE UNIQUE INDEX IF NOT EXISTS "rbac_role_code_key" ON "rbac_role"("code");
 
 -- CreateIndex
-CREATE UNIQUE INDEX "rbac_role_code_key" ON "rbac_role"("code");
+CREATE INDEX IF NOT EXISTS "rbac_role_organisation_id_scope_idx" ON "rbac_role"("organisation_id", "scope");
 
 -- CreateIndex
-CREATE INDEX "rbac_role_organisation_id_scope_idx" ON "rbac_role"("organisation_id", "scope");
+CREATE UNIQUE INDEX IF NOT EXISTS "rbac_role_organisation_id_name_key" ON "rbac_role"("organisation_id", "name");
 
 -- CreateIndex
-CREATE UNIQUE INDEX "rbac_role_organisation_id_name_key" ON "rbac_role"("organisation_id", "name");
+CREATE UNIQUE INDEX IF NOT EXISTS "rbac_role_id_scope_key" ON "rbac_role"("id", "scope");
 
 -- CreateIndex
-CREATE UNIQUE INDEX "rbac_role_id_scope_key" ON "rbac_role"("id", "scope");
+CREATE UNIQUE INDEX IF NOT EXISTS "permission_key_key" ON "permission"("key");
 
 -- CreateIndex
-CREATE UNIQUE INDEX "permission_key_key" ON "permission"("key");
+CREATE INDEX IF NOT EXISTS "permission_module_idx" ON "permission"("module");
 
 -- CreateIndex
-CREATE INDEX "permission_module_idx" ON "permission"("module");
+CREATE INDEX IF NOT EXISTS "role_permission_permission_id_idx" ON "role_permission"("permission_id");
 
 -- CreateIndex
-CREATE INDEX "role_permission_permission_id_idx" ON "role_permission"("permission_id");
+CREATE INDEX IF NOT EXISTS "user_role_organisation_id_role_id_idx" ON "user_role"("organisation_id", "role_id");
 
 -- CreateIndex
-CREATE INDEX "user_role_organisation_id_role_id_idx" ON "user_role"("organisation_id", "role_id");
+CREATE INDEX IF NOT EXISTS "user_role_assigned_by_user_id_idx" ON "user_role"("assigned_by_user_id");
 
 -- CreateIndex
-CREATE INDEX "user_role_assigned_by_user_id_idx" ON "user_role"("assigned_by_user_id");
-
--- CreateIndex
-CREATE UNIQUE INDEX "user_role_user_id_key" ON "user_role"("user_id");
-
--- CreateIndex
-CREATE INDEX "audit_log_organisation_id_created_at_idx" ON "audit_log"("organisation_id", "created_at");
-
--- CreateIndex
-CREATE INDEX "audit_log_user_id_created_at_idx" ON "audit_log"("user_id", "created_at");
-
--- CreateIndex
-CREATE INDEX "audit_log_target_user_id_created_at_idx" ON "audit_log"("target_user_id", "created_at");
-
--- CreateIndex
-CREATE INDEX "audit_log_action_created_at_idx" ON "audit_log"("action", "created_at");
+CREATE UNIQUE INDEX IF NOT EXISTS "user_role_user_id_key" ON "user_role"("user_id");
 
 -- AddForeignKey
-ALTER TABLE "rbac_role" ADD CONSTRAINT "rbac_role_organisation_id_fkey" FOREIGN KEY ("organisation_id") REFERENCES "organization"("id") ON DELETE CASCADE ON UPDATE CASCADE;
-
--- AddForeignKey
-ALTER TABLE "role_permission" ADD CONSTRAINT "role_permission_role_id_role_scope_fkey" FOREIGN KEY ("role_id", "role_scope") REFERENCES "rbac_role"("id", "scope") ON DELETE CASCADE ON UPDATE CASCADE;
-
--- AddForeignKey
-ALTER TABLE "role_permission" ADD CONSTRAINT "role_permission_permission_id_fkey" FOREIGN KEY ("permission_id") REFERENCES "permission"("id") ON DELETE CASCADE ON UPDATE CASCADE;
-
--- AddForeignKey
-ALTER TABLE "user_role" ADD CONSTRAINT "user_role_user_id_fkey" FOREIGN KEY ("user_id") REFERENCES "user"("id") ON DELETE CASCADE ON UPDATE CASCADE;
-
--- AddForeignKey
-ALTER TABLE "user_role" ADD CONSTRAINT "user_role_role_id_role_scope_fkey" FOREIGN KEY ("role_id", "role_scope") REFERENCES "rbac_role"("id", "scope") ON DELETE RESTRICT ON UPDATE CASCADE;
-
--- AddForeignKey
-ALTER TABLE "user_role" ADD CONSTRAINT "user_role_organisation_id_user_id_fkey" FOREIGN KEY ("organisation_id", "user_id") REFERENCES "organization_membership"("organizationId", "userId") ON DELETE CASCADE ON UPDATE CASCADE;
-
--- AddForeignKey
-ALTER TABLE "user_role" ADD CONSTRAINT "user_role_assigned_by_user_id_fkey" FOREIGN KEY ("assigned_by_user_id") REFERENCES "user"("id") ON DELETE SET NULL ON UPDATE CASCADE;
-
--- AddForeignKey
-ALTER TABLE "audit_log" ADD CONSTRAINT "audit_log_organisation_id_fkey" FOREIGN KEY ("organisation_id") REFERENCES "organization"("id") ON DELETE SET NULL ON UPDATE CASCADE;
-
--- AddForeignKey
-ALTER TABLE "audit_log" ADD CONSTRAINT "audit_log_user_id_fkey" FOREIGN KEY ("user_id") REFERENCES "user"("id") ON DELETE SET NULL ON UPDATE CASCADE;
-
--- AddForeignKey
-ALTER TABLE "audit_log" ADD CONSTRAINT "audit_log_target_user_id_fkey" FOREIGN KEY ("target_user_id") REFERENCES "user"("id") ON DELETE SET NULL ON UPDATE CASCADE;
-
--- AddForeignKey
-ALTER TABLE "audit_log" ADD CONSTRAINT "audit_log_permission_key_fkey" FOREIGN KEY ("permission_key") REFERENCES "permission"("key") ON DELETE SET NULL ON UPDATE CASCADE;
+DO $$
+BEGIN
+    IF NOT EXISTS (SELECT 1 FROM pg_constraint WHERE conname = 'rbac_role_organisation_id_fkey' AND conrelid = 'public.rbac_role'::regclass) THEN
+        ALTER TABLE "rbac_role" ADD CONSTRAINT "rbac_role_organisation_id_fkey" FOREIGN KEY ("organisation_id") REFERENCES "organization"("id") ON DELETE CASCADE ON UPDATE CASCADE;
+    END IF;
+    IF NOT EXISTS (SELECT 1 FROM pg_constraint WHERE conname = 'role_permission_role_id_role_scope_fkey' AND conrelid = 'public.role_permission'::regclass) THEN
+        ALTER TABLE "role_permission" ADD CONSTRAINT "role_permission_role_id_role_scope_fkey" FOREIGN KEY ("role_id", "role_scope") REFERENCES "rbac_role"("id", "scope") ON DELETE CASCADE ON UPDATE CASCADE;
+    END IF;
+    IF NOT EXISTS (SELECT 1 FROM pg_constraint WHERE conname = 'role_permission_permission_id_fkey' AND conrelid = 'public.role_permission'::regclass) THEN
+        ALTER TABLE "role_permission" ADD CONSTRAINT "role_permission_permission_id_fkey" FOREIGN KEY ("permission_id") REFERENCES "permission"("id") ON DELETE CASCADE ON UPDATE CASCADE;
+    END IF;
+    IF NOT EXISTS (SELECT 1 FROM pg_constraint WHERE conname = 'user_role_user_id_fkey' AND conrelid = 'public.user_role'::regclass) THEN
+        ALTER TABLE "user_role" ADD CONSTRAINT "user_role_user_id_fkey" FOREIGN KEY ("user_id") REFERENCES "user"("id") ON DELETE CASCADE ON UPDATE CASCADE;
+    END IF;
+    IF NOT EXISTS (SELECT 1 FROM pg_constraint WHERE conname = 'user_role_role_id_role_scope_fkey' AND conrelid = 'public.user_role'::regclass) THEN
+        ALTER TABLE "user_role" ADD CONSTRAINT "user_role_role_id_role_scope_fkey" FOREIGN KEY ("role_id", "role_scope") REFERENCES "rbac_role"("id", "scope") ON DELETE RESTRICT ON UPDATE CASCADE;
+    END IF;
+    IF NOT EXISTS (SELECT 1 FROM pg_constraint WHERE conname = 'user_role_organisation_id_user_id_fkey' AND conrelid = 'public.user_role'::regclass) THEN
+        ALTER TABLE "user_role" ADD CONSTRAINT "user_role_organisation_id_user_id_fkey" FOREIGN KEY ("organisation_id", "user_id") REFERENCES "organization_membership"("organizationId", "userId") ON DELETE CASCADE ON UPDATE CASCADE;
+    END IF;
+    IF NOT EXISTS (SELECT 1 FROM pg_constraint WHERE conname = 'user_role_assigned_by_user_id_fkey' AND conrelid = 'public.user_role'::regclass) THEN
+        ALTER TABLE "user_role" ADD CONSTRAINT "user_role_assigned_by_user_id_fkey" FOREIGN KEY ("assigned_by_user_id") REFERENCES "user"("id") ON DELETE SET NULL ON UPDATE CASCADE;
+    END IF;
+END $$;
 
 -- Enforce role definition and assignment scope invariants in the database.
-ALTER TABLE "rbac_role"
-ADD CONSTRAINT "rbac_role_scope_type_check"
-CHECK (
-    ("type" = 'SYSTEM' AND "organisation_id" IS NULL)
-    OR ("type" = 'CUSTOM' AND "scope" = 'TENANT' AND "organisation_id" IS NOT NULL)
-);
+DO $$
+BEGIN
+    IF NOT EXISTS (SELECT 1 FROM pg_constraint WHERE conname = 'rbac_role_scope_type_check' AND conrelid = 'public.rbac_role'::regclass) THEN
+        ALTER TABLE "rbac_role"
+        ADD CONSTRAINT "rbac_role_scope_type_check"
+        CHECK (
+            ("type" = 'SYSTEM' AND "organisation_id" IS NULL)
+            OR ("type" = 'CUSTOM' AND "scope" = 'TENANT' AND "organisation_id" IS NOT NULL)
+        );
+    END IF;
+    IF NOT EXISTS (SELECT 1 FROM pg_constraint WHERE conname = 'user_role_organisation_scope_check' AND conrelid = 'public.user_role'::regclass) THEN
+        ALTER TABLE "user_role"
+        ADD CONSTRAINT "user_role_organisation_scope_check"
+        CHECK (
+            ("role_scope" = 'PLATFORM' AND "organisation_id" IS NULL)
+            OR ("role_scope" = 'TENANT' AND "organisation_id" IS NOT NULL)
+        );
+    END IF;
+END $$;
 
-ALTER TABLE "user_role"
-ADD CONSTRAINT "user_role_organisation_scope_check"
-CHECK (
-    ("role_scope" = 'PLATFORM' AND "organisation_id" IS NULL)
-    OR ("role_scope" = 'TENANT' AND "organisation_id" IS NOT NULL)
-);
-
-CREATE FUNCTION "enforce_rbac_permission_scope"() RETURNS TRIGGER AS $$
+CREATE OR REPLACE FUNCTION "enforce_rbac_permission_scope"() RETURNS TRIGGER AS $$
 DECLARE
     permission_key TEXT;
 BEGIN
@@ -175,6 +157,7 @@ BEGIN
 END;
 $$ LANGUAGE plpgsql;
 
+DROP TRIGGER IF EXISTS "role_permission_scope_guard" ON "role_permission";
 CREATE TRIGGER "role_permission_scope_guard"
 BEFORE INSERT OR UPDATE ON "role_permission"
 FOR EACH ROW EXECUTE FUNCTION "enforce_rbac_permission_scope"();
@@ -189,7 +172,8 @@ INSERT INTO "rbac_role" ("id", "code", "name", "type", "scope", "updated_at") VA
     ('system-role-PO', 'PO', 'Procurement Officer', 'SYSTEM', 'TENANT', CURRENT_TIMESTAMP),
     ('system-role-SM', 'SM', 'Sales Manager', 'SYSTEM', 'TENANT', CURRENT_TIMESTAMP),
     ('system-role-FO', 'FO', 'Finance Officer', 'SYSTEM', 'TENANT', CURRENT_TIMESTAMP),
-    ('system-role-VW', 'VW', 'Viewer / Auditor', 'SYSTEM', 'TENANT', CURRENT_TIMESTAMP);
+    ('system-role-VW', 'VW', 'Viewer / Auditor', 'SYSTEM', 'TENANT', CURRENT_TIMESTAMP)
+ON CONFLICT ("id") DO NOTHING;
 
 INSERT INTO "permission" ("id", "key", "module", "description") VALUES
     ('organisation:read', 'organisation:read', 'Organisation', 'organisation:read'),
@@ -242,7 +226,8 @@ INSERT INTO "permission" ("id", "key", "module", "description") VALUES
     ('platform:organisation_read', 'platform:organisation_read', 'Platform', 'platform:organisation_read'),
     ('platform:suspend', 'platform:suspend', 'Platform', 'platform:suspend'),
     ('platform:plan_manage', 'platform:plan_manage', 'Platform', 'platform:plan_manage'),
-    ('platform:analytics_read', 'platform:analytics_read', 'Platform', 'platform:analytics_read');
+    ('platform:analytics_read', 'platform:analytics_read', 'Platform', 'platform:analytics_read')
+ON CONFLICT ("id") DO NOTHING;
 
 -- Chapter 7 gives OW every tenant permission; D-19 keeps transfer:dispatch unresolved.
 INSERT INTO "role_permission" ("role_id", "role_scope", "permission_id")
@@ -294,8 +279,10 @@ WHERE "key" IN (
     'report:read',
     'report:export',
     'audit:read'
-);
+)
+ON CONFLICT ("role_id", "permission_id") DO NOTHING;
 
 -- Chapter 9 explicitly maps the SA suspension endpoint to organisation:suspend.
 INSERT INTO "role_permission" ("role_id", "role_scope", "permission_id")
-VALUES ('system-role-SA', 'PLATFORM', 'organisation:suspend');
+VALUES ('system-role-SA', 'PLATFORM', 'organisation:suspend')
+ON CONFLICT ("role_id", "permission_id") DO NOTHING;

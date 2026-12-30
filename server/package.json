@@ -2,11 +2,12 @@
   "name": "server",
   "version": "1.0.0",
   "description": "StockPilot 360 Backend API",
-  "main": "dist/server.js",
+  "main": "dist/server/server.js",
   "scripts": {
-    "test": "tsx --test src/rbac/authorization.test.ts",
+    "test": "tsx --test src/app.test.ts src/lib/rbac.test.ts src/lib/costing.test.ts src/lib/rate-limit.test.ts src/lib/role-usage.test.ts src/lib/session.test.ts src/services/reports.service.test.ts",
     "dev": "tsx watch server.ts",
     "build": "tsc",
+    "promote:super-admin": "tsx scripts/promote-super-admin.ts",
     "start": "node dist/server/server.js"
   },
   "keywords": [],
@@ -21,8 +22,8 @@
     "dotenv": "^18.0.10",
     "express": "^5.3.0",
     "helmet": "^9.0.0",
-    "jose": "^6.3.1",
-    "jsonwebtoken": "^9.0.3"
+    "jsonwebtoken": "^9.0.3",
+    "pg": "^8.23.1"
   },
   "devDependencies": {
     "@types/cookie-parser": "^1.4.10",
@@ -30,7 +31,7 @@
     "@types/express": "^5.0.6",
     "@types/jsonwebtoken": "^9.0.10",
     "@types/node": "^26.6.12",
-    "prisma": "7.10.1",
+    "@types/pg": "^8.23.1",
     "tsx": "^4.23.16",
     "typescript": "^5.9.3"
   }

@@ -1,0 +1,23 @@
+* [33mdf4b106[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mNaimur[m[33m, [m[1;31morigin/Naimur[m[33m, [m[1;32mbackup-local-naimur[m[33m)[m MVP feature make "
+* [33mb8d8284[m feat: implement role-based access, MVP inventory, and subscription flows
+* [33m2d97269[m fix auth
+* [33m802cc72[m fix auth system
+* [33m025b9bf[m feat: implement role-based access control (RBAC) middleware and routes
+* [33m0163dce[m Fix some issue
+[31m|[m * [33mf285413[m[33m ([m[1;31morigin/Salauddin[m[33m)[m feat(reporting): implement dashboard, analytics, and reporting
+[31m|[m * [33med27fe8[m feat(backend): implement inventory management and stock adjustments
+[31m|[m * [33m86e4130[m feat(backend): implement organization-scoped business management APIs
+[31m|[m * [33md45bd72[m feat(backend): implement JWT auth, organization management, and RBAC
+[31m|[m [32m|[m *   [33m6129e51[m[33m ([m[1;31morigin/main[m[33m)[m Merge pull request #14 from DevHub-BD/development
+[31m|[m [32m|[m [33m|[m[34m\[m  
+[31m|[m [32m|[m [33m|[m *   [33m54c4014[m[33m ([m[1;31morigin/development[m[33m, [m[1;31morigin/HEAD[m[33m)[m Merge pull request #13 from DevHub-BD/Salauddin
+[31m|[m [32m|[m [33m|[m [35m|[m[32m\[m  
+[31m|[m [32m|[m [33m|[m[32m_[m[35m|[m[32m/[m  
+[31m|[m [32m|[m[32m/[m[33m|[m [35m|[m   
+[31m|[m * [33m|[m [35m|[m [33m95a7a53[m fix(server): type error
+[31m|[m [36m|[m * [35m|[m [33m326e5f0[m Merge pull request #12 from DevHub-BD/development
+[31m|[m [36m|[m [1;31m|[m[35m\[m[35m|[m 
+[31m|[m [36m|[m [1;31m|[m *   [33m663de62[m Merge pull request #11 from DevHub-BD/Salauddin
+[31m|[m [36m|[m [1;31m|[m [1;33m|[m[36m\[m  
+[31m|[m [36m|[m [1;31m|[m[36m_[m[1;33m|[m[36m/[m  
+[31m|[m [36m|[m[36m/[m[1;31m|[m [1;33m|[m   
